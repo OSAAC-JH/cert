@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AWS AIP-C01 모의고사와 학습노트를 모아 놓은 개인 학습 공간입니다.">
+<title>AIP-C01 학습실 · 모의고사와 학습노트</title>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#687389;--line:#e2e7ef;--blue:#365be8}*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:var(--ink);font:400 15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif}a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:24px}header{background:#fff;border-bottom:1px solid var(--line)}nav{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px}.brand{font-weight:750;letter-spacing:.07em;text-decoration:none}.repo{color:var(--muted);text-decoration:none}.hero{padding-top:50px;padding-bottom:28px}.eyebrow{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--blue)}h1{font-size:clamp(30px,5vw,44px);line-height:1.3;letter-spacing:-.04em;margin:14px 0}h1 span{color:var(--blue)}.intro{color:var(--muted);max-width:650px}.stats{display:flex;gap:28px;margin:28px 0 0}.stats strong{font-size:25px;font-weight:650;margin-right:7px}.stats span{font-size:13px;color:var(--muted)}.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:18px}.filters{display:flex;gap:6px}button,input{font:inherit}button{border:1px solid var(--line);background:white;color:var(--muted);padding:8px 14px;border-radius:9px;cursor:pointer}button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}input{border:1px solid var(--line);background:white;border-radius:9px;padding:10px 14px;width:min(100%,310px);color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;background:white;border:1px solid var(--line);border-radius:16px;padding:25px;text-decoration:none;transition:border-color .15s,box-shadow .15s}.card:hover{border-color:var(--blue);box-shadow:0 5px 20px #17203308}.tag{font-size:11px;font-weight:650;background:#edf1ff;color:var(--blue);padding:3px 9px;border-radius:5px}.card[data-kind="notes"] .tag{background:#e9f6f0;color:#16714c}.card h2{font-size:19px;font-weight:600;line-height:1.5;letter-spacing:-.02em;margin:15px 0 7px}.filename{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin:0 0 24px}.open{font-size:13px;color:var(--blue);margin-top:auto;display:flex;width:100%;justify-content:space-between;padding-top:15px;border-top:1px solid #f0f2f7}#count{font-size:12px;color:var(--muted);margin-bottom:12px}#empty{padding:40px;text-align:center;color:var(--muted)}footer{margin-top:40px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #8198ff;outline-offset:4px}[hidden]{display:none!important}@media(max-width:650px){.wrap{padding:20px}.hero{padding-top:34px}.grid{grid-template-columns:1fr}.card{padding:21px}.stats{gap:20px}.toolbar{align-items:stretch}.toolbar input{width:100%}.filters{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="./">AIP-C01 / STUDY ROOM</a><a class="repo" href="https://github.com/OSAAC-JH/cert-aip-c01">GitHub ↗</a></nav></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">AWS GENERATIVE AI DEVELOPER · PROFESSIONAL</div><h1>이해하고, 풀고,<br><span>다시 익히는 학습실.</span></h1><p class="intro">모의고사로 이해도를 확인하고 학습노트로 개념을 정리하세요.<br>나만의 속도로 AIP-C01을 준비하는 공간입니다.</p><div class="stats"><div><strong>__EXAMS__</strong><span>모의고사</span></div><div><strong>__NOTES__</strong><span>학습노트</span></div><div><strong>__TOTAL__</strong><span>전체 자료</span></div></div></section>
+<section aria-label="학습 자료 목록">
+<div class="toolbar"><div class="filters" aria-label="자료 유형"><button data-filter="all" aria-pressed="true">전체</button><button data-filter="exam" aria-pressed="false">모의고사</button><button data-filter="notes" aria-pressed="false">학습노트</button></div><input type="search" id="search" aria-label="자료 제목 또는 파일명 검색" placeholder="제목 또는 파일명 검색"></div>
+<p id="count" aria-live="polite">전체 __TOTAL__개 자료</p><div class="grid" id="catalog">__CARDS__</div><p id="empty" hidden>검색 조건에 맞는 자료가 없습니다.</p>
+<noscript><p>모든 자료가 표시됩니다. 검색과 필터는 JavaScript를 켜면 사용할 수 있습니다.</p></noscript>
+</section>
+</main>
+<footer><div class="wrap"><span>개인 학습용 자료 · 공식 AWS 시험 사이트가 아닙니다.</span><a href="https://github.com/OSAAC-JH/cert-aip-c01/blob/main/%EB%AA%A8%EC%9D%98%EA%B3%A0%EC%82%AC%20ReadMe.md">모의고사 제작 규칙 ↗</a></div></footer>
+<script>
+const cards=Array.from(document.querySelectorAll('.card'));let filter='all';
+function update(){const query=document.getElementById('search').value.trim().toLowerCase();let count=0;for(const card of cards){card.hidden=!(filter==='all'||card.dataset.kind===filter)||!card.textContent.toLowerCase().includes(query);if(!card.hidden)count++;}document.getElementById('count').textContent=`표시 ${count} / 전체 ${cards.length}개 자료`;document.getElementById('empty').hidden=count!==0;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));}
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;update();}));document.getElementById('search').addEventListener('input',update);
+</script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIP-C01 모의고사 1 (40문항)</title>
+  <style>
+    :root {
+      --aws-orange: #FF9900; --aws-dark: #232F3E; --bg: #0f1419;
+      --card: #1a2332; --text: #e8eaed; --muted: #9aa0a6;
+      --border: #2d3748; --success: #34a853; --danger: #ea4335;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    header {
+      background: linear-gradient(135deg, var(--aws-dark), #1a365d);
+      padding: 1.25rem 1.5rem; border-bottom: 3px solid var(--aws-orange);
+      position: sticky; top: 0; z-index: 50;
+    }
+    header h1 { font-size: 1.25rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+    .container { max-width: 820px; margin: 0 auto; padding: 1.25rem; }
+    .q {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem;
+    }
+    .q.correct { border-color: var(--success); }
+    .q.wrong { border-color: var(--danger); }
+    .q-num { color: var(--aws-orange); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .q-text { margin-bottom: 0.9rem; font-size: 0.98rem; }
+    label {
+      display: block; padding: 0.55rem 0.75rem; margin: 0.3rem 0;
+      border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+      font-size: 0.92rem; transition: background 0.15s;
+    }
+    label:hover { background: rgba(255,153,0,0.08); }
+    input[type=radio], input[type=checkbox] { margin-right: 0.5rem; }
+    .explain {
+      display: none; margin-top: 0.9rem; padding: 0.8rem;
+      background: rgba(0,0,0,0.25); border-radius: 6px; font-size: 0.88rem; color: var(--muted);
+    }
+    .explain.show { display: block; }
+    .actions { text-align: center; margin: 2rem 0; }
+    button {
+      background: var(--aws-orange); color: #000; font-weight: 700;
+      border: none; padding: 0.8rem 1.8rem; border-radius: 8px;
+      font-size: 1rem; cursor: pointer; margin: 0 0.4rem;
+    }
+    button.secondary { background: transparent; border: 2px solid var(--aws-orange); color: var(--aws-orange); }
+    #result {
+      display: none; text-align: center; padding: 1.5rem;
+      background: var(--card); border-radius: 12px; margin-bottom: 1.5rem;
+      border: 2px solid var(--aws-orange);
+    }
+    #result h2 { color: var(--aws-orange); margin-bottom: 0.5rem; }
+    a { color: var(--aws-orange); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AIP-C01 모의고사 1 · 40문항</h1>
+    <div class="meta">공식 도메인 비중 반영 · 즉시 채점 · 해설 포함 · 실제 덤프 아님</div>
+  </header>
+
+  <div class="container">
+    <p style="margin-bottom:1rem;"><a href="index.html">← 홈</a> · <a href="study-notes.html">학습노트</a></p>
+    <div id="result"></div>
+    <form id="exam">
+
+<!-- Q1 -->
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q1 · Domain 1</div>
+  <div class="q-text">회사가 내부 정책 문서를 기반으로 직원 질문에 답하는 RAG 시스템을 Amazon Bedrock으로 구축하려고 한다. 문서가 자주 업데이트되며 개발 노력을 최소화해야 한다. 가장 적합한 접근은?</div>
+  <label><input type="radio" name="q1" value="A"> A. SageMaker에서 커스텀 모델을 학습하고 엔드포인트를 배포한다.</label>
+  <label><input type="radio" name="q1" value="B"> B. Amazon Bedrock Knowledge Bases를 사용하고 벡터 스토어로 OpenSearch Serverless 또는 Aurora pgvector를 연결한다.</label>
+  <label><input type="radio" name="q1" value="C"> C. 모든 문서를 프롬프트에 직접 넣어 InvokeModel을 호출한다.</label>
+  <label><input type="radio" name="q1" value="D"> D. Amazon Kendra만 사용하고 생성형 모델은 사용하지 않는다.</label>
+  <div class="explain">정답 B. Knowledge Bases는 완전 관리형 RAG를 제공하여 문서 동기화·임베딩·검색을 자동화한다. 커스텀 학습(A)은 과도하고, 전체 문서를 프롬프트에 넣는 방식(C)은 컨텍스트 윈도우와 비용 문제가 있다.</div>
+</div>
+
+<!-- Q2 -->
+<div class="q" data-answer="C" data-type="single">
+  <div class="q-num">Q2 · Domain 1</div>
+  <div class="q-text">PDF 인보이스에서 텍스트와 표를 추출한 뒤 구조화된 JSON으로 요약해야 한다. 전처리 없이 Bedrock 완전 관리형 FM을 쓰고 싶다. 어떤 선택이 가장 적절한가?</div>
+  <label><input type="radio" name="q2" value="A"> A. Stable Diffusion XL</label>
+  <label><input type="radio" name="q2" value="B"> B. Amazon Titan Image Generator</label>
+  <label><input type="radio" name="q2" value="C"> C. Claude 3.5 Sonnet (비전 지원 모델)</label>
+  <label><input type="radio" name="q2" value="D"> D. Amazon Titan Text G1 – Express만 사용</label>
+  <div class="explain">정답 C. 텍스트+표가 포함된 스캔 PDF를 직접 이해하려면 비전 지원 멀티모달 모델이 필요하다. Claude 3.5 Sonnet 등이 해당된다.</div>
+</div>
+
+<!-- Q3 -->
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q3 · Domain 1</div>
+  <div class="q-text">RAG에서 긴 기술 문서를 청킹할 때, 의미 단위를 최대한 보존하면서 검색 품질을 높이려면 어떤 전략이 가장 적합한가?</div>
+  <label><input type="radio" name="q3" value="A"> A. 고정 500자 청크 + 오버랩 0</label>
+  <label><input type="radio" name="q3" value="B"> B. Semantic 또는 hierarchical 청킹 + 적절한 오버랩</label>
+  <label><input type="radio" name="q3" value="C"> C. 문서 전체를 하나의 청크로 유지</label>
+  <label><input type="radio" name="q3" value="D"> D. 청킹 없이 키워드 검색만 사용</label>
+  <div class="explain">정답 B. Semantic/hierarchical 청킹은 문맥을 더 잘 유지하고, 적절한 오버랩은 경계에서 정보가 잘리는 문제를 줄인다.</div>
+</div>
+
+<!-- Q4 -->
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q4 · Domain 2</div>
+  <div class="q-text">여러 도구(캘린더, CRM, Knowledge Base)를 호출해 사용자 요청을 처리하는 에이전트를 만들고 싶다. AWS에서 가장 직접적인 서비스 조합은?</div>
+  <label><input type="radio" name="q4" value="A"> A. Amazon Bedrock Agents (또는 AgentCore) + Action Groups</label>
+  <label><input type="radio" name="q4" value="B"> B. Amazon SageMaker Training Job만 사용</label>
+  <label><input type="radio" name="q4" value="C"> C. Amazon Rekognition + Comprehend</label>
+  <label><input type="radio" name="q4" value="D"> D. Amazon Athena + QuickSight</label>
+  <div class="explain">정답 A. Bedrock Agents/AgentCore는 tool use, 메모리, 오케스트레이션을 지원하는 에이전트 프레임워크다.</div>
+</div>
+
+<!-- Q5 -->
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q5 · Domain 2</div>
+  <div class="q-text">실시간으로 모델 응답을 스트리밍해야 하는 챗봇을 API Gateway + Lambda로 구현한다. 어떤 Bedrock API를 사용해야 하는가?</div>
+  <label><input type="radio" name="q5" value="A"> A. InvokeModel</label>
+  <label><input type="radio" name="q5" value="B"> B. ConverseStream 또는 InvokeModelWithResponseStream</label>
+  <label><input type="radio" name="q5" value="C"> C. BatchInferenceJob</label>
+  <label><input type="radio" name="q5" value="D"> D. CreateModelCustomizationJob</label>
+  <div class="explain">정답 B. 스트리밍 응답이 필요하면 ConverseStream 또는 InvokeModelWithResponseStream을 사용한다.</div>
+</div>
+
+<!-- Q6 -->
+<div class="q" data-answer="C" data-type="single">
+  <div class="q-num">Q6 · Domain 3</div>
+  <div class="q-text">사용자 입력에 혐오 발언·개인정보가 포함되지 않도록 하고, 모델이 특정 주제를 답하지 못하게 막고 싶다. 가장 적합한 Bedrock 기능은?</div>
+  <label><input type="radio" name="q6" value="A"> A. Provisioned Throughput</label>
+  <label><input type="radio" name="q6" value="B"> B. Cross-Region Inference</label>
+  <label><input type="radio" name="q6" value="C"> C. Amazon Bedrock Guardrails</label>
+  <label><input type="radio" name="q6" value="D"> D. Prompt Caching</label>
+  <div class="explain">정답 C. Guardrails는 content filter, denied topics, sensitive information filter 등을 제공한다.</div>
+</div>
+
+<!-- Q7 -->
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q7 · Domain 3</div>
+  <div class="q-text">Bedrock 호출 트래픽이 공용 인터넷을 거치지 않고 VPC 내부에서만 흐르게 하려면?</div>
+  <label><input type="radio" name="q7" value="A"> A. VPC Endpoint (PrivateLink) for Amazon Bedrock</label>
+  <label><input type="radio" name="q7" value="B"> B. 인터넷 게이트웨이만 추가</label>
+  <label><input type="radio" name="q7" value="C"> C. Public subnet에 Lambda 배치</label>
+  <label><input type="radio" name="q7" value="D"> D. Security Group에서 0.0.0.0/0 허용</label>
+  <div class="explain">정답 A. PrivateLink 기반 VPC Endpoint를 사용하면 트래픽이 AWS 네트워크 내부에 머문다.</div>
+</div>
+
+<!-- Q8 -->
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q8 · Domain 4</div>
+  <div class="q-text">동일한 시스템 프롬프트와 긴 컨텍스트를 반복 호출하는 애플리케이션의 토큰 비용을 줄이는 가장 효과적인 방법은?</div>
+  <label><input type="radio" name="q8" value="A"> A. 매번 더 큰 모델을 사용</label>
+  <label><input type="radio" name="q8" value="B"> B. Prompt Caching을 활용하고 불필요한 컨텍스트를 제거</label>
+  <label><input type="radio" name="q8" value="C"> C. 모든 요청을 Provisioned Throughput으로만 처리</label>
+  <label><input type="radio" name="q8" value="D"> D. 로그를 모두 비활성화</label>
+  <div class="explain">정답 B. Prompt Caching과 컨텍스트 최적화는 반복 토큰 비용을 크게 줄인다.</div>
+</div>
+
+<!-- Q9 -->
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q9 · Domain 5</div>
+  <div class="q-text">RAG 응답의 관련성과 사실 정확도를 체계적으로 평가하고 싶다. 어떤 접근이 적합한가?</div>
+  <label><input type="radio" name="q9" value="A"> A. Amazon Bedrock Model Evaluation + LLM-as-a-judge 및 RAG 전용 지표(관련성·충실도) 사용</label>
+  <label><input type="radio" name="q9" value="B"> B. 정확도(Accuracy) 메트릭만으로 분류 모델처럼 평가</label>
+  <label><input type="radio" name="q9" value="C"> C. 평가 없이 프로덕션에 바로 배포</label>
+  <label><input type="radio" name="q9" value="D"> D. CPU 사용률만 모니터링</label>
+  <div class="explain">정답 A. 생성형 AI는 전통 ML 메트릭만으로는 부족하며, Model Evaluation과 RAG 품질 지표가 필요하다.</div>
+</div>
+
+<!-- Q10 -->
+<div class="q" data-answer="C" data-type="single">
+  <div class="q-num">Q10 · Domain 1</div>
+  <div class="q-text">검색 품질을 높이기 위해 벡터 검색과 키워드 검색을 결합하고 싶다. 이를 무엇이라고 하는가?</div>
+  <label><input type="radio" name="q10" value="A"> A. Fine-tuning</label>
+  <label><input type="radio" name="q10" value="B"> B. Prompt engineering</label>
+  <label><input type="radio" name="q10" value="C"> C. Hybrid search</label>
+  <label><input type="radio" name="q10" value="D"> D. Model distillation</label>
+  <div class="explain">정답 C. Hybrid search는 벡터(의미) 검색과 키워드(어휘) 검색을 결합한다.</div>
+</div>
+
+<!-- Q11 -->
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q11 · Domain 2</div>
+  <div class="q-text">여러 단계의 비즈니스 로직을 오케스트레이션하면서 Bedrock 호출을 포함해야 한다. 서버리스로 구현하기에 적합한 서비스는?</div>
+  <label><input type="radio" name="q11" value="A"> A. Amazon EC2 Auto Scaling만 사용</label>
+  <label><input type="radio" name="q11" value="B"> B. AWS Step Functions + Lambda + Bedrock</label>
+  <label><input type="radio" name="q11" value="C"> C. Amazon S3 Transfer Acceleration</label>
+  <label><input type="radio" name="q11" value="D"> D. Amazon Route 53</label>
+  <div class="explain">정답 B. Step Functions는 상태 머신으로 다단계 워크플로를 안정적으로 오케스트레이션한다.</div>
+</div>
+
+<!-- Q12 -->
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q12 · Domain 3</div>
+  <div class="q-text">모델이 검색된 문서에 근거하지 않고 사실과 다른 내용을 생성하는 것을 줄이려면 Guardrails의 어떤 기능을 활용하는가?</div>
+  <label><input type="radio" name="q12" value="A"> A. Contextual grounding / Automated Reasoning checks</label>
+  <label><input type="radio" name="q12" value="B"> B. Provisioned Throughput</label>
+  <label><input type="radio" name="q12" value="C"> C. Cross-Region Inference</label>
+  <label><input type="radio" name="q12" value="D"> D. Model customization job</label>
+  <div class="explain">정답 A. Contextual grounding은 응답이 제공된 컨텍스트에 기반하는지 검증하는 데 도움을 준다.</div>
+</div>
+
+<!-- Q13 -->
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q13 · Domain 4</div>
+  <div class="q-text">예측 가능한 고트래픽이 있고 지연시간을 안정적으로 유지해야 한다. 비용과 성능을 함께 고려할 때 어떤 옵션을 검토하는가?</div>
+  <label><input type="radio" name="q13" value="A"> A. 항상 가장 저렴한 소형 모델만 사용</label>
+  <label><input type="radio" name="q13" value="B"> B. Provisioned Throughput과 On-Demand를 트래픽 패턴에 맞게 조합</label>
+  <label><input type="radio" name="q13" value="C"> C. 모든 요청을 동기 배치로만 처리</label>
+  <label><input type="radio" name="q13" value="D"> D. 로깅을 완전히 끈다</label>
+  <div class="explain">정답 B. Provisioned Throughput은 예약 용량으로 지연시간을 안정화하고, On-Demand는 변동 트래픽에 유연하다.</div>
+</div>
+
+<!-- Q14 -->
+<div class="q" data-answer="C" data-type="single">
+  <div class="q-num">Q14 · Domain 5</div>
+  <div class="q-text">모델이 긴 문서를 처리할 때 컨텍스트 윈도우를 초과해 뒷부분이 잘린다. 우선 확인할 조치는?</div>
+  <label><input type="radio" name="q14" value="A"> A. 인스턴스 타입을 변경</label>
+  <label><input type="radio" name="q14" value="B"> B. VPC를 재생성</label>
+  <label><input type="radio" name="q14" value="C"> C. 청킹 전략·요약·동적 컨텍스트 선택으로 입력 길이를 관리</label>
+  <label><input type="radio" name="q14" value="D"> D. IAM 정책을 삭제</label>
+  <div class="explain">정답 C. Context window overflow는 입력 길이와 청킹/요약 전략으로 해결한다.</div>
+</div>
+
+<!-- Q15 -->
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q15 · Domain 1</div>
+  <div class="q-text">프롬프트 버전을 관리하고 A/B 테스트를 통해 품질을 개선하고 싶다. Bedrock에서 어떤 기능을 활용하는가?</div>
+  <label><input type="radio" name="q15" value="A"> A. Prompt Management / Prompt Flows</label>
+  <label><input type="radio" name="q15" value="B"> B. Amazon SNS만 사용</label>
+  <label><input type="radio" name="q15" value="C"> C. Amazon ECR</label>
+  <label><input type="radio" name="q15" value="D"> D. AWS Config</label>
+  <div class="explain">정답 A. Prompt Management와 Prompt Flows는 버전 관리와 플로우 기반 실험을 지원한다.</div>
+</div>
+
+<!-- Q16 -->
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q16 · Domain 3</div>
+  <div class="q-text">Bedrock 모델 호출에 대한 감사 추적이 필요하다. 어떤 서비스를 중심으로 구성하는가?</div>
+  <label><input type="radio" name="q16" value="A"> A. Amazon Polly</label>
+  <label><input type="radio" name="q16" value="B"> B. AWS CloudTrail (+ 필요 시 Model Invocation Logs)</label>
+  <label><input type="radio" name="q16" value="C"> C. Amazon Lightsail</label>
+  <label><input type="radio" name="q16" value="D"> D. AWS Snowball</label>
+  <div class="explain">정답 B. CloudTrail은 API 호출을 기록하고, Bedrock Model Invocation Logs는 추가 관측성을 제공한다.</div>
+</div>
+
+<!-- Q17 -->
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q17 · Domain 2</div>
+  <div class="q-text">개발자가 사내 코딩 표준과 승인된 라이브러리를 반영한 코드 제안을 받고 싶다. 어떤 서비스를 고려하는가?</div>
+  <label><input type="radio" name="q17" value="A"> A. Amazon Q Developer (커스텀 컨텍스트/규칙 적용)</label>
+  <label><input type="radio" name="q17" value="B"> B. Amazon Transcribe만 사용</label>
+  <label><input type="radio" name="q17" value="C"> C. Amazon Forecast</label>
+  <label><input type="radio" name="q17" value="D"> D. Amazon Personalize</label>
+  <div class="explain">정답 A. Amazon Q Developer는 개발 생산성 도구로 코드 제안과 사내 컨텍스트 통합을 지원한다.</div>
+</div>
+
+<!-- Q18 -->
+<div class="q" data-answer="C" data-type="single">
+  <div class="q-num">Q18 · Domain 4</div>
+  <div class="q-text">모델 호출 지연시간과 토큰 사용량을 실시간으로 모니터링하려면?</div>
+  <label><input type="radio" name="q18" value="A"> A. Amazon S3 수명 주기 정책만 사용</label>
+  <label><input type="radio" name="q18" value="B"> B. Amazon Route 53 헬스체크만 사용</label>
+  <label><input type="radio" name="q18" value="C"> C. Amazon CloudWatch + Bedrock 관련 메트릭/로그</label>
+  <label><input type="radio" name="q18" value="D"> D. AWS Organizations만 사용</label>
+  <div class="explain">정답 C. CloudWatch와 Bedrock 로그/메트릭으로 지연시간·토큰·오류를 관측한다.</div>
+</div>
+
+<!-- Q19 -->
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q19 · Domain 1</div>
+  <div class="q-text">임베딩 모델을 선택할 때 가장 우선적으로 고려할 요소는?</div>
+  <label><input type="radio" name="q19" value="A"> A. 인스턴스 패밀리 이름</label>
+  <label><input type="radio" name="q19" value="B"> B. 차원 수, 다국어 지원, 도메인 적합도, 비용</label>
+  <label><input type="radio" name="q19" value="C"> C. S3 버킷 이름</label>
+  <label><input type="radio" name="q19" value="D"> D. VPC CIDR</label>
+  <div class="explain">정답 B. 임베딩 품질과 비용·언어·도메인 적합도가 검색 성능에 직결된다.</div>
+</div>
+
+<!-- Q20 -->
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q20 · Domain 5</div>
+  <div class="q-text">새로운 프롬프트를 일부 트래픽에만 적용해 품질을 비교한 뒤 전면 배포하고 싶다. 어떤 전략인가?</div>
+  <label><input type="radio" name="q20" value="A"> A. Canary 또는 A/B 테스트 배포</label>
+  <label><input type="radio" name="q20" value="B"> B. 모든 사용자에게 즉시 전면 적용</label>
+  <label><input type="radio" name="q20" value="C"> C. 평가 없이 롤백만 준비</label>
+  <label><input type="radio" name="q20" value="D"> D. 모델을 삭제 후 재생성</label>
+  <div class="explain">정답 A. Canary/A/B로 리스크를 줄이면서 품질을 비교한다.</div>
+</div>
+
+<!-- Q21-40 condensed for length but still useful -->
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q21 · Domain 3</div>
+  <div class="q-text">최소 권한 원칙에 따라 Lambda가 특정 Knowledge Base만 검색하도록 하려면?</div>
+  <label><input type="radio" name="q21" value="A"> A. AdministratorAccess 정책 부여</label>
+  <label><input type="radio" name="q21" value="B"> B. bedrock:Retrieve 등 필요한 액션과 특정 리소스 ARN만 허용하는 IAM 정책</label>
+  <label><input type="radio" name="q21" value="C"> C. 루트 계정 키 사용</label>
+  <label><input type="radio" name="q21" value="D"> D. 모든 리전에 * 권한 부여</label>
+  <div class="explain">정답 B. 최소 권한은 필요한 액션·리소스만 허용하는 것이다.</div>
+</div>
+
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q22 · Domain 1</div>
+  <div class="q-text">문서가 시간당 업데이트되는 대규모 리뷰 데이터에 대해 의미 검색을 제공해야 한다. 개발 노력을 최소화하려면?</div>
+  <label><input type="radio" name="q22" value="A"> A. Bedrock Knowledge Bases + 지원 벡터 스토어 + 동기화 파이프라인</label>
+  <label><input type="radio" name="q22" value="B"> B. 매일 전체 모델을 처음부터 재학습</label>
+  <label><input type="radio" name="q22" value="C"> C. 모든 데이터를 단일 프롬프트에 고정</label>
+  <label><input type="radio" name="q22" value="D"> D. 수동으로 매일 CSV를 업로드</label>
+  <div class="explain">정답 A. Knowledge Bases는 데이터 소스 동기화와 RAG를 관리형으로 제공한다.</div>
+</div>
+
+<div class="q" data-answer="C" data-type="single">
+  <div class="q-num">Q23 · Domain 2</div>
+  <div class="q-text">에이전트가 외부 REST API를 호출해야 한다. Bedrock Agents에서 이를 어떻게 연결하는가?</div>
+  <label><input type="radio" name="q23" value="A"> A. 이미지 생성 모델만 추가</label>
+  <label><input type="radio" name="q23" value="B"> B. S3 버킷 정책만 수정</label>
+  <label><input type="radio" name="q23" value="C"> C. Action Group에 OpenAPI 스키마 또는 Lambda 기반 액션 정의</label>
+  <label><input type="radio" name="q23" value="D"> D. CloudFront 배포만 생성</label>
+  <div class="explain">정답 C. Action Group으로 도구/API를 에이전트에 연결한다.</div>
+</div>
+
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q24 · Domain 4</div>
+  <div class="q-text">간단한 FAQ에는 소형·저비용 모델, 복잡한 분석에는 고성능 모델을 쓰는 전략을 무엇이라고 하는가?</div>
+  <label><input type="radio" name="q24" value="A"> A. Model poisoning</label>
+  <label><input type="radio" name="q24" value="B"> B. Tiered model selection / model cascading</label>
+  <label><input type="radio" name="q24" value="C"> C. Data poisoning</label>
+  <label><input type="radio" name="q24" value="D"> D. Cold start</label>
+  <div class="explain">정답 B. 용도별로 모델을 나누는 티어드/캐스케이딩 전략이다.</div>
+</div>
+
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q25 · Domain 5</div>
+  <div class="q-text">검색 결과가 관련 없어 보이는 경우 우선 점검할 항목이 아닌 것은?</div>
+  <label><input type="radio" name="q25" value="A"> A. EC2 인스턴스 세대</label>
+  <label><input type="radio" name="q25" value="B"> B. 청킹 전략과 오버랩</label>
+  <label><input type="radio" name="q25" value="C"> C. 임베딩 모델과 차원</label>
+  <label><input type="radio" name="q25" value="D"> D. 메타데이터 필터와 hybrid search 설정</label>
+  <div class="explain">정답 A. 검색 품질은 청킹·임베딩·검색 설정과 관련 있다. EC2 세대는 직접 관련이 적다.</div>
+</div>
+
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q26 · Domain 3</div>
+  <div class="q-text">프롬프트 인젝션으로 시스템 지시사항을 무시하게 만드는 공격을 완화하는 방법이 아닌 것은?</div>
+  <label><input type="radio" name="q26" value="A"> A. Guardrails와 입력 검증</label>
+  <label><input type="radio" name="q26" value="B"> B. 사용자 입력을 시스템 프롬프트에 무분별하게 연결</label>
+  <label><input type="radio" name="q26" value="C"> C. 출력 필터링과 역할 분리</label>
+  <label><input type="radio" name="q26" value="D"> D. 도구 호출에 대한 엄격한 권한 제어</label>
+  <div class="explain">정답 B. 사용자 입력을 검증 없이 시스템 프롬프트에 넣는 것은 인젝션에 취약하다.</div>
+</div>
+
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q27 · Domain 1</div>
+  <div class="q-text">멀티모달 입력을 지원하는 Bedrock 모델을 선택할 때 확인해야 할 것은?</div>
+  <label><input type="radio" name="q27" value="A"> A. 모델이 이미지/문서 등 필요한 모달리티를 지원하는지 여부</label>
+  <label><input type="radio" name="q27" value="B"> B. 모델 이름에 “XL”이 들어가는지 여부만</label>
+  <label><input type="radio" name="q27" value="C"> C. S3 버킷 리전만</label>
+  <label><input type="radio" name="q27" value="D"> D. Lambda 메모리 설정만</label>
+  <div class="explain">정답 A. 모달리티 지원 여부가 핵심이다.</div>
+</div>
+
+<div class="q" data-answer="C" data-type="single">
+  <div class="q-num">Q28 · Domain 2</div>
+  <div class="q-text">이벤트 기반으로 문서가 업로드되면 자동으로 Knowledge Base를 갱신하고 알림을 보내고 싶다. 적합한 조합은?</div>
+  <label><input type="radio" name="q28" value="A"> A. Amazon Polly + Transcribe</label>
+  <label><input type="radio" name="q28" value="B"> B. Amazon Lightsail만 사용</label>
+  <label><input type="radio" name="q28" value="C"> C. S3 이벤트 → EventBridge/Lambda → Knowledge Base 동기화 + SNS</label>
+  <label><input type="radio" name="q28" value="D"> D. Amazon Forecast만 사용</label>
+  <div class="explain">정답 C. 이벤트 기반 파이프라인으로 동기화와 알림을 구성한다.</div>
+</div>
+
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q29 · Domain 4</div>
+  <div class="q-text">비용 최적화 시 “토큰 수 × 단가”를 줄이는 방법이 아닌 것은?</div>
+  <label><input type="radio" name="q29" value="A"> A. 프롬프트 압축 및 불필요 컨텍스트 제거</label>
+  <label><input type="radio" name="q29" value="B"> B. 항상 최대 컨텍스트 윈도우를 채워서 호출</label>
+  <label><input type="radio" name="q29" value="C"> C. Prompt Caching 활용</label>
+  <label><input type="radio" name="q29" value="D"> D. 용도에 맞는 더 작은 모델 선택</label>
+  <div class="explain">정답 B. 최대 컨텍스트를 항상 채우면 비용이 증가한다.</div>
+</div>
+
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q30 · Domain 5</div>
+  <div class="q-text">모델이 지시를 자주 무시한다. 우선 시도할 개선이 아닌 것은?</div>
+  <label><input type="radio" name="q30" value="A"> A. 인스턴스 스토리지를 늘린다</label>
+  <label><input type="radio" name="q30" value="B"> B. 시스템 프롬프트를 더 명확하고 구조화한다</label>
+  <label><input type="radio" name="q30" value="C"> C. few-shot 예시를 추가한다</label>
+  <label><input type="radio" name="q30" value="D"> D. 출력 형식(JSON 스키마 등)을 강제한다</label>
+  <div class="explain">정답 A. 지시 무시 문제는 프롬프트 설계와 출력 제약으로 해결한다.</div>
+</div>
+
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q31 · Domain 1</div>
+  <div class="q-text">Reranking을 사용하는 주된 이유는?</div>
+  <label><input type="radio" name="q31" value="A"> A. 모델을 더 작게 만들기 위해</label>
+  <label><input type="radio" name="q31" value="B"> B. 1차 검색 결과의 순위를 질의 관련성에 맞게 재정렬하기 위해</label>
+  <label><input type="radio" name="q31" value="C"> C. S3 비용을 줄이기 위해</label>
+  <label><input type="radio" name="q31" value="D"> D. IAM 권한을 제거하기 위해</label>
+  <div class="explain">정답 B. Reranker는 검색 품질을 높이기 위해 순위를 재조정한다.</div>
+</div>
+
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q32 · Domain 3</div>
+  <div class="q-text">PII가 모델 출력에 포함되지 않도록 하는 방법으로 적절한 것은?</div>
+  <label><input type="radio" name="q32" value="A"> A. Guardrails sensitive information filters + 필요 시 Comprehend 후처리</label>
+  <label><input type="radio" name="q32" value="B"> B. 모든 출력을 공개 S3에 저장</label>
+  <label><input type="radio" name="q32" value="C"> C. 로그를 비활성화만 한다</label>
+  <label><input type="radio" name="q32" value="D"> D. 루트 계정으로 호출</label>
+  <div class="explain">정답 A. Guardrails와 Comprehend로 PII를 탐지·차단한다.</div>
+</div>
+
+<div class="q" data-answer="C" data-type="single">
+  <div class="q-num">Q33 · Domain 2</div>
+  <div class="q-text">모델 응답을 여러 다운스트림 서비스에 비동기로 전달하려면?</div>
+  <label><input type="radio" name="q33" value="A"> A. 동기 HTTP만 사용하고 대기</label>
+  <label><input type="radio" name="q33" value="B"> B. 로컬 파일에만 저장</label>
+  <label><input type="radio" name="q33" value="C"> C. Amazon SNS / SQS / EventBridge를 활용한 이벤트 기반 전달</label>
+  <label><input type="radio" name="q33" value="D"> D. 수동 이메일 전송만 사용</label>
+  <div class="explain">정답 C. 이벤트/메시징 서비스로 비동기 통합을 구성한다.</div>
+</div>
+
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q34 · Domain 4</div>
+  <div class="q-text">Cross-Region Inference를 사용하는 주요 이점은?</div>
+  <label><input type="radio" name="q34" value="A"> A. 규정 준수를 항상 무시할 수 있다</label>
+  <label><input type="radio" name="q34" value="B"> B. 용량·지연시간 측면에서 가용성을 높이고 처리량을 확보</label>
+  <label><input type="radio" name="q34" value="C"> C. 모든 데이터를 강제로 삭제</label>
+  <label><input type="radio" name="q34" value="D"> D. IAM을 비활성화</label>
+  <div class="explain">정답 B. Cross-Region Inference는 용량과 가용성 확보에 도움을 준다. 데이터 거주지 정책은 별도 확인 필요.</div>
+</div>
+
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q35 · Domain 1</div>
+  <div class="q-text">데이터 규정 준수 때문에 특정 리전 밖으로 데이터가 나가지 않아야 한다. 모델 호출 시 확인해야 할 것은?</div>
+  <label><input type="radio" name="q35" value="A"> A. 모델/추론이 허용된 리전 및 데이터 처리 위치 정책</label>
+  <label><input type="radio" name="q35" value="B"> B. 인스턴스 이름만</label>
+  <label><input type="radio" name="q35" value="C"> C. 브라우저 캐시만</label>
+  <label><input type="radio" name="q35" value="D"> D. 키보드 배열</label>
+  <div class="explain">정답 A. 데이터 레지던시와 리전 정책이 핵심이다.</div>
+</div>
+
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q36 · Domain 5</div>
+  <div class="q-text">프로덕션에서 간헐적으로 ValidationError가 발생하며 모델이 JSON 대신 마크다운 표를 반환한다. 우선 조치로 적절한 것은?</div>
+  <label><input type="radio" name="q36" value="A"> A. 전체 리전을 삭제</label>
+  <label><input type="radio" name="q36" value="B"> B. 출력 스키마/포맷 지시를 강화하고 파서 재시도와 검증 로직을 추가</label>
+  <label><input type="radio" name="q36" value="C"> C. 모든 로그를 삭제</label>
+  <label><input type="radio" name="q36" value="D"> D. Guardrails를 제거</label>
+  <div class="explain">정답 B. 구조화 출력 강제와 검증·재시도가 일반적인 해결책이다.</div>
+</div>
+
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q37 · Domain 2</div>
+  <div class="q-text">CI/CD에서 프롬프트와 에이전트 설정을 버전 관리하며 배포하려면?</div>
+  <label><input type="radio" name="q37" value="A"> A. IaC(CDK/CloudFormation) + CodePipeline과 프롬프트 버전 관리</label>
+  <label><input type="radio" name="q37" value="B"> B. 콘솔에서만 수동 클릭</label>
+  <label><input type="radio" name="q37" value="C"> C. 로컬 메모장만 사용</label>
+  <label><input type="radio" name="q37" value="D"> D. 이메일로 설정 공유</label>
+  <div class="explain">정답 A. IaC와 파이프라인으로 재현 가능한 배포를 만든다.</div>
+</div>
+
+<div class="q" data-answer="C" data-type="single">
+  <div class="q-num">Q38 · Domain 3</div>
+  <div class="q-text">Responsible AI 관점에서 모델 결정을 사람이 검토할 수 있게 하는 패턴은?</div>
+  <label><input type="radio" name="q38" value="A"> A. 완전 자동화만 유지</label>
+  <label><input type="radio" name="q38" value="B"> B. 로그를 남기지 않음</label>
+  <label><input type="radio" name="q38" value="C"> C. Human-in-the-loop (예: Augmented AI 등) 도입</label>
+  <label><input type="radio" name="q38" value="D"> D. 모든 출력을 즉시 삭제</label>
+  <div class="explain">정답 C. 중요한 의사결정에는 인간 검토를 넣는다.</div>
+</div>
+
+<div class="q" data-answer="B" data-type="single">
+  <div class="q-num">Q39 · Domain 4</div>
+  <div class="q-text">배치로 대량 문서를  overnight 처리해도 되는 워크로드에 적합한 접근은?</div>
+  <label><input type="radio" name="q39" value="A"> A. 모든 요청을 실시간 스트리밍으로만 처리</label>
+  <label><input type="radio" name="q39" value="B"> B. Batch inference 또는 비동기 처리로 비용·용량 효율화</label>
+  <label><input type="radio" name="q39" value="C"> C. 초저지연 전용 인스턴스만 사용</label>
+  <label><input type="radio" name="q39" value="D"> D. 실시간 챗봇과 동일한 SLA 적용</label>
+  <div class="explain">정답 B. 배치/비동기는 비용과 처리량에 유리하다.</div>
+</div>
+
+<div class="q" data-answer="A" data-type="single">
+  <div class="q-num">Q40 · Domain 1</div>
+  <div class="q-text">Knowledge Base 검색 결과에 메타데이터 필터(예: 부서=HR)를 적용하는 이유는?</div>
+  <label><input type="radio" name="q40" value="A"> A. 관련 없는 문서를 제외해 정확도와 보안을 높이기 위해</label>
+  <label><input type="radio" name="q40" value="B"> B. 모델 학습을 더 느리게 하기 위해</label>
+  <label><input type="radio" name="q40" value="C"> C. 비용을 무조건 증가시키기 위해</label>
+  <label><input type="radio" name="q40" value="D"> D. 로그를 삭제하기 위해</label>
+  <div class="explain">정답 A. 메타데이터 필터는 검색 범위를 제한해 품질과 접근 제어에 도움을 준다.</div>
+</div>
+
+    </form>
+
+    <div class="actions">
+      <button type="button" onclick="grade()">채점하기</button>
+      <button type="button" class="secondary" onclick="resetExam()">다시 풀기</button>
+    </div>
+  </div>
+
+  <script>
+    const answers = {};
+    document.querySelectorAll('.q').forEach((q, i) => {
+      answers['q' + (i+1)] = q.dataset.answer;
+    });
+
+    function grade() {
+      let score = 0;
+      const total = 40;
+      document.querySelectorAll('.q').forEach((q, i) => {
+        const name = 'q' + (i+1);
+        const correct = q.dataset.answer;
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        const explain = q.querySelector('.explain');
+        q.classList.remove('correct', 'wrong');
+        if (selected && selected.value === correct) {
+          score++;
+          q.classList.add('correct');
+        } else {
+          q.classList.add('wrong');
+        }
+        explain.classList.add('show');
+      });
+      const pct = Math.round((score / total) * 100);
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+      result.innerHTML = `<h2>결과: ${score} / ${total} (${pct}%)</h2>
+        <p>${pct >= 75 ? '합격권에 가깝습니다. 오답 위주로 복습하세요.' : '아직 부족합니다. 학습노트를 다시 보고 오답을 복습하세요.'}</p>
+        <p style="margin-top:0.5rem;font-size:0.9rem;color:var(--muted);">실제 시험은 750/1000 스케일 점수입니다. 이 모의고사는 연습용입니다.</p>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetExam() {
+      document.getElementById('exam').reset();
+      document.querySelectorAll('.q').forEach(q => {
+        q.classList.remove('correct', 'wrong');
+        q.querySelector('.explain').classList.remove('show');
+      });
+      document.getElementById('result').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
