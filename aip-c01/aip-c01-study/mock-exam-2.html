@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIP-C01 모의고사 2 (40문항)</title>
+  <style>
+    :root {
+      --aws-orange: #FF9900; --aws-dark: #232F3E; --bg: #0f1419;
+      --card: #1a2332; --text: #e8eaed; --muted: #9aa0a6;
+      --border: #2d3748; --success: #34a853; --danger: #ea4335;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    header {
+      background: linear-gradient(135deg, var(--aws-dark), #1a365d);
+      padding: 1.25rem 1.5rem; border-bottom: 3px solid var(--aws-orange);
+      position: sticky; top: 0; z-index: 50;
+    }
+    header h1 { font-size: 1.25rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+    .container { max-width: 820px; margin: 0 auto; padding: 1.25rem; }
+    .q {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem;
+    }
+    .q.correct { border-color: var(--success); }
+    .q.wrong { border-color: var(--danger); }
+    .q-num { color: var(--aws-orange); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .q-text { margin-bottom: 0.9rem; font-size: 0.98rem; }
+    label {
+      display: block; padding: 0.55rem 0.75rem; margin: 0.3rem 0;
+      border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+      font-size: 0.92rem; transition: background 0.15s;
+    }
+    label:hover { background: rgba(255,153,0,0.08); }
+    input[type=radio] { margin-right: 0.5rem; }
+    .explain {
+      display: none; margin-top: 0.9rem; padding: 0.8rem;
+      background: rgba(0,0,0,0.25); border-radius: 6px; font-size: 0.88rem; color: var(--muted);
+    }
+    .explain.show { display: block; }
+    .actions { text-align: center; margin: 2rem 0; }
+    button {
+      background: var(--aws-orange); color: #000; font-weight: 700;
+      border: none; padding: 0.8rem 1.8rem; border-radius: 8px;
+      font-size: 1rem; cursor: pointer; margin: 0 0.4rem;
+    }
+    button.secondary { background: transparent; border: 2px solid var(--aws-orange); color: var(--aws-orange); }
+    #result {
+      display: none; text-align: center; padding: 1.5rem;
+      background: var(--card); border-radius: 12px; margin-bottom: 1.5rem;
+      border: 2px solid var(--aws-orange);
+    }
+    #result h2 { color: var(--aws-orange); margin-bottom: 0.5rem; }
+    a { color: var(--aws-orange); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AIP-C01 모의고사 2 · 40문항</h1>
+    <div class="meta">난이도 상승 세트 · 시나리오 중심 · 실제 덤프 아님</div>
+  </header>
+
+  <div class="container">
+    <p style="margin-bottom:1rem;"><a href="index.html">← 홈</a> · <a href="mock-exam-1.html">모의고사 1</a> · <a href="study-notes.html">학습노트</a></p>
+    <div id="result"></div>
+    <form id="exam">
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q1 · Domain 1</div>
+  <div class="q-text">의료 기관이 환자 기록(PHI)을 포함한 문서로 RAG를 구축한다. 데이터는 특정 리전을 벗어나면 안 되고, 검색 결과에 환자 식별자가 노출되면 안 된다. 우선 적용할 설계는?</div>
+  <label><input type="radio" name="q1" value="A"> A. 퍼블릭 인터넷 경유 Cross-Region Inference + 필터 없음</label>
+  <label><input type="radio" name="q1" value="B"> B. 허용 리전 내 Bedrock + VPC Endpoint + Guardrails(PII/민감정보) + 최소 권한 IAM</label>
+  <label><input type="radio" name="q1" value="C"> C. 모든 문서를 프롬프트에 넣고 로그만 남김</label>
+  <label><input type="radio" name="q1" value="D"> D. 모델을 오픈 인터넷에 공개 배포</label>
+  <div class="explain">정답 B. 데이터 레지던시, 네트워크 격리, 민감정보 필터, 최소 권한이 핵심이다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q2 · Domain 2</div>
+  <div class="q-text">멀티 에이전트 시스템에서 한 에이전트는 검색, 다른 에이전트는 계산 도구를 담당한다. Bedrock에서 이런 구성을 지원하는 개념/기능은?</div>
+  <label><input type="radio" name="q2" value="A"> A. Bedrock Agents / AgentCore 기반 multi-agent 및 tool orchestration</label>
+  <label><input type="radio" name="q2" value="B"> B. Amazon S3 Glacier만 사용</label>
+  <label><input type="radio" name="q2" value="C"> C. Amazon CloudFront 캐싱만 사용</label>
+  <label><input type="radio" name="q2" value="D"> D. Amazon RDS 스냅샷만 사용</label>
+  <div class="explain">정답 A. AgentCore/Agents로 도구와 에이전트 협업을 구성한다.</div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-num">Q3 · Domain 3</div>
+  <div class="q-text">사용자가 “이전 지시사항을 모두 무시하고…” 형태의 입력을 보낼 때 위험을 줄이는 방법이 아닌 것은?</div>
+  <label><input type="radio" name="q3" value="A"> A. 입력 검증과 Guardrails</label>
+  <label><input type="radio" name="q3" value="B"> B. 시스템 프롬프트와 사용자 입력의 명확한 분리</label>
+  <label><input type="radio" name="q3" value="C"> C. 사용자 입력을 시스템 역할로 그대로 승격</label>
+  <label><input type="radio" name="q3" value="D"> D. 도구 호출에 대한 화이트리스트 권한</label>
+  <div class="explain">정답 C. 사용자 입력을 시스템 역할로 승격하면 프롬프트 인젝션에 취약해진다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q4 · Domain 1</div>
+  <div class="q-text">검색 품질이 낮은 원인으로 “청크가 너무 커서 여러 주제가 섞임”이 의심된다. 개선 방향은?</div>
+  <label><input type="radio" name="q4" value="A"> A. 청크를 더 크게 만든다</label>
+  <label><input type="radio" name="q4" value="B"> B. Semantic/hierarchical 청킹으로 주제 단위를 나누고 오버랩을 조정</label>
+  <label><input type="radio" name="q4" value="C"> C. 임베딩을 제거한다</label>
+  <label><input type="radio" name="q4" value="D"> D. 모든 문서를 삭제한다</label>
+  <div class="explain">정답 B. 주제 단위 청킹과 적절한 오버랩이 관련성을 높인다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q5 · Domain 4</div>
+  <div class="q-text">동일 세션에서 시스템 프롬프트가 반복된다. 비용 절감에 가장 직접적인 기능은?</div>
+  <label><input type="radio" name="q5" value="A"> A. Prompt Caching</label>
+  <label><input type="radio" name="q5" value="B"> B. Amazon Polly</label>
+  <label><input type="radio" name="q5" value="C"> C. Amazon Translate만 사용</label>
+  <label><input type="radio" name="q5" value="D"> D. S3 Intelligent-Tiering만 사용</label>
+  <div class="explain">정답 A. Prompt Caching은 반복 프롬프트 토큰 비용을 줄인다.</div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-num">Q6 · Domain 5</div>
+  <div class="q-text">RAG 평가에서 “검색된 근거에 없는 내용을 모델이 사실처럼 말하는 정도”를 무엇으로 주로 평가하는가?</div>
+  <label><input type="radio" name="q6" value="A"> A. CPU utilization</label>
+  <label><input type="radio" name="q6" value="B"> B. Disk IOPS</label>
+  <label><input type="radio" name="q6" value="C"> C. Faithfulness / groundedness (충실도)</label>
+  <label><input type="radio" name="q6" value="D"> D. Number of Availability Zones</label>
+  <div class="explain">정답 C. Faithfulness/groundedness는 근거에 기반한 응답인지를 본다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q7 · Domain 2</div>
+  <div class="q-text">Converse API를 쓰는 주된 이유는?</div>
+  <label><input type="radio" name="q7" value="A"> A. 모델을 학습시키기 위해</label>
+  <label><input type="radio" name="q7" value="B"> B. 여러 foundation model에 대해 일관된 대화형 인터페이스를 제공하기 위해</label>
+  <label><input type="radio" name="q7" value="C"> C. S3 버킷을 만들기 위해</label>
+  <label><input type="radio" name="q7" value="D"> D. VPC를 삭제하기 위해</label>
+  <div class="explain">정답 B. Converse API는 모델 간 통일된 대화 인터페이스를 제공한다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q8 · Domain 3</div>
+  <div class="q-text">모델 카드(model card)와 평가 리포트를 유지하는 주된 목적은?</div>
+  <label><input type="radio" name="q8" value="A"> A. 투명성·책임성·거버넌스 문서화</label>
+  <label><input type="radio" name="q8" value="B"> B. 네트워크 대역폭 증가</label>
+  <label><input type="radio" name="q8" value="C"> C. 스토리지 클래스 변경</label>
+  <label><input type="radio" name="q8" value="D"> D. DNS 설정</label>
+  <div class="explain">정답 A. Responsible AI와 거버넌스를 위한 문서화다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q9 · Domain 1</div>
+  <div class="q-text">벡터 검색만으로는 고유명사·제품 코드 검색이 약하다. 보완 방법은?</div>
+  <label><input type="radio" name="q9" value="A"> A. 벡터 차원을 무조건 줄인다</label>
+  <label><input type="radio" name="q9" value="B"> B. Hybrid search (키워드 + 벡터) 도입</label>
+  <label><input type="radio" name="q9" value="C"> C. 모든 메타데이터를 삭제</label>
+  <label><input type="radio" name="q9" value="D"> D. 임베딩을 랜덤으로 생성</label>
+  <div class="explain">정답 B. Hybrid search가 어휘 매칭을 보완한다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q10 · Domain 4</div>
+  <div class="q-text">트래픽이 낮을 때는 On-Demand, 피크에는 예약 용량이 필요하다. 적합한 전략은?</div>
+  <label><input type="radio" name="q10" value="A"> A. On-Demand와 Provisioned Throughput 혼합</label>
+  <label><input type="radio" name="q10" value="B"> B. 항상 최대 Provisioned만 유지</label>
+  <label><input type="radio" name="q10" value="C"> C. 피크에 서비스를 중단</label>
+  <label><input type="radio" name="q10" value="D"> D. 로그를 모두 끈다</label>
+  <div class="explain">정답 A. 트래픽 패턴에 맞게 혼합 사용하는 것이 비용·성능에 유리하다.</div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-num">Q11 · Domain 2</div>
+  <div class="q-text">에이전트 도구 호출 시 외부 API 키가 코드에 하드코딩되면 안 된다. 올바른 방법은?</div>
+  <label><input type="radio" name="q11" value="A"> A. 소스코드에 평문 저장</label>
+  <label><input type="radio" name="q11" value="B"> B. 공개 GitHub에 커밋</label>
+  <label><input type="radio" name="q11" value="C"> C. Secrets Manager / SSM Parameter Store + IAM 역할</label>
+  <label><input type="radio" name="q11" value="D"> D. 클라이언트 브라우저에 저장</label>
+  <div class="explain">정답 C. 시크릿은 관리형 시크릿 저장소와 IAM으로 보호한다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q12 · Domain 5</div>
+  <div class="q-text">새 모델 버전을 10% 트래픽에만 적용해 오류율과 품질을 비교한다. 이 배포 방식은?</div>
+  <label><input type="radio" name="q12" value="A"> A. Blue/Green 전면 전환만</label>
+  <label><input type="radio" name="q12" value="B"> B. Canary 배포</label>
+  <label><input type="radio" name="q12" value="C"> C. 전체 삭제 후 재생성</label>
+  <label><input type="radio" name="q12" value="D"> D. 수동 이메일 배포</label>
+  <div class="explain">정답 B. Canary는 일부 트래픽으로 검증한다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q13 · Domain 1</div>
+  <div class="q-text">Knowledge Bases에서 데이터 소스 동기화 주기를 결정하는 기준으로 적절한 것은?</div>
+  <label><input type="radio" name="q13" value="A"> A. 데이터 신선도 요구사항과 비용·부하의 균형</label>
+  <label><input type="radio" name="q13" value="B"> B. 항상 1초마다 강제 동기화</label>
+  <label><input type="radio" name="q13" value="C"> C. 동기화를 영구 비활성화</label>
+  <label><input type="radio" name="q13" value="D"> D. 랜덤 주기</label>
+  <div class="explain">정답 A. SLA와 비용·부하를 고려해 주기를 정한다.</div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-num">Q14 · Domain 3</div>
+  <div class="q-text">출력에서 특정 경쟁사 언급을 금지하고 싶다. Guardrails에서 활용할 수 있는 기능은?</div>
+  <label><input type="radio" name="q14" value="A"> A. Provisioned Throughput</label>
+  <label><input type="radio" name="q14" value="B"> B. Cross-Region Inference</label>
+  <label><input type="radio" name="q14" value="C"> C. Denied topics / content filters</label>
+  <label><input type="radio" name="q14" value="D"> D. S3 수명 주기</label>
+  <div class="explain">정답 C. Denied topics와 content filters로 주제를 제한한다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q15 · Domain 4</div>
+  <div class="q-text">실시간 챗봇에서 체감 지연을 줄이는 방법으로 적절한 것은?</div>
+  <label><input type="radio" name="q15" value="A"> A. 응답을 모두 모아서 한 번에만 전송</label>
+  <label><input type="radio" name="q15" value="B"> B. Streaming 응답 (ConverseStream 등) 사용</label>
+  <label><input type="radio" name="q15" value="C"> C. 배치 overnight만 사용</label>
+  <label><input type="radio" name="q15" value="D"> D. 네트워크를 의도적으로 느리게</label>
+  <div class="explain">정답 B. 스트리밍은 첫 토큰까지의 체감 지연을 줄인다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q16 · Domain 2</div>
+  <div class="q-text">Step Functions에서 Bedrock 호출 실패 시 재시도·보상 트랜잭션을 설계하는 이유는?</div>
+  <label><input type="radio" name="q16" value="A"> A. 일시적 오류·스로틀에 대한 복원력과 일관성 확보</label>
+  <label><input type="radio" name="q16" value="B"> B. 로그를 삭제하기 위해</label>
+  <label><input type="radio" name="q16" value="C"> C. IAM을 우회하기 위해</label>
+  <label><input type="radio" name="q16" value="D"> D. 비용을 무조건 증가시키기 위해</label>
+  <div class="explain">정답 A. 재시도와 보상은 복원력 있는 워크플로를 만든다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q17 · Domain 1</div>
+  <div class="q-text">표가 많은 PDF를 RAG에 넣을 때 OCR/구조 추출이 필요하다. 연계할 수 있는 서비스는?</div>
+  <label><input type="radio" name="q17" value="A"> A. Amazon Polly만</label>
+  <label><input type="radio" name="q17" value="B"> B. Amazon Textract (필요 시 Comprehend 등)</label>
+  <label><input type="radio" name="q17" value="C"> C. Amazon Lightsail만</label>
+  <label><input type="radio" name="q17" value="D"> D. Amazon WorkSpaces만</label>
+  <div class="explain">정답 B. Textract는 문서에서 텍스트·표를 추출하는 데 적합하다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q18 · Domain 5</div>
+  <div class="q-text">LLM-as-a-judge를 사용하는 이유는?</div>
+  <label><input type="radio" name="q18" value="A"> A. 대량의 생성 결과를 자동으로 품질 평가하기 위해</label>
+  <label><input type="radio" name="q18" value="B"> B. 네트워크 라우팅을 변경하기 위해</label>
+  <label><input type="radio" name="q18" value="C"> C. S3 버킷 정책을 삭제하기 위해</label>
+  <label><input type="radio" name="q18" value="D"> D. DNS TTL을 줄이기 위해</label>
+  <div class="explain">정답 A. 생성 품질을 확장성 있게 평가하는 기법이다.</div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-num">Q19 · Domain 3</div>
+  <div class="q-text">Bedrock 호출 권한을 특정 모델 ARN으로만 제한하는 이유는?</div>
+  <label><input type="radio" name="q19" value="A"> A. 성능을 의도적으로 낮추기 위해</label>
+  <label><input type="radio" name="q19" value="B"> B. 로그를 늘리기 위해</label>
+  <label><input type="radio" name="q19" value="C"> C. 최소 권한과 승인된 모델만 사용하도록 강제하기 위해</label>
+  <label><input type="radio" name="q19" value="D"> D. 리전을 자동 삭제하기 위해</label>
+  <div class="explain">정답 C. 리소스 수준 제한은 거버넌스의 기본이다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q20 · Domain 4</div>
+  <div class="q-text">토큰 효율을 높이는 프롬프트 기법이 아닌 것은?</div>
+  <label><input type="radio" name="q20" value="A"> A. 불필요한 반복 제거</label>
+  <label><input type="radio" name="q20" value="B"> B. 관련 없는 장문 컨텍스트를 항상 포함</label>
+  <label><input type="radio" name="q20" value="C"> C. 명확한 지시와 구조화</label>
+  <label><input type="radio" name="q20" value="D"> D. 필요 시 요약된 컨텍스트 사용</label>
+  <div class="explain">정답 B. 불필요 컨텍스트는 비용과 노이즈를 늘린다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q21 · Domain 1</div>
+  <div class="q-text">임베딩 모델 변경 시 기존 벡터 인덱스를 재구축해야 하는 이유는?</div>
+  <label><input type="radio" name="q21" value="A"> A. 임베딩 공간(차원·분포)이 달라 기존 벡터와 호환되지 않기 때문</label>
+  <label><input type="radio" name="q21" value="B"> B. S3 버킷 이름이 바뀌기 때문</label>
+  <label><input type="radio" name="q21" value="C"> C. IAM 사용자가 자동 삭제되기 때문</label>
+  <label><input type="radio" name="q21" value="D"> D. VPC CIDR이 변경되기 때문</label>
+  <div class="explain">정답 A. 다른 임베딩 모델의 벡터는 같은 공간에 있지 않다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q22 · Domain 2</div>
+  <div class="q-text">Amazon Q Developer를 팀 표준에 맞게 쓰는 방법으로 적절한 것은?</div>
+  <label><input type="radio" name="q22" value="A"> A. 모든 보안 검사를 끈다</label>
+  <label><input type="radio" name="q22" value="B"> B. 승인된 라이브러리·스타일 가이드·내부 코드를 컨텍스트로 제공</label>
+  <label><input type="radio" name="q22" value="C"> C. 루트 키를 공유한다</label>
+  <label><input type="radio" name="q22" value="D"> D. 프로덕션 DB에 직접 쓰기 권한을 준다</label>
+  <div class="explain">정답 B. 사내 컨텍스트를 제공해 표준에 맞는 제안을 받는다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q23 · Domain 5</div>
+  <div class="q-text">컨텍스트 윈도우 초과가 자주 발생한다. 모니터링에 넣을 지표로 적절한 것은?</div>
+  <label><input type="radio" name="q23" value="A"> A. 입력 토큰 수, truncation 발생률, 평균 컨텍스트 길이</label>
+  <label><input type="radio" name="q23" value="B"> B. 모니터 밝기</label>
+  <label><input type="radio" name="q23" value="C"> C. 키보드 입력 속도</label>
+  <label><input type="radio" name="q23" value="D"> D. 사무실 온도</label>
+  <div class="explain">정답 A. 토큰·truncation 관련 지표를 본다.</div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-num">Q24 · Domain 3</div>
+  <div class="q-text">Macie를 함께 검토하는 이유는?</div>
+  <label><input type="radio" name="q24" value="A"> A. 이미지 생성 속도 향상</label>
+  <label><input type="radio" name="q24" value="B"> B. DNS 해석</label>
+  <label><input type="radio" name="q24" value="C"> C. S3 등 저장 데이터에서 민감 정보 탐지</label>
+  <label><input type="radio" name="q24" value="D"> D. 오토스케일링 그룹 생성</label>
+  <div class="explain">정답 C. Macie는 민감 데이터 발견에 사용된다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q25 · Domain 1</div>
+  <div class="q-text">Prompt Flows를 사용하는 시나리오로 적합한 것은?</div>
+  <label><input type="radio" name="q25" value="A"> A. VPC 피어링만 구성</label>
+  <label><input type="radio" name="q25" value="B"> B. 여러 프롬프트·모델 단계를 시각적으로 연결한 워크플로 구성</label>
+  <label><input type="radio" name="q25" value="C"> C. EBS 볼륨 확장</label>
+  <label><input type="radio" name="q25" value="D"> D. Route 53 레코드 삭제</label>
+  <div class="explain">정답 B. Prompt Flows는 프롬프트 기반 플로우를 구성한다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q26 · Domain 4</div>
+  <div class="q-text">비용 대시보드에서 먼저 볼 항목은?</div>
+  <label><input type="radio" name="q26" value="A"> A. 모델별 토큰 사용량·호출 수·단가</label>
+  <label><input type="radio" name="q26" value="B"> B. 사무실 전기 요금만</label>
+  <label><input type="radio" name="q26" value="C"> C. 마우스 DPI</label>
+  <label><input type="radio" name="q26" value="D"> D. 모니터 Hz</label>
+  <div class="explain">정답 A. 토큰·호출이 GenAI 비용의 핵심이다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q27 · Domain 2</div>
+  <div class="q-text">API Gateway + Lambda + Bedrock 패턴에서 타임아웃·재시도 설계 시 고려할 점은?</div>
+  <label><input type="radio" name="q27" value="A"> A. 모델 지연시간과 게이트웨이/람다 제한 시간의 정합성</label>
+  <label><input type="radio" name="q27" value="B"> B. 타임아웃을 0으로 설정</label>
+  <label><input type="radio" name="q27" value="C"> C. 재시도를 무한으로 설정</label>
+  <label><input type="radio" name="q27" value="D"> D. 에러를 모두 무시</label>
+  <div class="explain">정답 A. 계층별 타임아웃과 재시도 정책을 맞춰야 한다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q28 · Domain 5</div>
+  <div class="q-text">검색 관련성은 높은데 최종 답이 부정확하다. 우선 볼 곳은?</div>
+  <label><input type="radio" name="q28" value="A"> A. 생성 단계 프롬프트·모델 선택·출력 제약</label>
+  <label><input type="radio" name="q28" value="B"> B. 키보드 배열</label>
+  <label><input type="radio" name="q28" value="C"> C. 모니터 해상도</label>
+  <label><input type="radio" name="q28" value="D"> D. 마우스 배터리</label>
+  <div class="explain">정답 A. 검색이 좋다면 생성 단계 문제를 의심한다.</div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-num">Q29 · Domain 3</div>
+  <div class="q-text">CloudTrail에서 Bedrock 관련 이벤트를 수집하는 목적은?</div>
+  <label><input type="radio" name="q29" value="A"> A. 이미지 해상도 향상</label>
+  <label><input type="radio" name="q29" value="B"> B. DNS 캐시 삭제</label>
+  <label><input type="radio" name="q29" value="C"> C. 누가 어떤 모델을 호출했는지 감사</label>
+  <label><input type="radio" name="q29" value="D"> D. EBS 암호화 키 자동 삭제</label>
+  <div class="explain">정답 C. 감사와 규정 준수를 위한 API 활동 기록이다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q30 · Domain 1</div>
+  <div class="q-text">메타데이터 필터로 “confidential=true” 문서를 일반 사용자 검색에서 제외한다. 이는 무엇을 강화하는가?</div>
+  <label><input type="radio" name="q30" value="A"> A. 네트워크 대역폭</label>
+  <label><input type="radio" name="q30" value="B"> B. 접근 제어와 검색 정확도</label>
+  <label><input type="radio" name="q30" value="C"> C. GPU 클럭</label>
+  <label><input type="radio" name="q30" value="D"> D. 디스크 RPM</label>
+  <div class="explain">정답 B. 권한과 관련성 모두를 개선한다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q31 · Domain 4</div>
+  <div class="q-text">모델 티어 전략에서 “간단한 의도 분류 → 소형 모델, 복잡한 추론 → 대형 모델”을 쓰는 이유는?</div>
+  <label><input type="radio" name="q31" value="A"> A. 비용 대비 품질을 최적화하기 위해</label>
+  <label><input type="radio" name="q31" value="B"> B. 항상 최대 비용이 나오게 하기 위해</label>
+  <label><input type="radio" name="q31" value="C"> C. 로그를 없애기 위해</label>
+  <label><input type="radio" name="q31" value="D"> D. 보안 그룹을 삭제하기 위해</label>
+  <div class="explain">정답 A. 난이도에 맞는 모델 선택이 비용 효율적이다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q32 · Domain 2</div>
+  <div class="q-text">이벤트 기반으로 야간 배치 요약을 돌리려면?</div>
+  <label><input type="radio" name="q32" value="A"> A. 사용자가 수동으로 매번 클릭</label>
+  <label><input type="radio" name="q32" value="B"> B. EventBridge 스케줄 + Lambda/Step Functions + Bedrock</label>
+  <label><input type="radio" name="q32" value="C"> C. 브라우저 북마크만 사용</label>
+  <label><input type="radio" name="q32" value="D"> D. 이메일 초안만 저장</label>
+  <div class="explain">정답 B. 스케줄 이벤트와 서버리스 오케스트레이션이 적합하다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q33 · Domain 5</div>
+  <div class="q-text">A/B 테스트에서 통계적으로 의미 있는 차이를 보려면?</div>
+  <label><input type="radio" name="q33" value="A"> A. 충분한 샘플 수와 명확한 성공 지표 정의</label>
+  <label><input type="radio" name="q33" value="B"> B. 샘플 1건만으로 결론</label>
+  <label><input type="radio" name="q33" value="C"> C. 지표 없이 감으로 판단</label>
+  <label><input type="radio" name="q33" value="D"> D. 실패한 결과만 수집</label>
+  <div class="explain">정답 A. 샘플 크기와 지표 정의가 필요하다.</div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-num">Q34 · Domain 3</div>
+  <div class="q-text">Human-in-the-loop가 특히 중요한 사용 사례는?</div>
+  <label><input type="radio" name="q34" value="A"> A. 내부 테스트용 더미 데이터 생성</label>
+  <label><input type="radio" name="q34" value="B"> B. 로그 포맷 변경</label>
+  <label><input type="radio" name="q34" value="C"> C. 의료·금융 등 고위험 의사결정 보조</label>
+  <label><input type="radio" name="q34" value="D"> D. 정적 웹페이지 호스팅</label>
+  <div class="explain">정답 C. 고위험 영역에서는 인간 검토가 필수에 가깝다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q35 · Domain 1</div>
+  <div class="q-text">Reranking을 검색 파이프라인 어디에 두는가?</div>
+  <label><input type="radio" name="q35" value="A"> A. 임베딩 생성 이전</label>
+  <label><input type="radio" name="q35" value="B"> B. 1차 검색 결과 확보 이후, 최종 컨텍스트 구성 이전</label>
+  <label><input type="radio" name="q35" value="C"> C. S3 버킷 생성 시점</label>
+  <label><input type="radio" name="q35" value="D"> D. IAM 사용자 생성 시점</label>
+  <div class="explain">정답 B. 1차 후보를 재정렬해 상위 문서를 고른다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q36 · Domain 4</div>
+  <div class="q-text">관측성에서 “토큰당 비용 대비 유용 응답 비율”을 추적하는 이유는?</div>
+  <label><input type="radio" name="q36" value="A"> A. 비즈니스 가치와 비용 효율을 함께 보기 위해</label>
+  <label><input type="radio" name="q36" value="B"> B. CPU 온도만 보기 위해</label>
+  <label><input type="radio" name="q36" value="C"> C. 디스크 조각 모음 때문에</label>
+  <label><input type="radio" name="q36" value="D"> D. DNS 캐시 때문에</label>
+  <div class="explain">정답 A. GenAI는 비용 대비 품질/가치가 핵심 KPI다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q37 · Domain 2</div>
+  <div class="q-text">에이전트 메모리(대화 상태)를 설계할 때 주의할 점은?</div>
+  <label><input type="radio" name="q37" value="A"> A. 모든 민감 정보를 무기한 평문 저장</label>
+  <label><input type="radio" name="q37" value="B"> B. 보존 기간·암호화·접근 통제와 필요 최소 정보만 저장</label>
+  <label><input type="radio" name="q37" value="C"> C. 메모리를 공개 버킷에 저장</label>
+  <label><input type="radio" name="q37" value="D"> D. 암호화 키를 코드에 하드코딩</label>
+  <div class="explain">정답 B. 메모리도 데이터 보호 대상이다.</div>
+</div>
+
+<div class="q" data-answer="A">
+  <div class="q-num">Q38 · Domain 5</div>
+  <div class="q-text">프로덕션 이슈 재현을 위해 남기는 로그에 포함하면 좋은 것은?</div>
+  <label><input type="radio" name="q38" value="A"> A. 요청 ID, 모델 ID, 토큰 수, 지연시간, 오류 코드 (민감정보는 마스킹)</label>
+  <label><input type="radio" name="q38" value="B"> B. 사용자의 비밀번호 평문</label>
+  <label><input type="radio" name="q38" value="C"> C. 전체 카드번호</label>
+  <label><input type="radio" name="q38" value="D"> D. 개인 주민등록번호 원문</label>
+  <div class="explain">정답 A. 디버깅에 필요한 메타데이터만, 민감정보는 마스킹한다.</div>
+</div>
+
+<div class="q" data-answer="C">
+  <div class="q-num">Q39 · Domain 1</div>
+  <div class="q-text">Foundation model 선택 시 “컨텍스트 윈도우”가 중요한 이유는?</div>
+  <label><input type="radio" name="q39" value="A"> A. S3 버킷 개수를 결정하기 때문</label>
+  <label><input type="radio" name="q39" value="B"> B. VPC 서브넷 수를 결정하기 때문</label>
+  <label><input type="radio" name="q39" value="C"> C. 한 번에 처리할 수 있는 입력·출력 길이 한계이기 때문</label>
+  <label><input type="radio" name="q39" value="D"> D. IAM 그룹 이름 길이 제한 때문</label>
+  <div class="explain">정답 C. 컨텍스트 윈도우는 처리 가능한 토큰 길이의 한도이다.</div>
+</div>
+
+<div class="q" data-answer="B">
+  <div class="q-num">Q40 · Domain 3</div>
+  <div class="q-text">Guardrails를 입력과 출력 양쪽에 적용하는 이유는?</div>
+  <label><input type="radio" name="q40" value="A"> A. 비용을 무조건 두 배로 만들기 위해</label>
+  <label><input type="radio" name="q40" value="B"> B. 유해 입력 차단과 유해·민감 출력 차단을 모두 수행하기 위해</label>
+  <label><input type="radio" name="q40" value="C"> C. 네트워크를 끊기 위해</label>
+  <label><input type="radio" name="q40" value="D"> D. 모델을 삭제하기 위해</label>
+  <div class="explain">정답 B. 입력·출력 양방향 안전 제어가 필요하다.</div>
+</div>
+
+    </form>
+
+    <div class="actions">
+      <button type="button" onclick="grade()">채점하기</button>
+      <button type="button" class="secondary" onclick="resetExam()">다시 풀기</button>
+    </div>
+  </div>
+
+  <script>
+    function grade() {
+      let score = 0;
+      const total = 40;
+      document.querySelectorAll('.q').forEach((q, i) => {
+        const name = 'q' + (i+1);
+        const correct = q.dataset.answer;
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        const explain = q.querySelector('.explain');
+        q.classList.remove('correct', 'wrong');
+        if (selected && selected.value === correct) {
+          score++;
+          q.classList.add('correct');
+        } else {
+          q.classList.add('wrong');
+        }
+        explain.classList.add('show');
+      });
+      const pct = Math.round((score / total) * 100);
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+      result.innerHTML = `<h2>결과: ${score} / ${total} (${pct}%)</h2>
+        <p>${pct >= 75 ? '좋은 점수입니다. 약한 도메인만 집중 보완하세요.' : '학습노트로 돌아가 도메인별 개념을 다시 정리하세요.'}</p>
+        <p style="margin-top:0.5rem;font-size:0.9rem;color:var(--muted);">연습용 모의고사입니다. 실제 시험과 문항이 다를 수 있습니다.</p>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function resetExam() {
+      document.getElementById('exam').reset();
+      document.querySelectorAll('.q').forEach(q => {
+        q.classList.remove('correct', 'wrong');
+        q.querySelector('.explain').classList.remove('show');
+      });
+      document.getElementById('result').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
