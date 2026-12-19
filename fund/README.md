@@ -1,15 +1,15 @@
 # 펀드자문 학습노트
 
-[사이트 열기](https://osaac-jh.github.io/cert-fund/) · [전체 목차](https://osaac-jh.github.io/cert-fund/index.html)
+[사이트 열기](https://osaac-jh.github.io/cert/fund/) · [전체 목차](https://osaac-jh.github.io/cert/fund/index.html)
 
 - 통합 학습노트: 핵심 개념 80개, 개념문제 20개, 심화문제 20개
 - 빈출 모의고사 01: 100문항, 자동채점·해설·오답/미응답 필터·기록 저장
-- `해커스/`: 해커스 2026 학습노트 11개 장(01-01~02-05)과 섹션 인덱스(`해커스/index.html`)
+- `해커스/`: 해커스 2026 학습노트 15개 장(01-01~03-04)과 섹션 인덱스(`해커스/index.html`)
 - `index.html`은 주제별·과목별 바로가기를 제공하는 사이트맵입니다.
 
 ## 배포
 
-GitHub Pages의 게시 원본은 `main` 브랜치의 `/ (root)`입니다. 루트 파일을 변경하면 자동 배포됩니다. `.nojekyll`로 정적 HTML을 그대로 제공합니다.
+`fund/` 안의 자료와 목차를 수정해 `main`에 올리면 [공통 배포 절차](../README.md)에 따라 게시됩니다. 배포본에서는 로컬 교재 PDF를 여는 버튼을 빼고 이미지와 쪽수를 유지합니다.
 
 ## 자료 기준
 

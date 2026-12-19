@@ -1,6 +1,6 @@
 # ADsP 학습실
 
-[학습실 열기](https://osaac-jh.github.io/cert-adsp/) · [학습노트](https://osaac-jh.github.io/cert-adsp/#notes) · [모의고사](https://osaac-jh.github.io/cert-adsp/#mocks)
+[학습실 열기](https://osaac-jh.github.io/cert/adsp/) · [학습노트](https://osaac-jh.github.io/cert/adsp/#notes) · [모의고사](https://osaac-jh.github.io/cert/adsp/#mocks)
 
 과목별 개념을 읽고 문제를 풀며 틀린 내용을 복습하는 데이터분석 준전문가(ADsP) 학습 자료입니다.
 

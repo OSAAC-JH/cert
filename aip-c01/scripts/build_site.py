@@ -79,7 +79,8 @@ def build(output):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)
     index = make_index(items)
-    (ROOT / 'index.html').write_text(index, encoding='utf-8')
+    if output == ROOT / '_site':
+        (ROOT / 'index.html').write_text(index, encoding='utf-8')
     (output / 'index.html').write_text(index, encoding='utf-8')
     (output / '.nojekyll').touch()
     print(f'Built {len(items)} documents: {sum(i["kind"] == "exam" for i in items)} exams, {sum(i["kind"] == "notes" for i in items)} notes')
@@ -92,7 +93,6 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, default=ROOT / '_site')
     args = parser.parse_args()
     output = args.output.resolve()
-    # The output must stay in the dedicated _site folder to prevent scanning its own build.
-    if output != (ROOT / '_site').resolve():
-        raise SystemExit('Output must be the repository _site directory.')
+    if output not in {ROOT / '_site', ROOT.parent / '_site' / ROOT.name}:
+        raise SystemExit('Choose the standalone or combined Pages build directory.')
     build(output)

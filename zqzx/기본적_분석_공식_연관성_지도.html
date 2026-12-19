@@ -755,6 +755,7 @@
       if (selected && focus) t.focus();
     });
   }
+  if (location.hash === '#eva') selectTab('tab-eva', false);
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { selectTab(t.id, false); window.scrollTo({top:0, behavior:'smooth'}); });
     t.addEventListener('keydown', function (e) {

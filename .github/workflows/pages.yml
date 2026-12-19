@@ -1,4 +1,4 @@
-name: Deploy study site to GitHub Pages
+name: Deploy certification sites
 
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build catalog and static files
+      - name: Build and check study sites
         run: python scripts/build_site.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
