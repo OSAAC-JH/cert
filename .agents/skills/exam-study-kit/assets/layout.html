@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>@@TITLE@@</title>
+<script>
+try {
+ const t=localStorage.getItem('@@NS@@.theme');
+ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
+ if(localStorage.getItem('@@NS@@.large')==='1')document.documentElement.classList.add('large');
+} catch {}
+</script>
+<style>@@CSS@@</style>
+</head>
+<body>
+@@ICONS@@
+<a class="skip" href="#content">본문 바로가기</a>
+<header>
+ <div class="head bounds">
+  @@MENU@@
+  <a class="brand" href="./index.html" aria-label="@@COURSE@@ 홈"><svg aria-hidden="true" viewBox="0 0 36 36" width="33" height="33"><rect width="36" height="36" rx="10" fill="#6846dd"/><path d="M6.5 9.5q5.5-1 10.5 2v15q-5-3-10.5-2z" fill="#fff"/><path d="M29.5 9.5q-5.5-1-10.5 2v15q5-3 10.5-2z" fill="#d8d1ff"/><path d="M19 11.5V24q3-3.5 7-4.2V6.5q-4.2 1-7 5" fill="#fff"/></svg><span>@@COURSE@@</span></a>
+  <nav class="modes" aria-label="학습 메뉴">@@NAV@@</nav>
+  <div class="tools">
+   <button class="icon" id="size" aria-label="본문 글자 크게" title="본문 글자 크게" aria-pressed="false">가<span>+</span></button>
+   <button class="icon" id="theme" aria-label="다크 모드"></button>
+  </div>
+ </div>
+</header>
+<div class="bounds" id="unsaved" hidden role="status">브라우저 저장소를 사용할 수 없어 이 화면을 닫으면 기록이 사라집니다.</div>
+@@BODY@@
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="d-head"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="닫기">@@CLOSE@@</button></div>
+ <div id="d-body"></div>
+</dialog>
+<div class="sr" role="status" id="live"></div>
+<script type="application/json" id="config">@@CONFIG@@</script>
+<script>
+(() => {
+'use strict';
+@@COMMON_JS@@
+@@PAGE_JS@@
+})();
+</script>
+</body>
+</html>

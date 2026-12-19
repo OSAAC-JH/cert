@@ -1,0 +1,4 @@
+interface:
+  display_name: "시험 학습노트와 모의고사"
+  short_description: "cert에 시험 폴더를 추가하고 학습노트와 모의고사를 관리합니다"
+  default_prompt: "$exam-study-kit으로 cert에 새 시험 폴더를 추가하고 첨부 자료로 학습노트와 모의고사를 만들어 검증해 줘."

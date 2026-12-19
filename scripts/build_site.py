@@ -1,5 +1,6 @@
 """Publish the exam folders under /cert/ and check their local links."""
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 import shutil
@@ -7,10 +8,12 @@ import subprocess
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
 
+from new_exam import BASE, course_id
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
-BASE = "https://osaac-jh.github.io/cert/"
 STATIC = ("zqzx", "fund", "adsp")
+KIT = ROOT / ".agents/skills/exam-study-kit"
 ASSETS = {
     ".html", ".htm", ".js", ".css", ".json", ".xml", ".jpg", ".jpeg", ".png",
     ".gif", ".svg", ".webp", ".ico", ".woff", ".woff2", ".mp3", ".mp4",
@@ -65,6 +68,31 @@ class Links(HTMLParser):
             self.count += 1
 
 
+def build_courses(root, site):
+    """Render registered courses, without copying JSON or the skill to Pages."""
+    exams = []
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    for source in sorted(root.glob("*/course/course.json")):
+        folder = source.parents[1]
+        if folder.name.startswith((".", "_")):
+            continue
+        code = folder.name
+        if code in (*STATIC, "aip-c01") or (folder / "index.html").exists():
+            raise ValueError(f"{code} already has an HTML site. Keep its existing build method.")
+        if any(p.is_symlink() for p in (folder, source.parent, source)):
+            raise ValueError(f"Use a regular course folder: {source}")
+        expected = course_id(code)
+        data = json.loads(source.read_text(encoding="utf-8-sig"))
+        if not isinstance(data, dict) or data.get("id") != expected:
+            raise ValueError(f"{source} requires id {expected!r}")
+        if f"]({BASE}{code}/)" not in readme:
+            raise ValueError(f"Add the {code} link to README.md before publishing.")
+        subprocess.run([sys.executable, KIT / "scripts/build.py", source,
+                        "--out", site / code], check=True)
+        exams.append(code)
+    return exams
+
+
 def main():
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -73,6 +101,7 @@ def main():
     # AIP-C01 builds its catalog from its own HTML titles.
     subprocess.run([sys.executable, ROOT / "aip-c01/scripts/build_site.py",
                     "--output", SITE / "aip-c01"], check=True)
+    courses = build_courses(ROOT, SITE)
     # The README is the only cross-exam directory.
     (SITE / "index.html").write_text(
         '<!doctype html><html lang="ko"><meta charset="utf-8">'
@@ -81,7 +110,7 @@ def main():
         '<a href="https://github.com/OSAAC-JH/cert#readme">시험별 바로가기</a></html>\n',
         encoding="utf-8",
     )
-    for exam in (*STATIC, "aip-c01"):
+    for exam in (*STATIC, "aip-c01", *courses):
         folder = SITE / exam
         if not (folder / "index.html").is_file():
             raise FileNotFoundError(f"Missing {exam}/index.html")

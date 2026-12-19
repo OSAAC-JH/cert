@@ -22,6 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Test exam templates
+        working-directory: .agents/skills/exam-study-kit
+        run: python -m unittest discover -s tests -v
+      - name: Test course registration and publishing paths
+        run: python -m unittest discover -s tests -v
       - name: Build and check study sites
         run: python scripts/build_site.py
       - name: Configure Pages

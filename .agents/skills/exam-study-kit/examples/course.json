@@ -1,0 +1,12 @@
+{
+  "id": "data-workshop",
+  "title": "데이터 읽기",
+  "intro": "표와 숫자에서 의미를 찾는 기초 연습",
+  "notes": [
+    "notes/summary.json",
+    "notes/rates.json"
+  ],
+  "mocks": [
+    "mocks/first.json"
+  ]
+}
