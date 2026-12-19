@@ -1,0 +1,3132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>채권시장 · 제6장 | 증권자문 학습노트</title>
+<script>
+try {
+ const t=localStorage.getItem('bond.v1.theme');
+ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
+ if(localStorage.getItem('bond.v1.large')==='1')document.documentElement.classList.add('large');
+} catch {}
+</script>
+<style>
+:root{
+ color-scheme:light;--bg:#f7f8fc;--ink:#1b2135;--sub:#565e75;--faint:#697289;--paper:white;--line:#e1e5ef;--soft:#f5f6fb;
+ --accent:#6240d5;--tint:#eeeaff;--edge:#d8ceff;--ok:#087855;--good:#e9faf4;--bad:#be3844;--wrong:#fff1f1;--gold:#a35a03;--warm:#fff7e8;
+ --bar:69px;--body:.96rem;--shade:0 2px 5px #24265204;--muted:var(--sub);
+ font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif
+}
+:root.large{--body:1.1rem}
+:root[data-theme=dark]{color-scheme:dark;--bg:#131522;--ink:#f5f4ff;--sub:#c0c5dc;--faint:#a2aac5;--paper:#1d2131;--line:#333a50;--soft:#272c40;--accent:#bba9ff;--tint:#342d56;--edge:#504479;--ok:#75e1bb;--good:#123b36;--bad:#ff9aa4;--wrong:#45272f;--gold:#ffc370;--warm:#382f26}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#131522;--ink:#f5f4ff;--sub:#c0c5dc;--faint:#a2aac5;--paper:#1d2131;--line:#333a50;--soft:#272c40;--accent:#bba9ff;--tint:#342d56;--edge:#504479;--ok:#75e1bb;--good:#123b36;--bad:#ff9aa4;--wrong:#45272f;--gold:#ffc370;--warm:#382f26}}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 16px);accent-color:var(--accent);-webkit-text-size-adjust:100%}
+body,h1,h2,h3,h4,p,ul{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);line-height:1.6;letter-spacing:-.022em;word-break:keep-all;overflow-wrap:break-word}
+a,button{cursor:pointer;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;letter-spacing:inherit}
+button{background:none;padding:0;border:none}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main:focus,.pane:focus,.q-card:focus,article:focus{outline:none}
+[hidden]{display:none!important}
+.ic{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.skip,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{clip-path:none;top:8px;left:8px;width:auto;height:auto;padding:10px;background:var(--paper);z-index:20}
+.bounds{width:min(1216px,94%);margin-inline:auto}
+header{height:var(--bar);position:sticky;inset-block-start:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.head,.brand,.modes,.modes a,.tools,.compare,.icon,.primary,.quiet,.outline,.to-next,.end,.quick,.mark,.d-head,.actions,footer,footer a,.q-meta,.pager,.progress-label,.summary-heading,.summary h3,.side-heading,.menu-item,.eyebrow,.hero p,.switcher{display:flex;align-items:center}
+.head{height:100%;justify-content:space-between;gap:15px}
+.brand{font-size:1.1rem;font-weight:800;gap:10px;letter-spacing:-.05em}
+.brand b{font-weight:700;color:var(--accent)}
+.modes{height:100%;gap:clamp(20px,3vw,44px)}
+.modes a{height:100%;gap:7px;font-size:.96rem;font-weight:600;color:var(--sub);position:relative}
+.modes a[aria-current]{color:var(--accent);font-weight:750}
+.modes a[aria-current]::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--accent);border-radius:3px}
+.modes small{padding:0 5px;background:var(--tint);color:var(--accent);font-size:.72rem;border-radius:5px}
+.tools,.compare{gap:5px;color:var(--sub)}
+.compare{font-size:.84rem;font-weight:600;min-height:44px;gap:6px;margin-right:6px}
+.compare .ic,.quiet .ic,footer .ic{width:16px;height:16px}
+.tools::before{content:"";order:1;height:20px;border-left:1px solid var(--line);margin-right:3px}
+.tools button{order:2}
+.icon,.mark{min-height:44px;min-width:44px;justify-content:center;border-radius:10px}
+#size{font-size:1.06rem;font-weight:700}
+#size span{font-size:.78rem;transform:translate(1px,-3px)}
+#size[aria-pressed=true],.mark[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+.mark[aria-pressed=true] .ic{fill:currentColor}
+#menu,.mobile{display:none}
+.layout{display:grid;grid-template-columns:231px minmax(0,1fr);gap:clamp(28px,3vw,48px);align-items:start;padding-top:30px}
+aside{position:sticky;top:calc(var(--bar) + 24px);max-height:calc(100vh - var(--bar) - 36px);max-height:calc(100dvh - var(--bar) - 36px);overflow-y:auto;scrollbar-width:thin}
+#side{padding:0 5px 8px 1px}
+.progress-box{padding:1px 11px 22px}
+.progress-label{justify-content:space-between;gap:8px;font-size:.87rem;color:var(--sub);font-weight:650}
+.progress-label strong{color:var(--ink);font-size:1rem}
+.progress-label b{font-variant-numeric:tabular-nums;color:var(--accent)}
+progress{display:block;appearance:none;width:100%;height:7px;border:0;border-radius:8px;overflow:hidden;background:var(--line);margin:11px 0 0}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent);border-radius:8px}
+progress::-moz-progress-bar{background:var(--accent)}
+.menu-item{min-height:44px;color:var(--sub);gap:11px;padding:8px 12px;border-radius:9px;font-weight:550;font-size:.925rem;margin:1px 0}
+.menu-item .ordinal,.menu-item .ic{width:23px;text-align:center;color:var(--faint);font-size:.81rem;font-variant-numeric:tabular-nums;letter-spacing:0;font-weight:650}
+.menu-item small{margin-left:auto;letter-spacing:0;color:var(--faint);font-size:.77rem}
+.menu-item .finished{color:var(--ok);margin-left:auto;width:17px}
+.menu-item[aria-current],.menu-item[aria-current] :is(.ordinal,small,.ic){color:var(--accent);font-weight:750}
+.menu-item[aria-current]{background:var(--tint)}
+.side-heading{margin:20px 10px 6px;border-top:1px solid var(--line);padding-top:19px;font-size:.81rem;letter-spacing:.01em;color:var(--faint);font-weight:700;justify-content:space-between}
+.side-heading button{height:44px;width:44px;display:grid;place-items:center;margin:-14px -10px}
+.side-heading .ic{width:16px}
+main,.pane,.grid>*,.summary,.card,.q-card,.formula,.equation{min-width:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:21px;min-height:232px;background:linear-gradient(109deg,#efecff 3%,#eae5ff 46%,#dcd4ff 100%);padding:30px 4.2%;display:flex;align-items:center;color:#211a48;border:1px solid #dfd9ff}
+.night .hero{background:linear-gradient(110deg,#2b2651,#43376e);color:#faf9ff;border-color:var(--edge)}
+.art{position:absolute;right:2%;height:100%;width:45%;z-index:-1;pointer-events:none}
+.eyebrow{color:var(--accent);gap:10px;font-weight:700;font-size:.84rem}
+.eyebrow span{opacity:.46;font-size:.78rem}
+h1{font-size:clamp(2.2rem,3vw,2.7rem);letter-spacing:-.06em;line-height:1.3;margin:5px 0 7px;font-weight:800}
+.hero p{font-size:.93rem;color:#565172;font-weight:500;gap:10px}
+.night .hero p{color:#e1dcff}
+.hero i{height:3px;width:3px;border-radius:50%;background:currentColor;opacity:.5}
+.primary,.outline,.quiet,.to-next,.quick{min-height:44px;line-height:1.35;justify-content:center;font-size:.895rem;gap:8px;font-weight:650;border-radius:10px;padding:10px 16px}
+.primary{background:#6642dc;color:#fff;box-shadow:0 3px 7px #6544c322}
+.hero .primary{display:inline-flex;gap:15px;margin-top:23px;padding:12px 19px}
+.outline,.quick{border:1px solid var(--line);background:var(--paper);color:var(--sub)}
+.quiet{color:var(--sub);padding:7px 10px;font-size:.85rem}
+h2{font-size:1.36rem;line-height:1.45;letter-spacing:-.045em}
+.summary-heading{justify-content:space-between;margin:23px 0 10px}
+.summary-heading button{margin-right:-8px}
+.summary-grid,.grid{display:grid;gap:15px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.summary-grid{margin-bottom:28px}
+.summary,.card,.practice,.q-card,.entry,.empty{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shade);overflow-wrap:anywhere}
+.summary{padding:20px clamp(16px,1.5vw,23px) 22px;transition:box-shadow .16s,border-color .16s}
+.summary h3{font-size:1.05rem;gap:10px;letter-spacing:-.035em}
+.tile{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;flex:none}
+.tile .ic{height:21px;width:21px;stroke-width:2}
+.color0{background:#eee8ff;color:#6942d5}.color1{background:#e4f0ff;color:#246bce}.color2{background:#dff6ed;color:#058463}.color3{background:#fff0db;color:#c66a09}.color4{background:#ffe8ed;color:#ce486c}.color5{background:#e5edff;color:#4c5cda}
+.summary h3>.ic{margin-left:auto;width:16px;color:var(--faint)}
+.summary p{color:var(--sub);font-size:calc(var(--body) - .055rem);margin-top:14px;line-height:1.85;letter-spacing:-.024em}
+.summary b{color:var(--ink)}
+.card{padding:clamp(18px,2vw,28px);font-size:var(--body);line-height:1.78}
+.card+.card,.card+.grid,.grid+.card{margin-top:18px}
+.card h2{font-size:1.16rem;margin-bottom:13px}
+.to-next{margin:20px 0 0 auto;color:var(--accent);width:fit-content;background:var(--tint)}
+footer{justify-content:space-between;gap:12px;margin:35px 0 0;border-top:1px solid var(--line);padding:20px 0 38px;color:var(--faint);font-size:.8rem}
+footer a{gap:5px;min-height:44px}
+.lesson-heading{margin:0 0 21px;display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px}
+.lesson-heading .eyebrow{width:100%}
+.lesson-heading h2,.practice h2,.collection h2{font-size:1.68rem}
+.pct,.q-ref,.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);background:var(--tint);padding:3px 9px;border-radius:7px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card h3{font-size:1.18em;display:flex;align-items:center;gap:10px;line-height:1.45;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.no,.q-num{font-weight:750;color:var(--accent);flex:none;letter-spacing:0}
+.stars{font-size:.8rem;letter-spacing:.03em;flex:none;color:#ec9e15}
+.card h4{font-size:1.02em;color:var(--accent);margin:22px 0 7px}
+.card .mark,.q-meta .mark{margin:-5px -6px -5px auto;color:var(--faint);flex:none}
+.concept-list{list-style:none;padding-left:18px}
+.concept-list li{margin:6px 0;position:relative}
+.concept-list>li::before{content:"";width:5px;height:5px;background:var(--accent);border-radius:50%;position:absolute;left:-16px;top:.76em}
+.sub{list-style:disc;padding-left:18px;color:var(--sub)}
+.table-wrap{max-width:100%;overflow:auto;border-radius:10px;border:1px solid var(--line);margin:10px 0 14px}
+table{width:100%;border-collapse:separate;border-spacing:0;line-height:1.62;font-size:.94em}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;background:var(--paper)}
+th[scope=col]{background:var(--tint);color:var(--accent);font-weight:700}
+th[scope=row]{font-weight:600;min-width:7em}
+tr:nth-child(even) :is(td,th[scope=row]){background:var(--soft)}
+tbody tr:last-child>*{border-bottom:none}
+.table-wrap.wide{max-height:65vh}
+.wide thead th{position:sticky;top:0;z-index:2}
+.wide tr>:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 var(--line)}
+.wide thead th:first-child{z-index:3}
+.hint{color:var(--faint);font-size:.79rem;display:flex;align-items:center;gap:6px}
+.hint .ic{width:16px}
+.formula,.tip,.caution,.tree{padding:15px 18px;background:var(--tint);border-radius:11px;margin-top:14px}
+.formula{display:grid;gap:18px;color:var(--accent);border:1px solid var(--edge)}
+.equation{display:flex;flex-wrap:wrap;align-items:center;gap:7px;line-height:1.45}
+.eq-name{font-weight:700;margin-right:5px}
+.eq-line-break{flex-basis:100%}
+.frac{display:inline-grid;text-align:center;min-width:4.5em;line-height:1.3;vertical-align:middle}
+.num{border-bottom:1.6px solid;padding:0 5px 4px}.den{padding:4px 5px 0}
+sup,sub{font-size:.73em;line-height:0}
+.tip{background:var(--warm);font-size:.94em}
+.tip-label,.caution-label{display:block;color:var(--gold);font-weight:700}
+.caution{color:var(--bad);background:var(--wrong)}
+.caution-label{color:inherit}
+.tree{background:var(--soft);font-size:.94em}
+.tree ul{list-style:none;border-left:2px solid var(--edge);padding-left:16px}
+.tree>ul{padding-left:0;border-left:none}
+.tree li{margin:5px 0}
+.root,.branch,.badge-node{border-radius:5px;font-weight:650;background:var(--tint);color:var(--accent);display:inline-block;padding:3px 8px}
+.root{background:#6745db;color:white}.badge-node{font-size:.87em;margin-left:5px}
+.end{justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.end [aria-pressed=true]{color:var(--ok);background:var(--good)}
+.practice,.entry,.empty{padding:22px 24px}
+.actions,.q-meta,.pager,.d-head,.quick{gap:9px;flex-wrap:wrap}
+.actions{margin:10px 0 14px}.actions .quiet{margin-left:auto}
+.practice .progress-label,.practice p,.collection p{margin-top:10px;font-size:.92rem}
+.practice .progress-label,.small{flex-wrap:wrap}
+.small,.entry small,.collection p,.practice p,.empty p{color:var(--sub);font-size:.91rem}
+.q-card{padding:clamp(16px,2vw,25px);margin-bottom:16px;font-size:var(--body)}
+.q-meta{font-size:.89em;color:var(--sub);margin-bottom:15px}
+.q-meta .mark{margin-block:-7px}
+.q-num{font-size:1.1em}
+.q-text{font-weight:650;line-height:1.78;margin-bottom:15px}
+.q-options{display:grid;gap:8px}
+.q-option{min-height:48px;background:var(--soft);border:1px solid var(--line);border-radius:10px;text-align:left;padding:11px 15px;line-height:1.65;font-size:.97em}
+.q-option.correct,.ok{color:var(--ok);background:var(--good);border-color:var(--ok)}
+.q-option.wrong,.bad{color:var(--bad);background:var(--wrong);border-color:var(--bad)}
+.q-option.correct{font-weight:650}
+@media(forced-colors:active),(prefers-contrast:more){
+ .q-option.correct{outline:2px solid currentColor}
+ .q-option.wrong{outline:2px dashed currentColor}
+}
+.explain:not(.visible){display:none}
+.explain{margin-top:13px;line-height:1.76;font-size:.96em;padding:12px 15px;background:var(--tint);border-inline-start:3px solid var(--accent);border-radius:10px}
+.detail-links{display:flex;gap:15px;flex-wrap:wrap;margin-top:10px}
+.detail-links a{font-size:.9em;color:var(--accent);padding:10px 0;font-weight:650}
+.collection{margin:8px 0 24px}
+.collection .eyebrow{margin-bottom:8px}
+.empty{text-align:center;padding:48px 20px}
+.empty h3{margin:12px 0 6px}
+.empty>a{margin:22px auto 0;width:fit-content}
+.empty>.ic{width:32px;height:32px;color:var(--accent)}
+.entry{display:flex;align-items:center;gap:12px;margin:9px 0}
+.entry a{flex:1;min-width:0}
+.entry strong{display:block;font-size:var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entry small{color:var(--accent);font-size:.8rem}
+#unsaved{color:var(--bad);padding:12px;margin-bottom:10px;background:var(--wrong)}
+dialog{border:1px solid var(--line);color:var(--ink);background:var(--paper);padding:0;border-radius:19px;width:min(480px,93vw);max-height:86vh;max-height:86dvh;box-shadow:0 28px 90px #0906263d;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(16,18,39,.43)}
+html:has(dialog[open]){overflow:hidden}
+.d-head{justify-content:space-between;position:sticky;top:0;z-index:2;padding:12px 15px 10px 22px;background:var(--paper);border-bottom:1px solid var(--line)}
+.d-head h2{font-size:1.15rem}
+#d-body{padding:18px 22px 24px}
+#d-body .actions{justify-content:flex-end;margin-bottom:0}
+#d-body input{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:1rem;margin-bottom:12px;color:var(--ink)}
+#d-body .entry{padding:10px 12px}
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:7px;margin-top:16px}
+.pager a{min-height:44px;display:grid;place-items:center;align-content:center;border:1px solid var(--line);font-size:.9rem;border-radius:9px;font-weight:650}
+.pager small{font-size:.68rem}
+#modal.drawer{margin:0;width:min(360px,94vw);height:100vh;height:100dvh;max-height:100dvh;border-radius:0 18px 18px 0}
+.quick{justify-content:space-between;margin:0 0 16px;width:100%;font-size:.88rem}
+.quick .ic{width:17px}
+@media(hover:hover){
+ .icon:hover,.mark:hover,.quiet:hover,.menu-item:hover,.outline:hover,.pager a:hover,.entry:hover{background:var(--tint);color:var(--accent)}
+ .summary:hover,.q-option:hover:not(:disabled){border-color:var(--accent);box-shadow:0 4px 14px #5942af12}
+ .primary:hover{background:#5130bd}.compare:hover,.modes a:hover,footer a:hover{color:var(--accent)}
+}
+@media(max-width:1180px){
+ .layout{grid-template-columns:206px minmax(0,1fr);gap:24px}
+ .summary-grid{gap:12px}.summary{padding:17px 15px}.summary h3{gap:7px;font-size:.98rem}
+ .summary p{font-size:calc(var(--body) - .095rem)}
+}
+@media(max-width:1060px){
+ .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .brand{font-size:1rem}.modes{gap:19px}.modes a{font-size:.9rem}.tools{gap:1px}
+ .summary p{font-size:var(--body)}.grid{grid-template-columns:1fr}
+}
+@media(max-width:930px){
+ aside,.tools::before,.long{display:none}
+ .mobile:not(:empty){display:block}
+ #menu{display:flex;margin-left:-10px}
+ .layout{display:block;padding-top:20px}
+ .head{gap:5px}
+ .modes a>.ic{display:none}
+ .brand svg{width:29px}
+ .brand{gap:7px}.compare{margin:0 4px}
+ #mobileProgress{margin:16px 4px 0}
+ #mobileProgress .progress-box{padding:0}
+ .summary-heading{margin-top:17px}
+}
+@media(max-width:790px){
+ :root{--bar:102px}
+ .head{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:55px 46px;gap:0 5px}
+ .modes{grid-row:2;grid-column:1/-1;justify-content:space-around;gap:0}
+ .modes a{justify-content:center;flex:1;height:100%;font-size:.92rem;gap:5px}
+ .modes a>.ic{display:block;width:17px}
+ .tools{margin-right:-7px}
+ .brand{width:fit-content}
+ .hero{min-height:210px;padding:24px 27px}
+ .art{right:0}
+ .hero .primary{margin-top:17px}
+ .summary{padding:18px}
+ .summary p{font-size:calc(var(--body) - .04rem)}
+ .formula{padding:14px}
+ .eq-name{flex-basis:100%}
+ .equation{gap:5px}
+}
+@media(max-width:600px){
+ .bounds{width:calc(100% - 32px)}
+ .head{width:calc(100% - 28px)}
+ .brand svg,.modes a>.ic{display:none}
+ .modes a{font-size:.865rem;white-space:nowrap;gap:3px}
+ .modes small{font-size:.66rem;padding:0 4px}
+ .hero{padding:20px;min-height:190px;border-radius:17px}
+ h1{font-size:2rem;margin:2px 0 6px}
+ .hero p{font-size:.805rem;letter-spacing:-.04em;gap:6px}
+ .hero .primary{padding:10px 14px;font-size:.85rem;gap:10px;margin-top:15px}
+ .art{width:50%;top:9%;right:-5%;height:82%}
+ .layout{padding-top:14px}
+ .summary-grid{grid-template-columns:1fr;margin-bottom:18px}
+ .summary{padding:17px 19px}.summary h3{font-size:1.02rem;gap:10px}
+ .summary p{margin-top:9px;line-height:1.75}
+ .tile{height:32px;width:32px;border-radius:9px}
+ .lesson-heading h2,.practice h2,.collection h2{font-size:1.34rem}
+ .lesson-heading{margin-bottom:15px}
+ .card,.practice,.entry,.q-card{padding:16px}
+ .card h3{font-size:1.05em;gap:6px;flex-wrap:wrap}
+ .card h3 .no{align-self:flex-start}
+ .card h3 .ct{flex:1;min-width:4em}
+ .card h3 .stars{font-size:.68rem}
+ .q-meta{gap:6px;font-size:.79em}
+ .q-option{padding:10px 12px}
+ .q-text{line-height:1.68}
+ .actions,.end{gap:6px}
+ .actions :is(button,a),.end :is(button,a){font-size:.81rem;padding:8px 10px;gap:5px}
+ .progress-label{font-size:.82rem}.progress-label strong{font-size:.9rem}
+ .outline .ic,.actions .ic,.end .ic{width:15px}
+ .tip,.tree,.caution{padding:12px}
+ .tree ul{padding-left:10px}.tree>ul{padding-left:0}
+ th,td{padding:9px}
+ .wide tr>:first-child{min-width:0;width:5.7em;max-width:6.1em}
+ .table-wrap{margin-bottom:14px}
+ footer{font-size:.74rem}
+}
+@media(max-width:460px){
+ .hero p{flex-wrap:wrap;max-width:166px;row-gap:0}
+ .hero p i:last-child{display:none}
+ .art{width:54%;top:8%;right:-6%}
+ .hero .primary{margin-top:12px}
+ .hero{padding:17px}
+ .modes small{display:none}
+}
+@media(max-width:370px){
+ .brand{font-size:.89rem}.compare .ic{display:none}
+ .hero{padding:14px}.art{width:48%;right:-4%;top:4%}
+ .modes a{font-size:.815rem}
+ .actions .ic,.end .ic{display:none}
+ .actions :is(button,a){font-size:.78rem;padding-inline:8px}
+ .tools button{min-width:42px}
+ .card,.q-card{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ :root,html[data-theme],:root:not([data-theme]){color-scheme:light;--paper:white;--ink:black;--sub:#333;--accent:#333;--soft:white;--tint:white;--line:#999;--bg:white;--body:10pt}
+ .bounds,.layout{width:100%;display:block;padding:0;margin:0}
+ header,aside,footer,.art,.mobile,.hero a,.to-next,.mark,.end,.actions,.hint,.summary-heading button,.detail-links,#tab13,#tab14,dialog,#unsaved,.practice p,.practice progress,.practice .progress-label{display:none!important}
+ main>.pane:not(#tab13):not(#tab14),.pane .q-card[hidden],.explain:not(.visible){display:block!important}
+ .pane+.pane{break-before:page}
+ .card,.q-card,.summary,.practice,.hero{padding:10px;box-shadow:none;display:block;background:white!important;color:black!important}
+ .hero{min-height:auto}.hero p{color:#333!important}
+ .grid{display:block}.summary-grid{grid-template-columns:1fr 1fr}.summary p{font-size:10pt}
+ .table-wrap,.table-wrap.wide{overflow:visible;max-height:none}
+ table{min-width:0!important;table-layout:auto!important}
+ th,td,.wide tr>:first-child{position:static!important;min-width:0;box-shadow:none}
+ .q-card,.summary,.formula,tr{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+ .q-option{min-height:0;padding:4px 8px;border:1px solid #bbb;color:black!important;background:white!important}
+ .q-option[data-answer-key]{border-color:#333;font-weight:bold}
+ .explain{padding:5px}
+}
+
+.revised{margin-top:20px}
+.actions button:disabled{opacity:.56}
+@media screen and (max-width:460px){.hero p{display:block;max-width:166px}.hero p i{display:inline-block;vertical-align:middle;margin:0 6px}.hero p i:last-child{display:block;opacity:0;height:0}}
+@media print{.night .hero,.night .hero p{color:black!important}.pane#tab13,.pane#tab14{display:none!important}}
+
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1zm0 0v14"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M17 4l3 3M10 17l-3 .7.6-3.4L18.2 3.6q1.6-1.6 3.1 0t-.1 3L10 17z"/></symbol><symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 1 9M12 7v5l3 2"/></symbol><symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M10 14L21 3m-8 0h8v8"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4 4-4-4 4-4"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="m2 9 10-6 10 6H2zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19v-6m6 6V9m6 10V5m5 14v-8" stroke-width="3.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4m5 5 1.5-1.5"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15q5-1 6-5t8-5m-5-1 5 1-1 5"/></symbol><symbol id="i-papers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.3M3 12h.3M3 18h.3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol></svg>
+<a class="skip" href="#content">본문 바로가기</a>
+<header>
+ <div class="head bounds">
+  <button id="menu" class="icon" aria-label="학습 목차 열기" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+  <a class="brand" href="./index.html" aria-label="증권자문 학습노트 홈"><svg aria-hidden="true" viewBox="0 0 36 36" width="33" height="33"><rect width="36" height="36" rx="10" fill="#6846dd"/><path d="M6.5 9.5q5.5-1 10.5 2v15q-5-3-10.5-2z" fill="#fff"/><path d="M29.5 9.5q-5.5-1-10.5 2v15q5-3 10.5-2z" fill="#d8d1ff"/><path d="M19 11.5V24q3-3.5 7-4.2V6.5q-4.2 1-7 5" fill="#fff"/></svg><span>증권자문 <b>학습노트</b></span></a>
+  <nav class="modes" aria-label="학습 모드"><a id="nav0" href="#tab0"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg>개념 학습</a><a id="nav1" href="#tab9"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pencil"/></svg>문제 풀이</a><a id="nav2" href="#tab13"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-retry"/></svg>오답 노트<small hidden></small></a><a id="nav3" href="#tab14"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mark"/></svg>북마크<small hidden></small></a></nav>
+  <div class="tools">
+   <a class="compare" href="./01-06_채권시장.html" target="_blank" rel="noopener" aria-label="원본 보기 (새 탭)"><span>원본<span class="long"> 보기</span></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ext"/></svg></a>
+   <button class="icon" id="size" aria-label="본문 글자 크게" title="본문 글자 크게" aria-pressed="false">가<span>+</span></button>
+   <button class="icon" id="theme" aria-label="다크 모드"></button>
+  </div>
+ </div>
+</header>
+<div class="bounds layout">
+ <aside><nav id="side" aria-label="채권시장 목차"></nav></aside>
+ <main id="content" tabindex="-1">
+  <div id="unsaved" hidden role="status">브라우저 저장소를 사용할 수 없어 이 화면을 닫으면 풀이 기록이 사라집니다.</div>
+  <div id="compact" class="mobile"></div>
+  <section class="pane" id="tab0">
+   <div class="hero">
+    <div class="hero-copy">
+     <div class="eyebrow">제1과목 <span>/</span> 제6장</div><h1>채권시장</h1>
+     <p>8개 절 <i></i> 핵심 개념 15개 <i></i> 연습문제 117개</p>
+     <a class="primary" id="start" href="#tab1">학습 시작하기 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+    </div>
+    <svg class="art" viewBox="0 0 400 230" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="note" x1=".15" y1="0" x2=".95" y2="1"><stop stop-color="#a998fa"/><stop offset=".5" stop-color="#7962e8"/><stop offset="1" stop-color="#4b35af"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eeebff"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2=".9" y2=".9"><stop stop-color="#fff2ad"/><stop offset=".4" stop-color="#ffcf5b"/><stop offset="1" stop-color="#f19915"/></linearGradient>
+ <linearGradient id="rim"><stop stop-color="#db8020"/><stop offset=".22" stop-color="#ffbc37"/><stop offset=".48" stop-color="#ffe385"/><stop offset=".76" stop-color="#ffba2c"/><stop offset="1" stop-color="#eb8a0c"/></linearGradient>
+ <filter id="soft" x="-50%" width="200%" y="-80%" height="280%"><feGaussianBlur stdDeviation="7"/></filter>
+ <g id="stack"><path d="M-31 0v9a31 10 0 0 0 62 0V0" fill="url(#rim)" stroke="#df8b1f"/><ellipse rx="31" ry="10" fill="#ffe69a" stroke="#ffefbf"/><ellipse rx="25" ry="7" fill="url(#gold)" stroke="#ffbd35"/></g>
+ <path id="glint" d="M0-12Q1-1 10 0 1 1 0 12-1 1-10 0-1-1 0-12"/>
+</defs>
+<g stroke="#fff" opacity=".63"><ellipse cx="207" cy="139" rx="188" ry="64" transform="rotate(-14 207 139)"/><ellipse cx="217" cy="138" rx="181" ry="70" transform="rotate(12 217 138)"/></g>
+<circle cx="214" cy="117" r="101" fill="#a698ff" opacity=".16"/>
+<ellipse cx="207" cy="192" rx="130" ry="13" opacity=".22" fill="#5b47bf" filter="url(#soft)"/>
+<use href="#glint" x="63" y="71" fill="#ae96fa"/><use href="#glint" x="323" y="42" fill="#fff"/><use href="#glint" x="355" y="142" fill="#9d83fa"/>
+<circle cx="114" cy="30" r="4" fill="#fff"/><circle cx="41" cy="148" r="3" fill="#fff"/><circle cx="342" cy="86" r="4" fill="#bdb0ff"/>
+<g transform="translate(80 68) rotate(-11)">
+<rect width="216" height="138" rx="10" transform="translate(-4 9)" fill="#8061df"/>
+<rect width="216" height="138" rx="10" transform="translate(-2 5)" fill="#cbc0ff"/>
+<rect width="216" height="138" rx="10" fill="url(#note)" stroke="#8366df"/>
+<rect x="6" y="6" width="204" height="126" rx="6" stroke="#e0d9ff"/>
+<path d="M26 10H190Q191 25 206 26V112Q191 113 190 128H26Q25 113 10 112V26Q25 25 26 10Z" fill="url(#paper)"/>
+<path d="M30 15H186Q187 29 201 30V108Q187 109 186 123H30Q29 109 15 108V30Q29 29 30 15Z" stroke="#b5a6ef"/>
+<g fill="#6a54d5"><circle cx="15" cy="15" r="3" fill="#ebe6ff"/><circle cx="201" cy="15" r="3" fill="#ebe6ff"/><circle cx="15" cy="123" r="3" fill="#ebe6ff"/><circle cx="201" cy="123" r="3" fill="#ebe6ff"/>
+<text x="32" y="61" font-size="31" font-weight="bold" font-family="Georgia,serif" letter-spacing="2" fill="#4b399f">BOND</text></g>
+<path d="M34 33h44m8 0h44M34 69h93" stroke="#ab9bfa" stroke-width="1.6"/><path d="M34 80h88m-88 9h74m-74 9h82" stroke="#c9bfff" stroke-width="4" stroke-linecap="round"/>
+<path d="m144 38 29 0 10 0M145 46h40" stroke-width="3" stroke-linecap="round" stroke="#c1b4fa"/>
+<g transform="translate(161 81)"><path d="M-16 4l-9 43 12-6 7 10L4 9M14 8l9 42-11-7-7 10-9-43" fill="#6444c2"/>
+<circle r="25.5" fill="#ef951e" stroke="#ffbe47" stroke-width="4" stroke-dasharray="2 2"/><circle r="24" fill="url(#gold)"/><circle r="18" stroke="#fff1a8" stroke-width="2" fill="#ffb227"/>
+<path d="m0-13 4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1Z" fill="#fff2b9"/></g></g>
+<g transform="translate(290 184)"><use href="#stack"/><use href="#stack" y="-10"/><use href="#stack" y="-20"/><use href="#stack" y="-30"/><use href="#stack" y="-40"/></g>
+<g transform="translate(237 171) rotate(13)"><circle cx="4" cy="1" r="32" fill="#e69315"/><circle r="32" fill="url(#gold)" stroke="#ffe59d" stroke-width="2"/><circle r="25" fill="#ffbc39" stroke="#ea9114" stroke-width="1.5"/><path d="M-15-10l8 21 7-21 7 21 8-21M-17-2h34" stroke="#fff3bf" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<use href="#glint" x="312" y="123" fill="#fff"/><use href="#glint" x="80" y="183" fill="#fff"/>
+</svg>
+   </div>
+   <div class="mobile" id="mobileProgress"></div>
+   <div class="summary-heading"><h2>핵심 요약</h2><button id="search" class="quiet"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg> 개념 찾기</button></div>
+   <div class="summary-grid"><a class="summary" href="#tab1"><h3><span class="tile color0"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-swap"/></svg></span>핵심 관계<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>채권가격 ↔ 수익률 <b>반비례</b><br>
+         듀레이션 ↔ 가격민감도 <b>비례</b><br>
+         볼록성 → 수익률 변동 시 비대칭 이득</p></a>
+<a class="summary" href="#tab2"><h3><span class="tile color1"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bank"/></svg></span>발행시장 핵심<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>국채: <b>차등가격경매</b> 방식<br>
+         회사채: <b>총액인수발행</b> 방식<br>
+         무보증사채: 복수 신용평가 필수</p></a>
+<a class="summary" href="#tab7"><h3><span class="tile color2"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chart"/></svg></span>투자전략 구분<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>적극적: 시장 초과성과 추구<br>
+         소극적: 지수·면역·현금흐름 일치<br>
+         수익률 ↓ 예상 → 장기채·저쿠폰</p></a>
+<a class="summary" href="#tab5"><h3><span class="tile color3"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clock"/></svg></span>듀레이션 공식<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>D = Σ[t × PV(CF<sub>t</sub>)] / P<br>
+         MD = D / (1+y)<br>
+         ΔP/P ≈ −MD × Δy</p></a>
+<a class="summary" href="#tab6"><h3><span class="tile color4"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-trend"/></svg></span>수익률곡선 4가설<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>불편기대 · 유동성선호<br>
+         시장분할 · 선호영역<br>
+         각 가설의 대체관계 여부가 핵심</p></a>
+<a class="summary" href="#tab8"><h3><span class="tile color5"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-papers"/></svg></span>신종 채무증권<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>CB·BW·EB 비교<br>
+         전환가치 = 주가 × 전환주수<br>
+         패리티(%) = 주가 / 전환가격 × 100</p></a></div>
+   <div class="card full">
+    <h2>이번 장에서 잡을 것</h2>
+    <ul class="concept-list">
+      <li><b>채권 기초:</b> 가격·수익률 역관계, 종류별(이표채·할인채·복리채) 특성</li>
+      <li><b>발행시장:</b> 경쟁입찰 3방식(복수가격/단일가격/차등가격) + 비경쟁입찰</li>
+      <li><b>투자분석:</b> 7가지 위험, 말킬의 5정리, 채권가격 계산</li>
+      <li><b>듀레이션·볼록성:</b> 4개 공식 암기, 수정듀레이션·가격변동률 계산</li>
+      <li><b>수익률곡선:</b> 4가설 구분 — 대체관계·프리미엄 여부</li>
+      <li><b>투자전략:</b> 적극적(수익률예측·교체·곡선타기·나비형) vs 소극적(면역·인덱스)</li>
+      <li><b>신종증권:</b> CB 전환가치·프리미엄·패리티 계산, BW와 차이점</li>
+    </ul>
+  </div>
+
+   <a class="to-next" href="#tab1">제1절 채권의 기초 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+  </section>
+  <section id="tab1" class="pane" hidden>
+
+  <div class="lesson-heading"><div class="eyebrow">제6장 채권시장<span>/</span> 제1절</div><h2>채권의 기초</h2> <span class="pct">출제비중 10%</span></div>
+
+  <article class="card full">
+    <h3><span class="no">01</span> 채권의 기본적 구조와 분류 <span class="stars">★★</span></h3>
+
+    <h4>채권의 기본적 특성</h4>
+    <ul class="concept-list">
+      <li><b>채권:</b> 발행자가 자금을 빌리고 정해진 이자(표면이율)와 원금을 지급하기로 한 채무증서</li>
+      <li><b>발행자:</b> 국가·지방자치단체·특별법인·금융기관·일반기업</li>
+      <li><b>안전성:</b> 원리금 지급 의무 → 주식 대비 선순위, 확정적 현금흐름</li>
+    </ul>
+
+    <h4>채권 관련 용어</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">용어</th><th scope="col">설명</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><b>액면가(Face Value)</b></th><td>만기 시 상환하는 원금 기준 금액 (통상 10,000원)</td></tr>
+          <tr><th scope="row"><b>표면이율(Coupon Rate)</b></th><td>액면가에 적용하는 약정이자율; 매년 이자 = 액면가 × 표면이율</td></tr>
+          <tr><th scope="row"><b>만기(Maturity)</b></th><td>원금 상환 예정일까지의 기간</td></tr>
+          <tr><th scope="row"><b>발행가격</b></th><td>실제 조달 금액; 액면 대비 할인·할증 가능</td></tr>
+          <tr><th scope="row"><b>채권수익률(YTM)</b></th><td>현재가격과 미래 현금흐름을 일치시키는 내부수익률(IRR)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>채권가격 ↔ 채권수익률 관계</h4>
+    <div class="formula">
+      <div class="equation">
+        <span class="eq-name">핵심 원리</span>
+        <span class="eq-sign">:</span>
+        <span>수익률(할인율) ↑ → 현재가치 ↓ → 채권가격 ↓</span>
+      </div>
+      <div class="equation">
+        <span class="eq-name">항상</span>
+        <span class="eq-sign">반비례(Inverse)</span>
+        <span class="eq-op">관계</span>
+      </div>
+    </div>
+
+    <h4>채권의 종류 — 발행주체 기준</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">종류</th><th scope="col">발행주체</th><th scope="col">예시</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><b>국채</b></th><td>국가</td><td>국고채, 재정증권, 외국환평형기금채권</td></tr>
+          <tr><th scope="row"><b>지방채</b></th><td>지방자치단체</td><td>서울시채, 도로공채</td></tr>
+          <tr><th scope="row"><b>특수채</b></th><td>비금융특별법인</td><td>한전채, 도로공사채</td></tr>
+          <tr><th scope="row"><b>금융채</b></th><td>금융기관</td><td>은행채, 카드채</td></tr>
+          <tr><th scope="row"><b>회사채</b></th><td>일반기업</td><td>보증사채, 무보증사채</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>원리금 지급 기준 — 이표채·할인채·복리채·단리채</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">종류</th><th scope="col">이자 지급 방식</th><th scope="col">특징</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><b>이표채(Coupon Bond)</b></th><td>주기적 이자(쿠폰) 현금 지급</td><td>가격위험 + 재투자위험 공존</td></tr>
+          <tr><th scope="row"><b>할인채(Discount Bond)</b></th><td>액면보다 싸게 발행, 만기에 액면 수령</td><td>가격수익 &gt; 0; 이자 별도 없음</td></tr>
+          <tr><th scope="row"><b>복리채</b></th><td>이자를 재투자해 만기에 원금+복리이자 지급</td><td>재투자위험 없음; 만기 전 현금 없음</td></tr>
+          <tr><th scope="row"><b>단리채</b></th><td>단리 계산 후 만기 일시 지급</td><td>장기 보유 시 복리채보다 불리</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>보증 여부 기준</h4>
+    <ul class="concept-list">
+      <li><b>보증사채:</b> 제3자(금융기관·보증보험)가 원리금 지급 보증</li>
+      <li><b>무보증사채:</b> 보증 없이 발행사 신용만으로 발행 → <b>2개 이상의 복수 신용평가 필수</b></li>
+    </ul>
+
+    <h4>자산유동화증권(ABS)</h4>
+    <ul class="concept-list">
+      <li><b>정의:</b> 기초자산(매출채권·부동산·대출채권 등)에서 발생하는 현금흐름을 바탕으로 발행된 증권</li>
+      <li><b>핵심 요소:</b> 발행사유, 기초자산, 자금이체 방법, 기초자산의 신용</li>
+      <li><b>신용보강:</b> 내부(후순위 구조, 과담보) / 외부(보증, 신용장)</li>
+    </ul>
+
+    <h4>금리변동부채권(FRN)</h4>
+    <ul class="concept-list">
+      <li>기준금리(CD·LIBOR 등)에 연동된 표면이율로 이자 지급</li>
+      <li><b>수익률변동위험이 낮음</b> — 금리 상승 시 이자도 함께 상승 → 투자자 유리</li>
+      <li><b>Inverse FRN:</b> 수익률 = 고정금리 − 기준금리 × n → 금리 하락 시 유리</li>
+    </ul>
+
+    <div class="tip">
+      <span class="tip-label">🍎 암기팁</span>
+      <div class="tip-body">
+        무보증사채 = 2개↑ 신용평가 (보증 없으니 여러 곳에서 검증)<br>
+        FRN = 금리 올라도 이자 올라가니 투자자 안심<br>
+        Inverse FRN = 금리가 뒤집혀 빠질수록 이자 높아짐
+      </div>
+      <div class="caution">
+        <span class="caution-label">주의</span>
+        복리채: 재투자위험 없음 (이자를 자동 재투자) ≠ 이표채 (재투자위험 있음)
+      </div>
+    </div>
+  </article>
+
+</section>
+<section id="tab2" class="pane" hidden>
+
+  <div class="lesson-heading"><div class="eyebrow">제6장 채권시장<span>/</span> 제2절</div><h2>발행시장과 유통시장</h2> <span class="pct">출제비중 10%</span></div>
+
+  <article class="card full">
+    <h3><span class="no">02</span> 발행시장 <span class="stars">★★★</span></h3>
+
+    <h4>채권의 발행기관</h4>
+    <ul class="concept-list">
+      <li><b>주관회사:</b> 발행 조건 결정·투자자 배정 등 발행 전 과정을 주도</li>
+      <li><b>인수회사:</b> 채권을 인수해 자신의 책임으로 투자자에게 판매</li>
+    </ul>
+
+    <h4>채권 발행방법 — 구조 트리</h4>
+    <div class="tree">
+      <ul>
+        <li><span class="node root">채권</span>
+          <ul>
+            <li><span class="node branch">사모</span>
+              <ul>
+                <li><span class="node leaf">직접모집</span></li>
+                <li><span class="node leaf">간접모집</span></li>
+              </ul>
+            </li>
+            <li><span class="node branch">공모</span>
+              <ul>
+                <li><span class="node branch">직접모집</span>
+                  <ul>
+                    <li><span class="node leaf">매출발행</span> <span class="badge-node">회사채 불가</span></li>
+                    <li><span class="node branch">공모입찰발행</span>
+                      <ul>
+                        <li><span class="node branch">경쟁입찰</span>
+                          <ul>
+                            <li><span class="node leaf">복수가격경매방식</span> <span class="badge-node">Conventional</span></li>
+                            <li><span class="node leaf">단일가격경매방식</span> <span class="badge-node">Dutch</span></li>
+                            <li><span class="node leaf">차등가격경매방식</span> <span class="badge-node">국채</span></li>
+                          </ul>
+                        </li>
+                        <li><span class="node leaf">비경쟁입찰</span></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li><span class="node branch">간접모집</span>
+                  <ul>
+                    <li><span class="node leaf">위탁발행</span></li>
+                    <li><span class="node branch">인수발행</span>
+                      <ul>
+                        <li><span class="node leaf">잔액인수발행방식</span></li>
+                        <li><span class="node leaf">총액인수발행방식</span> <span class="badge-node">회사채</span></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <h4>직접모집 — 경쟁입찰 3방식 비교</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">방식</th><th scope="col">낙찰가격</th><th scope="col">특징</th><th scope="col">대표 적용</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>복수가격경매</b><br><small>(Conventional)</small></td>
+            <td>각자 입찰한 가격에 낙찰</td>
+            <td>낙찰자마다 다른 가격 → 과도한 경쟁 완화</td>
+            <td>일반 채권</td>
+          </tr>
+          <tr>
+            <td><b>단일가격경매</b><br><small>(Dutch)</small></td>
+            <td>모든 낙찰자 동일 가격</td>
+            <td>한계낙찰금리 기준 → 담합 방지에 유리</td>
+            <td>일부 국채</td>
+          </tr>
+          <tr>
+            <td><b>차등가격경매(낙찰)방식</b></td>
+            <td>입찰금리에 따라 차등</td>
+            <td>고금리(낮은 가격) 입찰 우선 배정; 낙찰자 간 금리 차등 적용</td>
+            <td><b>국채</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>비경쟁입찰</h4>
+    <ul class="concept-list">
+      <li>입찰금리 없이 낙찰금리(경쟁입찰 결과)를 그대로 적용해 배정받는 방식</li>
+      <li>소규모 투자자·기관 등이 입찰 위험 없이 참여 가능</li>
+    </ul>
+
+    <div class="tip">
+      <span class="tip-label">🍎 암기팁</span>
+      <div class="tip-body">
+        국채 = <b>차등가격경매</b>, 회사채 = <b>총액인수발행</b><br>
+        Dutch(단일) = 모두 같은 가격 → 네덜란드식 경매<br>
+        매출발행 = 직접·공모지만 <b>회사채는 불허</b>
+      </div>
+    </div>
+  </article>
+
+  <article class="card full">
+    <h3><span class="no">03</span> 유통시장 <span class="stars">★★</span></h3>
+
+    <h4>유통시장의 장내거래</h4>
+    <ul class="concept-list">
+      <li><b>대상채권:</b> 상장채권, 전환사채 및 일부 첨가소화채권 → 장내거래 원칙</li>
+      <li><b>일반채권시장:</b> 소액 투자자 대상, 실시간 매매, 최소 거래단위 소액</li>
+      <li><b>국채전문유통시장(IDM, Inter-Dealer Market):</b> 국채 딜러 간 거래, 지표금리 형성 역할</li>
+    </ul>
+
+    <h4>유통시장의 장외거래</h4>
+    <ul class="concept-list">
+      <li><b>대고객 상대매매:</b> 금융기관 ↔ 고객 간 1:1 협상 거래</li>
+      <li><b>채권딜러 간 장외시장(IDM):</b> 딜러 간 호가·체결 중심</li>
+      <li><b>채권전문 자기매매업자:</b> 자기 포지션으로 매수·매도</li>
+      <li><b>채권거래시스템(K-Bond):</b> 전자 거래 플랫폼</li>
+    </ul>
+
+    <h4>한국 유통시장 현황</h4>
+    <ul class="concept-list">
+      <li>장외거래 + 기관투자자 중심으로 운영</li>
+      <li>국채의 지표수익률로서의 중요성 증대</li>
+      <li>새로운 채권 관련 상품 도입 (ETF, 채권선물 등)</li>
+    </ul>
+  </article>
+
+</section>
+<section id="tab3" class="pane" hidden>
+
+  <div class="lesson-heading"><div class="eyebrow">제6장 채권시장<span>/</span> 제3절</div><h2>채권시장의 분류와 특성</h2> <span class="pct">출제비중 10%</span></div>
+
+  <div class="grid">
+    <article class="card">
+      <h3><span class="no">04</span> 한국 채권시장의 특성 <span class="stars">★</span></h3>
+      <ul class="concept-list">
+        <li><b>발행 주체:</b> 국채·통안채 등 안전자산 중심 + 회사채 공존</li>
+        <li><b>1997년(IMF) 이후:</b> 연 성장률 높아지며 규모 급성장; 회사채시장 발달</li>
+        <li><b>기관투자자 중심:</b> 보험·연기금·은행 등 대형 기관이 주거래자</li>
+        <li><b>유통시장:</b> 장외거래 비중 압도적; 장내는 소매 중심</li>
+        <li><b>국채 지표금리:</b> 3년·5년·10년 국고채 수익률이 시장금리 기준점</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3><span class="no">05</span> 채권의 분류 — 발행주체별 <span class="stars">★★</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">종류</th><th scope="col">특징</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><b>국채</b></th><td>국고채·재정증권·외국환평형기금채; 최고 신용도; 지표금리 역할</td></tr>
+            <tr><th scope="row"><b>지방채</b></th><td>지자체 발행; 도로·상수도 등 공익사업 자금조달</td></tr>
+            <tr><th scope="row"><b>특수채</b></th><td>특별법에 의한 법인(한전·도로공사 등); 준정부 신용</td></tr>
+            <tr><th scope="row"><b>회사채</b></th><td>일반기업 발행; 신용위험 최고; 보증/무보증, 전환사채 등 다양</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+
+</section>
+<section id="tab4" class="pane" hidden>
+
+  <div class="lesson-heading"><div class="eyebrow">제6장 채권시장<span>/</span> 제4절</div><h2>채권투자분석</h2> <span class="pct">출제비중 10%</span></div>
+
+  <article class="card full">
+    <h3><span class="no">06</span> 채권의 수익 및 위험 <span class="stars">★★</span></h3>
+
+    <h4>채권투자의 7대 위험</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">위험</th><th scope="col">내용</th><th scope="col">핵심</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><b>채무불이행 위험</b></th><td>발행자가 이자·원금을 지급하지 못할 위험</td><td>신용등급으로 측정</td></tr>
+          <tr><th scope="row"><b>가격변동 위험</b></th><td>시장금리 변동으로 채권가격이 변하는 위험</td><td>듀레이션이 클수록 큼</td></tr>
+          <tr><th scope="row"><b>재투자 위험</b></th><td>이자를 재투자할 때 금리가 낮아져 기대수익을 못 얻는 위험</td><td>가격위험과 반대 방향</td></tr>
+          <tr><th scope="row"><b>수익률변동 위험</b></th><td>시장금리 변동에 따른 투자수익률 불확실성</td><td>FRN으로 낮출 수 있음</td></tr>
+          <tr><th scope="row"><b>유동성 위험</b></th><td>필요한 때 적정 가격으로 매도하기 어려운 위험</td><td>국채 < 회사채</td></tr>
+          <tr><th scope="row"><b>인플레이션(구매력) 위험</b></th><td>물가 상승으로 실질 수익이 낮아지는 위험</td><td>물가연동채로 헤지</td></tr>
+          <tr><th scope="row"><b>수의상환(조기소멸) 위험</b></th><td>발행자가 콜옵션 행사로 조기상환할 위험 → 재투자 불확실</td><td>콜부채권</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip">
+      <span class="tip-label">🍎 암기팁</span>
+      <div class="tip-body">
+        채·가·재·수·유·인·수 (채무불이행·가격·재투자·수익률·유동성·인플레·수의상환) → 7가지<br>
+        가격위험 ↑ ←→ 재투자위험 ↓ (금리 오르면 가격 손실, 재투자는 유리)
+      </div>
+    </div>
+  </article>
+
+  <article class="card full">
+    <h3><span class="no">07</span> 채권가격 결정과정 <span class="stars">★★★</span></h3>
+
+    <h4>만기 시 일시상환채권의 가격</h4>
+    <div class="formula">
+      <div class="equation">
+        <span class="eq-name">일반 채권가격</span>
+        <span class="eq-sign">=</span>
+        <span>Σ</span>
+        <span class="frac">
+          <span class="num">C<sub>t</sub></span>
+          <span class="den">(1+r)<sup>t</sup></span>
+        </span>
+        <span class="eq-op">+</span>
+        <span class="frac">
+          <span class="num">F</span>
+          <span class="den">(1+r)<sup>n</sup></span>
+        </span>
+      </div>
+      <div class="equation">
+        <span class="eq-name">복리채 가격</span>
+        <span class="eq-sign">=</span>
+        <span class="frac">
+          <span class="num">F × (1+c)<sup>n</sup></span>
+          <span class="den">(1+r)<sup>n</sup></span>
+        </span>
+      </div>
+      <div class="equation">
+        <span class="eq-name">할인채 가격</span>
+        <span class="eq-sign">=</span>
+        <span class="frac">
+          <span class="num">F</span>
+          <span class="den">(1+r)<sup>n</sup></span>
+        </span>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:6px">C<sub>t</sub>=t기 이자, F=액면가, r=만기수익률, c=표면이율, n=만기</p>
+
+    <h4>말킬의 채권가격 5정리 — D = f(t, c, ytm, n)</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">정리</th><th scope="col">내용</th><th scope="col">직관</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>제1정리</b></td>
+            <td>채권수익률(r) ↑ → 채권가격(P) ↓ <b>(반비례)</b></td>
+            <td>할인율 오르면 현재가치 하락</td>
+          </tr>
+          <tr>
+            <td><b>제2정리</b></td>
+            <td>만기가 길수록 같은 수익률 변동에 대한 가격변동폭 큼</td>
+            <td>장기채 = 금리 민감도 대</td>
+          </tr>
+          <tr>
+            <td><b>제3정리</b></td>
+            <td>만기가 길수록 가격변동률이 증가하지만 증가 속도는 감소</td>
+            <td>체감적 증가 (볼록성과 연결)</td>
+          </tr>
+          <tr>
+            <td><b>제4정리</b></td>
+            <td>수익률 하락 시 가격상승폭 &gt; 수익률 상승 시 가격하락폭 <b>(볼록성)</b></td>
+            <td>가격-수익률 관계가 직선이 아닌 볼록한 곡선</td>
+          </tr>
+          <tr>
+            <td><b>제5정리</b></td>
+            <td>표면이율 낮을수록 가격변동률이 큼</td>
+            <td>할인채(쿠폰 0) = 가장 민감; 이표채 < 할인채</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip">
+      <span class="tip-label">🍎 암기팁</span>
+      <div class="tip-body">
+        1정리=방향(반비례) / 2정리=만기와 변동폭 / 3정리=만기와 증가속도 / 4정리=볼록성 / 5정리=표면이율<br>
+        수익률 하락 시 가격 상승폭이 더 크다 = 볼록성의 비대칭성 (투자자에게 유리)
+      </div>
+      <div class="caution">
+        <span class="caution-label">주의</span>
+        제2정리: 가격변동 "폭(절대값)" 증가 / 제3정리: 가격변동률 증가 "속도" 감소 — 혼동 주의
+      </div>
+    </div>
+  </article>
+
+</section>
+<section id="tab5" class="pane" hidden>
+
+  <div class="lesson-heading"><div class="eyebrow">제6장 채권시장<span>/</span> 제5절</div><h2>채권투자의 위험도 및 수익성 측정</h2></div>
+
+  <article class="card full">
+    <h3><span class="no">08</span> 채권의 투자위험도 측정 <span class="stars">★★★</span></h3>
+
+    <h4>듀레이션(Duration) 개요</h4>
+    <ul class="concept-list">
+      <li><b>정의:</b> 채권 현금흐름의 가중평균 회수기간 (단위: 년)</li>
+      <li><b>동시에:</b> 채권의 금리 민감도 척도 → 듀레이션 클수록 가격 민감도 큼</li>
+      <li><b>무이표채:</b> 중간 현금흐름 없음 → 듀레이션 = 만기</li>
+      <li><b>이표채:</b> 중간에 이자 지급 → 듀레이션 &lt; 만기</li>
+    </ul>
+
+    <h4>듀레이션 결정 요인</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">요인</th><th scope="col">변화</th><th scope="col">듀레이션 방향</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">잔존만기</th><td>↑ 길수록</td><td>↑ 증가</td></tr>
+          <tr><th scope="row">표면이율</th><td>↑ 높을수록</td><td>↓ 감소</td></tr>
+          <tr><th scope="row">만기수익률(YTM)</th><td>↑ 높을수록</td><td>↓ 감소</td></tr>
+          <tr><th scope="row">이자지급 빈도</th><td>↑ 잦을수록</td><td>↓ 감소</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>듀레이션 관련 공식</h4>
+    <div class="formula">
+      <div class="equation">
+        <span class="eq-name">듀레이션 D</span>
+        <span class="eq-sign">=</span>
+        <span class="frac">
+          <span class="num">Σ[ t × PV(CF<sub>t</sub>) ]</span>
+          <span class="den">P</span>
+        </span>
+      </div>
+      <div class="equation">
+        <span class="eq-name">수정듀레이션 MD</span>
+        <span class="eq-sign">=</span>
+        <span class="frac">
+          <span class="num">D</span>
+          <span class="den">1 + y</span>
+        </span>
+      </div>
+      <div class="equation">
+        <span class="eq-name">가격변동률 ΔP/P</span>
+        <span class="eq-sign">≈</span>
+        <span class="eq-op">−MD × Δy</span>
+      </div>
+      <div class="equation">
+        <span class="eq-name">가격변동폭 ΔP</span>
+        <span class="eq-sign">≈</span>
+        <span class="eq-op">−MD × Δy × P</span>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:6px">y=만기수익률(소수), Δy=수익률변동(소수), P=현재가격</p>
+
+    <h4>볼록성(Convexity)</h4>
+    <ul class="concept-list">
+      <li><b>정의:</b> 볼록성 = 채권가격의 실제변동 − 채권가격의 예측변동(MD 기준)</li>
+      <li><b>특성 1:</b> 듀레이션이 길수록 볼록성 큼</li>
+      <li><b>특성 2:</b> 수익률 변동이 클수록 볼록성 효과 큼</li>
+      <li><b>효과:</b> 수익률 하락 시 실제 가격 상승 > MD 예측 → 투자자에게 항상 유리</li>
+    </ul>
+
+    <div class="formula">
+      <div class="equation">
+        <span class="eq-name">실제가격 변동</span>
+        <span class="eq-sign">=</span>
+        <span class="eq-op">−MD × Δy × P</span>
+        <span class="eq-op">+</span>
+        <span class="eq-op">½ × Convexity × (Δy)² × P</span>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="tip-label">🍎 암기팁</span>
+      <div class="tip-body">
+        MD = D ÷ (1+y) → 수정듀레이션<br>
+        ΔP/P = −MD × Δy → 수익률 1%p 상승하면 가격이 MD% 하락<br>
+        볼록성 = 예측 오차를 보정해주는 "보정항" (항상 양수 → 투자자 유리)
+      </div>
+      <div class="caution">
+        <span class="caution-label">주의</span>
+        수정듀레이션(MD) ≠ 듀레이션(D) — MD가 실제 가격변동률 계산에 사용됨
+      </div>
+    </div>
+  </article>
+
+  <article class="card full">
+    <h3><span class="no">09</span> 채권의 투자수익성 측정 <span class="stars">★★</span></h3>
+
+    <h4>채권수익의 구성요인</h4>
+    <ul class="concept-list">
+      <li><b>가격손익(매매손익):</b> 매수가 대비 매도가 또는 만기상환액의 차이</li>
+      <li><b>표면이자수익:</b> 이표에 따른 현금 이자</li>
+      <li><b>재투자수익:</b> 수령한 이자를 재투자하여 발생하는 수익 (복리 효과)</li>
+    </ul>
+
+    <h4>투자수익률의 종류</h4>
+    <div class="formula">
+      <div class="equation">
+        <span class="eq-name">실효수익률 r<sub>e</sub></span>
+        <span class="eq-sign">:</span>
+        <span>FV = P × (1 + r<sub>e</sub>)<sup>n</sup></span>
+      </div>
+      <div class="equation">
+        <span class="eq-name">만기수익률(YTM)</span>
+        <span class="eq-sign">=</span>
+        <span class="eq-op">내부수익률(IRR) = 유통수익률 = 시장수익률</span>
+      </div>
+    </div>
+
+    <h4>할인채와 할증채의 가격수익</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">구분</th><th scope="col">발행가격</th><th scope="col">만기 수령</th><th scope="col">가격수익</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>할인채(Discount Bond)</b></td>
+            <td>액면 미만 (싸게 발행)</td>
+            <td>액면가</td>
+            <td><b>&gt; 0</b> (플러스 가격수익)</td>
+          </tr>
+          <tr>
+            <td><b>할증채(Premium Bond)</b></td>
+            <td>액면 초과 (비싸게 발행)</td>
+            <td>액면가</td>
+            <td><b>&lt; 0</b> (마이너스 가격수익)</td>
+          </tr>
+          <tr>
+            <td><b>등가채(Par Bond)</b></td>
+            <td>액면 = 시장가격</td>
+            <td>액면가</td>
+            <td>= 0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>YTM 실현 조건 (이표채)</h4>
+    <ul class="concept-list">
+      <li>이표채를 만기까지 보유하고 이자를 <b>YTM과 동일한 금리로 재투자</b>할 경우에만 YTM 실현</li>
+      <li>시장금리 변동 시 실효수익률과 YTM이 괴리 발생</li>
+    </ul>
+
+    <div class="tip">
+      <span class="tip-label">🍎 암기팁</span>
+      <div class="tip-body">
+        YTM = 채권의 IRR = "이 채권을 지금 사서 만기까지 보유하면 얻는 연수익률"<br>
+        할인채 = 발행가 낮음 → 만기에 액면가 받으면 차익 발생 → 가격수익 양수
+      </div>
+    </div>
+  </article>
+
+</section>
+<section id="tab6" class="pane" hidden>
+
+  <div class="lesson-heading"><div class="eyebrow">제6장 채권시장<span>/</span> 제6절</div><h2>수익률의 기간구조 및 위험구조</h2> <span class="pct">출제비중 10%</span></div>
+
+  <article class="card full">
+    <h3><span class="no">10</span> 수익률곡선 <span class="stars">★★</span></h3>
+
+    <p style="font-size:14px;margin-bottom:12px">수익률곡선(Term Structure of Interest Rates): 만기가 다른 채권의 수익률을 연결한 곡선으로, 단기-장기 금리 관계를 나타냄</p>
+
+    <h4>4가지 기간구조 이론 비교</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">가설</th>
+            <th scope="col">핵심 전제</th>
+            <th scope="col">만기 간 대체관계</th>
+            <th scope="col">프리미엄</th>
+            <th scope="col">곡선 형태</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>불편기대가설</b><br><small>Pure Expectations</small></td>
+            <td>투자자 위험중립; 미래 단기금리 기대가 장기금리 결정</td>
+            <td><b>완전대체</b></td>
+            <td>없음 (무위험 선호)</td>
+            <td>기대에 따라 우상향·하강·수평 모두 가능</td>
+          </tr>
+          <tr>
+            <td><b>유동성선호가설</b><br><small>Liquidity Preference</small></td>
+            <td>투자자는 장기채를 더 위험하게 봄 → 유동성 프리미엄 요구</td>
+            <td><b>불완전대체</b></td>
+            <td>있음 (기간 프리미엄)</td>
+            <td>불편기대가설 대비 우상향 편향; 단기·장기채 대체관계 성립 ✕</td>
+          </tr>
+          <tr>
+            <td><b>시장분할가설</b><br><small>Market Segmentation</small></td>
+            <td>투자자마다 선호 만기구간이 분리됨; 수급이 각 구간 금리 결정</td>
+            <td><b>없음</b></td>
+            <td>구간별 수급에 따라 결정</td>
+            <td>기관투자자의 ALM 헤징에 근거; 어떤 형태도 가능</td>
+          </tr>
+          <tr>
+            <td><b>선호영역가설</b><br><small>Preferred Habitat</small></td>
+            <td>선호 만기가 있지만, 충분한 프리미엄 시 다른 구간도 투자</td>
+            <td><b>부분 대체</b></td>
+            <td>있음 (영역 이탈 프리미엄)</td>
+            <td>시장분할 + 유동성선호의 중간 (현실 설명력 높음)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>각 가설의 금리 예측과 곡선 형태</h4>
+    <ul class="concept-list">
+      <li><b>불편기대가설:</b> 미래 금리상승 예상 → 우상향 곡선 / 미래 금리하락 예상 → 하강 곡선</li>
+      <li><b>유동성선호가설:</b> 항상 프리미엄이 더해지므로 불편기대가설보다 위에 위치 → 우상향 편향</li>
+      <li><b>시장분할가설:</b> 기관투자자의 헤징 수요가 만기별 수익률 결정 → 만기 구간별 독립</li>
+      <li><b>선호영역가설:</b> 충분한 프리미엄 제공 시 영역 이탈 투자 → 부분적 대체관계 인정</li>
+    </ul>
+
+    <div class="tip">
+      <span class="tip-label">🍎 암기팁</span>
+      <div class="tip-body">
+        대체관계: 완전(불편기대) &gt; 부분(선호영역) &gt; 불완전(유동성선호) &gt; 없음(시장분할)<br>
+        시험 포인트: 유동성선호 = 프리미엄 O, 단기-장기 대체관계 ✕<br>
+        시장분할 = 대체관계 ✕, 기관투자자 ALM이 핵심
+      </div>
+      <div class="caution">
+        <span class="caution-label">주의</span>
+        유동성선호가설: "유동성 포기에 따른 프리미엄" — 장기채를 선호하지 않으므로 추가 보상 요구
+      </div>
+    </div>
+  </article>
+
+</section>
+<section id="tab7" class="pane" hidden>
+
+  <div class="lesson-heading"><div class="eyebrow">제6장 채권시장<span>/</span> 제7절</div><h2>채권투자전략</h2> <span class="pct">출제비중 20%</span></div>
+
+  <article class="card full">
+    <h3><span class="no">11</span> 채권투자전략 개요 <span class="stars">★★★</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">구분</th><th scope="col">전제</th><th scope="col">목표</th><th scope="col">주요 전략</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>적극적 투자전략</b></td>
+            <td>시장이 비효율적</td>
+            <td>시장 초과성과 추구</td>
+            <td>수익률예측, 채권교체, 곡선타기, 나비형</td>
+          </tr>
+          <tr>
+            <td><b>소극적 투자전략</b></td>
+            <td>시장이 효율적</td>
+            <td>목표수익 안정적 달성</td>
+            <td>만기보유, 인덱스, 현금흐름일치, 면역</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card full">
+    <h3><span class="no">12</span> 적극적 투자전략 <span class="stars">★★★</span></h3>
+
+    <h4>① 수익률예측전략</h4>
+    <ul class="concept-list">
+      <li><b>개념:</b> 미래 채권수익률의 예측을 통해 채권 포트폴리오 구성을 조정</li>
+      <li><b>수익률 하락 예측 시:</b> 채권가격 상승 → 듀레이션 긴 채권 보유
+        <ul class="sub">
+          <li>장기채, 표면이율이 낮은 채권(할인채) 유리</li>
+        </ul>
+      </li>
+      <li><b>수익률 상승 예측 시:</b> 채권가격 하락 → 듀레이션 짧은 채권 보유
+        <ul class="sub">
+          <li>단기채, 표면이율이 높은 채권 유리 (가격 하락폭 최소화)</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h4>② 채권교체전략</h4>
+    <ul class="concept-list">
+      <li><b>동종채권 간 교체:</b> 일시적 가격 불균형 발생 시 높은 수익률(낮은 가격)의 채권으로 교체 → 균형 회복 시 이득</li>
+      <li><b>이종채권 간 교체:</b> 스프레드 일시적 확대/축소를 이용
+        <ul class="sub">
+          <li>스프레드 확대: 수익률 낮아진 채권 매도 / 수익률 높아진 채권 매수</li>
+          <li>스프레드 원상회복 시 반대 포지션으로 수익 실현</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h4>③ 수익률곡선타기전략 (Riding the Yield Curve)</h4>
+    <ul class="concept-list">
+      <li><b>조건:</b> 수익률곡선이 우상향하고, 투자기간 동안 형태 불변일 때 사용</li>
+      <li><b>롤링효과(장기채 효과):</b> 잔존만기가 단축됨에 따라 수익률이 하락 → 추가 자본이득</li>
+      <li><b>숄더효과(단기채 효과):</b> 만기가 짧아질수록 수익률의 하락폭이 커지는 구간 존재 → 추가 이득</li>
+    </ul>
+
+    <h4>④ 나비형·역나비형 투자전략</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">전략</th><th scope="col">시장 상황</th><th scope="col">포지션</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>나비형</b><br><small>(Barbell)</small></td>
+            <td>장·단기물 수익률 하락, 중기물 수익률 상승</td>
+            <td>단기 보유 + 중기 매도 + 장기 보유</td>
+          </tr>
+          <tr>
+            <td><b>역나비형</b><br><small>(Bullet)</small></td>
+            <td>장·단기물 수익률 상승, 중기물 수익률 하락</td>
+            <td>중기 보유 (단기·장기 회피)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip">
+      <span class="tip-label">🍎 암기팁</span>
+      <div class="tip-body">
+        금리 하락 예상 = 길게(장기채, 낮은 쿠폰, 긴 듀레이션) / 금리 상승 예상 = 짧게<br>
+        수익률곡선타기: 우상향 + 불변 조건 → 잔존기간 줄면서 금리 하락 → 가격 오름
+      </div>
+      <div class="caution">
+        <span class="caution-label">주의</span>
+        나비형: "중기 매도" → 수익률곡선에서 중기가 불리한 상황 이용<br>
+        역나비형: "중기 보유" → 중기가 유리한 상황 이용 (정반대)
+      </div>
+    </div>
+  </article>
+
+  <article class="card full">
+    <h3><span class="no">13</span> 소극적 투자전략 <span class="stars">★★★</span></h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">전략</th><th scope="col">내용</th><th scope="col">특징</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>만기보유전략</b></td>
+            <td>채권을 만기까지 보유하여 확정된 YTM 실현</td>
+            <td>가장 단순; 금리 변동에 영향 없음 (단, 재투자위험 존재)</td>
+          </tr>
+          <tr>
+            <td><b>인덱스전략</b></td>
+            <td>채권지수를 추적해 시장평균성과 달성</td>
+            <td>효율적 시장 전제; 낮은 비용</td>
+          </tr>
+          <tr>
+            <td><b>현금흐름일치전략</b></td>
+            <td>미래 예정 지급액(부채)과 채권 현금흐름을 일치시킴</td>
+            <td>재투자위험 사실상 제거; 연금·보험사에 적합</td>
+          </tr>
+          <tr>
+            <td><b>사다리형 만기운용</b></td>
+            <td>여러 만기에 균등하게 채권 분산 투자</td>
+            <td>특정 금리 시점 의존 감소; 유동성 확보</td>
+          </tr>
+          <tr>
+            <td><b>아령형(Barbell) 만기운용</b></td>
+            <td>단기와 장기에 집중, 중기 회피</td>
+            <td>수익률곡선 변화에 따라 유연한 대응 가능</td>
+          </tr>
+          <tr>
+            <td><b>면역전략</b></td>
+            <td>포트폴리오 듀레이션 = 투자기간으로 설정</td>
+            <td>가격위험 ↔ 재투자위험 상쇄 → 목표수익 보호; 만기 ≠ 듀레이션에 주의</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>면역전략의 핵심 조건</h4>
+    <div class="formula">
+      <div class="equation">
+        <span class="eq-name">면역 조건</span>
+        <span class="eq-sign">:</span>
+        <span>포트폴리오 듀레이션(D) = 투자기간(H)</span>
+      </div>
+    </div>
+    <ul class="concept-list">
+      <li>금리 상승 시: 가격 하락 + 재투자수익 증가 → 상쇄</li>
+      <li>금리 하락 시: 가격 상승 + 재투자수익 감소 → 상쇄</li>
+      <li><b>만기 ≠ 투자기간</b> — 만기와 듀레이션을 혼동하지 않도록 주의</li>
+    </ul>
+
+    <div class="tip">
+      <span class="tip-label">🍎 암기팁</span>
+      <div class="tip-body">
+        면역전략 = 면역주사 → 금리 변동에 "면역" → 목표수익 보호<br>
+        사다리형 = 계단식 분산 (1년·2년·3년·4년·5년 균등 배분)<br>
+        아령형 = 양 끝에만 무게 → 단기+장기만 보유
+      </div>
+      <div class="caution">
+        <span class="caution-label">주의</span>
+        면역전략: 듀레이션=투자기간 (만기=투자기간이 아님!) — 듀레이션 재조정 필요
+      </div>
+    </div>
+  </article>
+
+</section>
+<section id="tab8" class="pane" hidden>
+
+  <div class="lesson-heading"><div class="eyebrow">제6장 채권시장<span>/</span> 제8절</div><h2>새로운 형태의 채무증권</h2> <span class="pct">출제비중 20%</span></div>
+
+  <article class="card full">
+    <h3><span class="no">14</span> 새로운 형태의 증권 <span class="stars">★★</span></h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">증권</th><th scope="col">특징</th><th scope="col">핵심 포인트</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>ABS<br>(자산유동화증권)</b></td>
+            <td>기초자산 현금흐름으로 원리금 상환; SPV(특수목적법인) 통해 발행</td>
+            <td>기초자산 신용이 핵심; 신용보강(내부·외부)</td>
+          </tr>
+          <tr>
+            <td><b>신종자본증권<br>(하이브리드채권)</b></td>
+            <td>자본의 성격이 강한 후순위 채권; BIS비율 자본 산입 가능</td>
+            <td>채권이지만 주식과 유사한 특성; 발행자 콜옵션 부여</td>
+          </tr>
+          <tr>
+            <td><b>조건부자본증권<br>(CoCo본드)</b></td>
+            <td>특정 트리거 발생 시 채권 → 자본 전환 또는 상각</td>
+            <td>후순위 채권; 금리 높지만 지분(주식)보다 먼저 상각될 수 있음</td>
+          </tr>
+          <tr>
+            <td><b>이중상환청구권부채권<br>(커버드본드)</b></td>
+            <td>발행기관 + 담보자산 풀 양쪽에 청구권; 이중 안전장치</td>
+            <td>위기 시에도 담보자산으로 상환; 유럽에서 발달</td>
+          </tr>
+          <tr>
+            <td><b>기업어음(CP)</b></td>
+            <td>단기 무담보 어음; 만기 1년 이내</td>
+            <td>신용도 높은 기업이 단기 자금조달에 활용</td>
+          </tr>
+          <tr>
+            <td><b>전자단기사채(STB)</b></td>
+            <td>CP의 전자 버전; 전자 등록 발행; 투자자 보호 강화</td>
+            <td>CP보다 법적 보호 우수; 기재 의무 강화</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card full">
+    <h3><span class="no">15</span> 옵션이 첨부된 채권 <span class="stars">★★</span></h3>
+
+    <h4>전환사채(CB) vs 신주인수권부사채(BW) vs 교환사채(EB)</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">구분</th><th scope="col">CB(전환사채)</th><th scope="col">BW(신주인수권부사채)</th><th scope="col">EB(교환사채)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><b>권리</b></th><td>채권을 주식으로 전환</td><td>새 주식을 인수할 권리</td><td>발행사 보유 주식과 교환</td></tr>
+          <tr><th scope="row"><b>권리 행사 후 사채</b></th><td>소멸 (주식으로 전환)</td><td>존속 (사채 + 신주 분리)</td><td>소멸</td></tr>
+          <tr><th scope="row"><b>발행 이율</b></th><td>낮음 (전환권 프리미엄)</td><td>낮음 (인수권 프리미엄)</td><td>낮음</td></tr>
+          <tr><th scope="row"><b>핵심</b></th><td>전환 시 사채 없어짐</td><td>사채는 남고 신주 추가 취득</td><td>발행사 보유 기존 주식</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>전환사채 핵심 공식</h4>
+    <div class="formula">
+      <div class="equation">
+        <span class="eq-name">전환주수</span>
+        <span class="eq-sign">=</span>
+        <span class="frac">
+          <span class="num">액면금액</span>
+          <span class="den">전환가격</span>
+        </span>
+      </div>
+      <div class="equation">
+        <span class="eq-name">전환가치(패리티가치)</span>
+        <span class="eq-sign">=</span>
+        <span class="eq-op">주식의 시장가격 × 전환주수</span>
+      </div>
+      <div class="equation">
+        <span class="eq-name">전환프리미엄(괴리)</span>
+        <span class="eq-sign">=</span>
+        <span class="eq-op">전환사채 시장가격 − 전환가치</span>
+      </div>
+      <div class="equation">
+        <span class="eq-name">패리티(%)</span>
+        <span class="eq-sign">=</span>
+        <span class="frac">
+          <span class="num">주식의 시장가격</span>
+          <span class="den">전환가격</span>
+        </span>
+        <span class="eq-op">× 100</span>
+      </div>
+    </div>
+
+    <h4>콜부채권(수의상환채권) vs 풋부채권</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">구분</th><th scope="col">콜부채권(Callable Bond)</th><th scope="col">풋부채권(Putable Bond)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><b>권리 보유자</b></th><td>발행자(조기상환 권리)</td><td>투자자(조기상환 청구 권리)</td></tr>
+          <tr><th scope="row"><b>행사 유인</b></th><td>금리 하락 시 → 저금리로 차환발행</td><td>금리 상승·신용악화 시 → 불리한 보유 탈피</td></tr>
+          <tr><th scope="row"><b>가격</b></th><td>일반채권보다 낮음 (투자자 불리)</td><td>일반채권보다 높음 (투자자 유리)</td></tr>
+          <tr><th scope="row"><b>공식</b></th><td>콜부채권 가격 = 일반채권 − 콜옵션</td><td>풋부채권 가격 = 일반채권 + 풋옵션</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip">
+      <span class="tip-label">🍎 암기팁</span>
+      <div class="tip-body">
+        CB vs BW: C(onversion)B = 전환하면 사채 사라짐 / B(arrant)W = 사채 남고 주식 추가<br>
+        패리티(%) = 주가/전환가격 × 100 → 100% 초과 시 전환차익 발생<br>
+        전환프리미엄 = CB시장가 − 전환가치 → 양수면 CB가 전환가치보다 비싸게 거래
+      </div>
+      <div class="caution">
+        <span class="caution-label">주의</span>
+        BW: 신주인수권(Warrant)과 사채가 분리 가능 → 신주인수권만 따로 거래 가능한 경우 있음<br>
+        조건부자본증권: 후순위 + 금리 높음 → BUT 주식보다 먼저 상각될 수 있음 (주식보다 위험할 수 있음)
+      </div>
+    </div>
+  </article>
+
+</section>
+<section id="tab9" class="pane" hidden>
+<div class="practice"></div>
+<div id="q9">
+    <!-- Q01 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q01</span><span class="q-ref">개념 01</span></div>
+      <div class="q-text">채권의 표면이율은 무엇을 기준으로 계산하는가?</div>
+      <div class="q-options">
+        <button class="q-option">① 시장가격</button>
+        <button class="q-option">② 액면가</button>
+        <button class="q-option">③ 만기수익률</button>
+        <button class="q-option">④ 신용등급</button>
+      </div>
+      <div class="explain">정답 ② · 표면이율은 액면가에 적용되는 약정이자율이다</div>
+    </div></div>
+    <!-- Q02 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q02</span><span class="q-ref">개념 02</span></div>
+      <div class="q-text">최초로 발행자가 채권을 공급하는 시장은?</div>
+      <div class="q-options">
+        <button class="q-option">① 유통시장</button>
+        <button class="q-option">② 발행시장</button>
+        <button class="q-option">③ 장외시장</button>
+        <button class="q-option">④ 파생시장</button>
+      </div>
+      <div class="explain">정답 ② · 발행시장은 최초 자금조달이 이루어지는 시장이다</div>
+    </div></div>
+    <!-- Q03 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q03</span><span class="q-ref">개념 03</span></div>
+      <div class="q-text">채권 유통시장의 일반적 특징은?</div>
+      <div class="q-options">
+        <button class="q-option">① 장외거래 중심</button>
+        <button class="q-option">② 개인만 참여</button>
+        <button class="q-option">③ 주식만 거래</button>
+        <button class="q-option">④ 발행자만 거래</button>
+      </div>
+      <div class="explain">정답 ① · 채권은 기관투자자 중심의 장외거래 비중이 높다</div>
+    </div></div>
+    <!-- Q04 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q04</span><span class="q-ref">개념 05</span></div>
+      <div class="q-text">할인채의 수익 원천으로 맞는 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 액면보다 낮게 사서 액면으로 상환받는 차이</button>
+        <button class="q-option">② 매월 지급되는 표면이자</button>
+        <button class="q-option">③ 주식배당</button>
+        <button class="q-option">④ 옵션 프리미엄만</button>
+      </div>
+      <div class="explain">정답 ① · 할인채는 발행가와 액면상환액의 차이가 수익이 된다</div>
+    </div></div>
+    <!-- Q05 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q05</span><span class="q-ref">개념 06</span></div>
+      <div class="q-text">이표채의 이자율위험은 무엇으로 구성되는가?</div>
+      <div class="q-options">
+        <button class="q-option">① 가격위험과 재투자위험</button>
+        <button class="q-option">② 신용위험과 환위험만</button>
+        <button class="q-option">③ 세금위험만</button>
+        <button class="q-option">④ 유동성위험만</button>
+      </div>
+      <div class="explain">정답 ① · 금리 변화는 가격과 재투자수익에 함께 영향을 준다</div>
+    </div></div>
+    <!-- Q06 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q06</span><span class="q-ref">개념 07</span></div>
+      <div class="q-text">채권가격과 만기수익률의 관계는?</div>
+      <div class="q-options">
+        <button class="q-option">① 정비례</button>
+        <button class="q-option">② 반비례</button>
+        <button class="q-option">③ 무관</button>
+        <button class="q-option">④ 항상 동일</button>
+      </div>
+      <div class="explain">정답 ② · 할인율인 만기수익률이 오르면 현재가치는 하락한다</div>
+    </div></div>
+    <!-- Q07 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q07</span><span class="q-ref">개념 08</span></div>
+      <div class="q-text">무이표채의 듀레이션은 일반적으로 무엇과 같은가?</div>
+      <div class="q-options">
+        <button class="q-option">① 표면이율</button>
+        <button class="q-option">② 잔존기간</button>
+        <button class="q-option">③ 신용등급</button>
+        <button class="q-option">④ 거래단위</button>
+      </div>
+      <div class="explain">정답 ② · 중간 현금흐름이 없어 듀레이션이 잔존기간과 같다</div>
+    </div></div>
+    <!-- Q08 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q08</span><span class="q-ref">개념 09</span></div>
+      <div class="q-text">만기수익률의 성격은?</div>
+      <div class="q-options">
+        <button class="q-option">① 채권 IRR</button>
+        <button class="q-option">② 단순 표면이율</button>
+        <button class="q-option">③ 주가수익비율</button>
+        <button class="q-option">④ 현금배당률</button>
+      </div>
+      <div class="explain">정답 ① · 현재가격과 미래 현금흐름을 일치시키는 내부수익률이다</div>
+    </div></div>
+    <!-- Q09 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q09</span><span class="q-ref">개념 10</span></div>
+      <div class="q-text">유동성선호가설의 설명으로 맞는 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 장기채에 기간 프리미엄이 붙기 쉽다</button>
+        <button class="q-option">② 완전대체만 가정한다</button>
+        <button class="q-option">③ 만기별 수급은 무관하다</button>
+        <button class="q-option">④ 수익률곡선은 항상 수평이다</button>
+      </div>
+      <div class="explain">정답 ① · 투자자가 장기채를 더 위험하게 보아 기간 프리미엄을 요구한다</div>
+    </div></div>
+    <!-- Q10 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q10</span><span class="q-ref">개념 11</span></div>
+      <div class="q-text">적극적 투자전략의 목표는?</div>
+      <div class="q-options">
+        <button class="q-option">① 시장 초과성과</button>
+        <button class="q-option">② 항상 만기보유</button>
+        <button class="q-option">③ 지수와 완전 일치</button>
+        <button class="q-option">④ 거래 금지</button>
+      </div>
+      <div class="explain">정답 ① · 비효율적 시장을 전제로 초과성과를 추구한다</div>
+    </div></div>
+    <!-- Q11 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q11</span><span class="q-ref">개념 12</span></div>
+      <div class="q-text">금리 하락 예상 시 일반적으로 늘리는 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 단기채와 낮은 듀레이션</button>
+        <button class="q-option">② 장기채와 듀레이션</button>
+        <button class="q-option">③ 현금만</button>
+        <button class="q-option">④ 신용위험만</button>
+      </div>
+      <div class="explain">정답 ② · 금리 하락은 장기채 가격에 더 큰 상승효과를 준다</div>
+    </div></div>
+    <!-- Q12 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q12</span><span class="q-ref">개념 13</span></div>
+      <div class="q-text">인덱스전략의 전제는?</div>
+      <div class="q-options">
+        <button class="q-option">① 효율적 시장</button>
+        <button class="q-option">② 금리 예측의 확실성</button>
+        <button class="q-option">③ 옵션행사 의무</button>
+        <button class="q-option">④ 발행자 독점</button>
+      </div>
+      <div class="explain">정답 ① · 채권지수를 추적해 시장평균성과를 추구한다</div>
+    </div></div>
+    <!-- Q13 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q13</span><span class="q-ref">개념 14</span></div>
+      <div class="q-text">콜부채권에서 콜권리를 가지는 주체는?</div>
+      <div class="q-options">
+        <button class="q-option">① 투자자</button>
+        <button class="q-option">② 발행자</button>
+        <button class="q-option">③ 거래소</button>
+        <button class="q-option">④ 예탁결제원</button>
+      </div>
+      <div class="explain">정답 ② · 수의상환채권은 발행자가 중도상환할 수 있다</div>
+    </div></div>
+    <!-- Q14 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q14</span><span class="q-ref">개념 15</span></div>
+      <div class="q-text">전환사채와 신주인수권부사채의 구분으로 맞는 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 둘 다 권리 행사 후 사채가 반드시 존속</button>
+        <button class="q-option">② 전환사채는 사채지위가 소멸하고 BW는 존속</button>
+        <button class="q-option">③ 둘 다 주식으로 자동 전환</button>
+        <button class="q-option">④ 둘 다 옵션이 없다</button>
+      </div>
+      <div class="explain">정답 ② · 전환사채는 전환 시 사채가 주식으로 바뀌고 BW는 사채가 남는다</div>
+    </div></div>
+    <!-- Q15 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q15</span><span class="q-ref">개념 06</span></div>
+      <div class="q-text">채권시장 위험 중 거래가 어려워 발생하는 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 유동성위험</button>
+        <button class="q-option">② 인플레이션위험</button>
+        <button class="q-option">③ 가격위험</button>
+        <button class="q-option">④ 재투자위험</button>
+      </div>
+      <div class="explain">정답 ① · 유동성위험은 필요한 때 적정 가격으로 매도하기 어려운 위험이다</div>
+    </div></div>
+    <!-- Q16 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q16</span><span class="q-ref">개념 10</span></div>
+      <div class="q-text">수익률곡선은 무엇을 나타내는가?</div>
+      <div class="q-options">
+        <button class="q-option">① 만기별 수익률</button>
+        <button class="q-option">② 기업별 매출</button>
+        <button class="q-option">③ 주식별 배당</button>
+        <button class="q-option">④ 거래량만</button>
+      </div>
+      <div class="explain">정답 ① · 만기가 다른 채권의 수익률을 연결한 곡선이다</div>
+    </div></div>
+    <!-- Q17 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q17</span><span class="q-ref">개념 13</span></div>
+      <div class="q-text">면역전략의 핵심 조건은?</div>
+      <div class="q-options">
+        <button class="q-option">① 듀레이션=투자기간</button>
+        <button class="q-option">② 가격=액면가</button>
+        <button class="q-option">③ 표면이율=수익률</button>
+        <button class="q-option">④ 만기=0</button>
+      </div>
+      <div class="explain">정답 ① · 가격위험과 재투자위험을 상쇄하도록 맞춘다</div>
+    </div></div>
+    <!-- Q18 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q18</span><span class="q-ref">개념 14</span></div>
+      <div class="q-text">풋부채권의 가치는 일반채권과 비교해?</div>
+      <div class="q-options">
+        <button class="q-option">① 풋가치만큼 낮다</button>
+        <button class="q-option">② 풋가치만큼 높다</button>
+        <button class="q-option">③ 항상 같다</button>
+        <button class="q-option">④ 계산할 수 없다</button>
+      </div>
+      <div class="explain">정답 ② · 투자자에게 유리한 풋권리의 가치가 더해진다</div>
+    </div></div>
+    <!-- Q19 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q19</span><span class="q-ref">개념 05</span></div>
+      <div class="q-text">복리채의 이자는 언제 지급되는가?</div>
+      <div class="q-options">
+        <button class="q-option">① 매일 현금 지급</button>
+        <button class="q-option">② 만기에 원금과 함께</button>
+        <button class="q-option">③ 발행 전에만</button>
+        <button class="q-option">④ 주식으로만</button>
+      </div>
+      <div class="explain">정답 ② · 복리채는 이자가 재투자되어 만기에 함께 지급된다</div>
+    </div></div>
+    <!-- Q20 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q20</span><span class="q-ref">개념 10</span></div>
+      <div class="q-text">시장분할가설의 특징은?</div>
+      <div class="q-options">
+        <button class="q-option">① 만기별 시장이 분리되고 대체관계가 약하다</button>
+        <button class="q-option">② 완전대체관계</button>
+        <button class="q-option">③ 미래 기대만 반영</button>
+        <button class="q-option">④ 항상 우상향</button>
+      </div>
+      <div class="explain">정답 ① · 투자자 선호와 수급이 만기 구간별로 나뉜다</div>
+    </div></div>
+  </div>
+</section>
+<section id="tab10" class="pane" hidden>
+<div class="practice"></div>
+<div id="quiz-adv" class="quiz-grid">
+
+    <!-- Q01 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q01</span><span class="q-ref">개념 05·07</span></div>
+      <div class="q-text">시장수익률이 상승할 때 일반적으로 가격 하락폭이 더 큰 채권은?</div>
+      <div class="q-options">
+        <button class="q-option">① 잔존기간 짧고 표면이율 높음</button>
+        <button class="q-option">② 잔존기간 길고 표면이율 낮음</button>
+        <button class="q-option">③ 무조건 국채</button>
+        <button class="q-option">④ 거래량 큰 채권</button>
+      </div>
+      <div class="explain">정답 ② · 만기가 길고 표면이율이 낮을수록 듀레이션이 크고 금리 민감도가 높아 가격 하락폭이 크다.</div>
+    </div></div>
+
+    <!-- Q02 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q02</span><span class="q-ref">개념 08</span></div>
+      <div class="q-text">표면이율과 만기가 같을 때 금리 민감도(듀레이션)를 낮추는 요인은?</div>
+      <div class="q-options">
+        <button class="q-option">① 잔존기간 증가</button>
+        <button class="q-option">② 만기수익률 하락</button>
+        <button class="q-option">③ 이자지급빈도 증가</button>
+        <button class="q-option">④ 표면이율 하락</button>
+      </div>
+      <div class="explain">정답 ③ · 이자지급빈도가 높을수록 현금흐름이 앞당겨져 듀레이션이 작아지므로 금리 민감도가 낮아진다.</div>
+    </div></div>
+
+    <!-- Q03 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q03</span><span class="q-ref">개념 08</span></div>
+      <div class="q-text">듀레이션이 4년인 채권의 수정듀레이션을 4÷(1+0.05)로 계산하면?</div>
+      <div class="q-options">
+        <button class="q-option">① 3.81</button>
+        <button class="q-option">② 4.20</button>
+        <button class="q-option">③ 0.95</button>
+        <button class="q-option">④ 5.00</button>
+      </div>
+      <div class="explain">정답 ① · MD = D÷(1+y) = 4÷1.05 ≈ 3.81이다.</div>
+    </div></div>
+
+    <!-- Q04 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q04</span><span class="q-ref">개념 08</span></div>
+      <div class="q-text">금리가 0.5%p 하락하고 수정듀레이션이 5라면 근사 가격변동률은?</div>
+      <div class="q-options">
+        <button class="q-option">① −2.5%</button>
+        <button class="q-option">② +2.5%</button>
+        <button class="q-option">③ +0.5%</button>
+        <button class="q-option">④ −5%</button>
+      </div>
+      <div class="explain">정답 ② · ΔP/P ≈ −MD×Δy = −5×(−0.005) = +0.025 = +2.5%이다.</div>
+    </div></div>
+
+    <!-- Q05 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q05</span><span class="q-ref">개념 07·08</span></div>
+      <div class="q-text">수익률 하락 시 가격상승폭이 수익률 상승 시 가격하락폭보다 더 크게 나타나는 이유는?</div>
+      <div class="q-options">
+        <button class="q-option">① 볼록성(Convexity)</button>
+        <button class="q-option">② 시장분할가설</button>
+        <button class="q-option">③ 표면이율 효과</button>
+        <button class="q-option">④ 액면가 고정</button>
+      </div>
+      <div class="explain">정답 ① · 가격-수익률 관계가 볼록한 곡선이기 때문에 수익률 하락 시 가격상승폭이 더 크게 나타난다.</div>
+    </div></div>
+
+    <!-- Q06 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q06</span><span class="q-ref">개념 09</span></div>
+      <div class="q-text">현재가격이 980이고 만기 현금흐름이 1,050인 할인채의 단순 보유수익률은?</div>
+      <div class="q-options">
+        <button class="q-option">① 약 7.14%</button>
+        <button class="q-option">② 약 1.43%</button>
+        <button class="q-option">③ 약 5.00%</button>
+        <button class="q-option">④ 약 14.29%</button>
+      </div>
+      <div class="explain">정답 ① · (1,050 − 980) ÷ 980 ≈ 7.14%이다. 할인채는 싸게 사서 액면(또는 만기상환액)을 받으므로 가격수익이 발생한다.</div>
+    </div></div>
+
+    <!-- Q07 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q07</span><span class="q-ref">개념 11·12</span></div>
+      <div class="q-text">금리 하락이 예상될 때 채택하는 적극적 전략 조합은?</div>
+      <div class="q-options">
+        <button class="q-option">① 장기채·낮은 표면이율·긴 듀레이션</button>
+        <button class="q-option">② 단기채·높은 표면이율·짧은 듀레이션</button>
+        <button class="q-option">③ 현금만 보유</button>
+        <button class="q-option">④ 신용등급만 조정</button>
+      </div>
+      <div class="explain">정답 ① · 가격 민감도를 극대화하여 금리 하락에 따른 가격상승을 최대로 누리는 전략이다.</div>
+    </div></div>
+
+    <!-- Q08 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q08</span><span class="q-ref">개념 12</span></div>
+      <div class="q-text">수익률곡선 타기전략(Riding the Yield Curve)의 전형적 조건은?</div>
+      <div class="q-options">
+        <button class="q-option">① 잔존기간이 투자기간보다 길다</button>
+        <button class="q-option">② 잔존기간이 항상 0</button>
+        <button class="q-option">③ 역우상향 곡선에서만 가능</button>
+        <button class="q-option">④ 발행시장에서만 매수</button>
+      </div>
+      <div class="explain">정답 ① · 투자기간 동안 잔존기간이 단축되어 수익률이 낮아지는 롤링효과를 이용한다. 우상향 수익률곡선 + 형태 불변이 전제다.</div>
+    </div></div>
+
+    <!-- Q09 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q09</span><span class="q-ref">개념 13</span></div>
+      <div class="q-text">현금흐름 일치전략(Cash Flow Matching)의 주요 목적은?</div>
+      <div class="q-options">
+        <button class="q-option">① 예정 지급액(부채)과 채권 현금흐름 일치</button>
+        <button class="q-option">② 시장 초과수익 극대화</button>
+        <button class="q-option">③ 콜옵션 행사</button>
+        <button class="q-option">④ 신용등급 상향</button>
+      </div>
+      <div class="explain">정답 ① · 미래 예정 지급시기와 금액에 맞추어 채권 현금흐름을 구성함으로써 재투자위험을 사실상 제거한다.</div>
+    </div></div>
+
+    <!-- Q10 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q10</span><span class="q-ref">개념 13</span></div>
+      <div class="q-text">사다리형(Laddering) 만기운용 전략의 장점으로 가장 적절한 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 만기를 분산해 특정 금리 시점 의존도를 줄임</button>
+        <button class="q-option">② 모든 채권을 같은 날 만기</button>
+        <button class="q-option">③ 듀레이션을 무한대로 확대</button>
+        <button class="q-option">④ 신용위험 완전 제거</button>
+      </div>
+      <div class="explain">정답 ① · 여러 만기에 균등 분산하여 재투자 시점을 나누고 특정 금리 시점에 대한 의존도를 줄인다.</div>
+    </div></div>
+
+    <!-- Q11 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q11</span><span class="q-ref">개념 14</span></div>
+      <div class="q-text">발행자가 콜옵션(수의상환권)을 행사할 유인이 커지는 상황은?</div>
+      <div class="q-options">
+        <button class="q-option">① 시장금리 하락</button>
+        <button class="q-option">② 시장금리 상승</button>
+        <button class="q-option">③ 물가 하락만</button>
+        <button class="q-option">④ 거래량 증가만</button>
+      </div>
+      <div class="explain">정답 ① · 금리가 하락하면 더 낮은 금리로 차환발행할 수 있어 기존 고금리 채권을 조기상환하려는 유인이 생긴다.</div>
+    </div></div>
+
+    <!-- Q12 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q12</span><span class="q-ref">개념 14</span></div>
+      <div class="q-text">투자자가 풋옵션(조기상환청구권)을 행사할 유인이 커지는 상황은?</div>
+      <div class="q-options">
+        <button class="q-option">① 시장금리 상승 또는 발행자 신용 악화</button>
+        <button class="q-option">② 시장금리 하락과 신용 개선</button>
+        <button class="q-option">③ 표면이율 상승만</button>
+        <button class="q-option">④ 잔존만기 단축만</button>
+      </div>
+      <div class="explain">정답 ① · 금리가 오르면 채권 보유가 불리해지고, 신용이 악화되면 원금 회수 위험이 커지므로 투자자가 풋을 행사하려 한다.</div>
+    </div></div>
+
+    <!-- Q13 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q13</span><span class="q-ref">개념 15</span></div>
+      <div class="q-text">전환사채(CB)의 발행이율이 일반 사채보다 낮을 수 있는 이유는?</div>
+      <div class="q-options">
+        <button class="q-option">① 전환권(주가 상승 참여 기회)이 부가되기 때문</button>
+        <button class="q-option">② 원금 상환 의무가 없기 때문</button>
+        <button class="q-option">③ 항상 국채이기 때문</button>
+        <button class="q-option">④ 풋권리가 의무화되기 때문</button>
+      </div>
+      <div class="explain">정답 ① · 투자자는 이자 외에 전환권을 통해 주가 상승 이익을 얻을 수 있으므로 낮은 이율도 수용한다.</div>
+    </div></div>
+
+    <!-- Q14 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q14</span><span class="q-ref">개념 15</span></div>
+      <div class="q-text">신주인수권부사채(BW)에서 신주인수권 행사 후에도 남아 있는 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 사채(채권)</button>
+        <button class="q-option">② 전환권</button>
+        <button class="q-option">③ 콜권리</button>
+        <button class="q-option">④ 액면가만</button>
+      </div>
+      <div class="explain">정답 ① · BW는 신주인수권과 사채가 분리되어, 신주인수권을 행사해도 사채(원리금 청구권)는 그대로 존속한다.</div>
+    </div></div>
+
+    <!-- Q15 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q15</span><span class="q-ref">개념 06</span></div>
+      <div class="q-text">발행자의 신용위험이 커질 때 시장에서 일반적으로 요구되는 만기수익률은?</div>
+      <div class="q-options">
+        <button class="q-option">① 상승</button>
+        <button class="q-option">② 하락</button>
+        <button class="q-option">③ 항상 0</button>
+        <button class="q-option">④ 신용위험과 무관</button>
+      </div>
+      <div class="explain">정답 ① · 신용위험 프리미엄이 커지면 투자자들은 더 높은 수익률을 요구하여 채권 가격이 하락한다.</div>
+    </div></div>
+
+    <!-- Q16 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q16</span><span class="q-ref">개념 06</span></div>
+      <div class="q-text">유동성위험이 상대적으로 큰 채권은?</div>
+      <div class="q-options">
+        <button class="q-option">① 거래단위가 크고 거래가 드문 채권</button>
+        <button class="q-option">② 거래가 활발한 국채</button>
+        <button class="q-option">③ 현금</button>
+        <button class="q-option">④ 만기 없는 예금</button>
+      </div>
+      <div class="explain">정답 ① · 거래단위가 크고 유통이 활발하지 않은 채권은 적정 가격에 매도하기 어려워 유동성위험이 크다.</div>
+    </div></div>
+
+    <!-- Q17 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q17</span><span class="q-ref">개념 10</span></div>
+      <div class="q-text">불편기대가설에서 단기채와 장기채의 대체관계는?</div>
+      <div class="q-options">
+        <button class="q-option">① 완전대체</button>
+        <button class="q-option">② 불완전대체</button>
+        <button class="q-option">③ 대체관계 없음</button>
+        <button class="q-option">④ 고정된 부분대체</button>
+      </div>
+      <div class="explain">정답 ① · 위험중립적 투자자는 만기와 무관하게 기대수익률만 같으면 완전대체재로 보므로 완전대체 관계가 성립한다.</div>
+    </div></div>
+
+    <!-- Q18 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q18</span><span class="q-ref">개념 10</span></div>
+      <div class="q-text">유동성선호가설과 시장분할가설의 공통점으로 가장 적절한 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 투자자의 선호·수급 요인이 수익률에 영향을 준다</button>
+        <button class="q-option">② 만기별 채권이 항상 완전대체</button>
+        <button class="q-option">③ 미래금리 기대만 반영</button>
+        <button class="q-option">④ 가격과 수익률이 무관</button>
+      </div>
+      <div class="explain">정답 ① · 두 가설 모두 미래 기대 외에 투자자의 선호나 특정 만기 구간의 수급 요인이 수익률에 영향을 미친다고 본다.</div>
+    </div></div>
+
+    <!-- Q19 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q19</span><span class="q-ref">개념 13</span></div>
+      <div class="q-text">포트폴리오 듀레이션이 투자기간보다 길 때 금리가 상승하면 면역 포트폴리오에 발생하는 문제는?</div>
+      <div class="q-options">
+        <button class="q-option">① 가격위험이 재투자위험보다 상대적으로 커진다</button>
+        <button class="q-option">② 재투자위험이 항상 0이 된다</button>
+        <button class="q-option">③ 채권 가격이 반드시 상승한다</button>
+        <button class="q-option">④ 옵션이 자동 행사된다</button>
+      </div>
+      <div class="explain">정답 ① · 듀레이션이 투자기간보다 길면 금리 상승 시 가격 하락 민감도가 재투자 수익 증가분을 초과해 목표수익이 달성되지 않는다.</div>
+    </div></div>
+
+    <!-- Q20 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q20</span><span class="q-ref">개념 02</span></div>
+      <div class="q-text">채권 발행시장의 총액인수발행방식에 대한 설명으로 맞는 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 인수기관이 발행총액 전체를 인수하는 구조</button>
+        <button class="q-option">② 발행 위험을 모두 투자자에게 넘기는 구조</button>
+        <button class="q-option">③ 유통시장 거래 방식</button>
+        <button class="q-option">④ 투자자에게 풋권리 부여</button>
+      </div>
+      <div class="explain">정답 ① · 총액인수는 인수기관이 발행물량 전체를 인수하는 방식으로 발행 위험을 인수기관이 부담한다. 회사채의 대표적 방식이다.</div>
+    </div></div>
+
+  </div><!-- /.quiz-grid -->
+</section>
+<section id="tab11" class="pane" hidden>
+<div class="practice"></div>
+<div id="q11">
+    <!-- Q01 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q01</span> 채권의 기본적 구조와 분류 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">채권에 대한 설명 중 잘못된 것으로 모두 묶인 것은?<br>㉠ 잔존기간은 채권발행일부터 원금상환까지를 의미한다.<br>㉡ 만기수익률이란 채권발행 시 발행자가 지급하기로 한 이자율을 의미한다.<br>㉢ 단가란 액면 10,000원당 시장에서 거래되는 가격이다.<br>㉣ 선매출이란 발행일 이전에 일정 기간 채권이 판매되는 것을 의미한다.</div>
+      <div class="q-options">
+        <button class="q-option">① ㉠, ㉡</button>
+        <button class="q-option">② ㉠, ㉣</button>
+        <button class="q-option">③ ㉡, ㉢</button>
+        <button class="q-option">④ ㉢, ㉣</button>
+      </div>
+      <div class="explain">㉠과 ㉡이 잘못되었다. 채권발행일부터 원금상환일까지는 만기기간이며, 잔존기간은 매매일부터 만기일까지의 기간이다. 발행자가 권면에 약속한 이자율은 표면이율이고, 만기수익률(YTM)은 만기까지의 미래현금흐름 현재가치 합을 현재 채권가격과 일치시키는 할인율이다. 채권가격과 채권수익률은 반대 방향으로 움직인다.</div>
+    </div></div>
+    <!-- Q02 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q02</span> 채권의 기본적 구조와 분류 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">보증 여부에 따른 채권의 종류에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 보증사채는 원금상환 및 이자지급을 발행회사 외의 제3자가 보장하는 회사채를 말한다.</button>
+        <button class="q-option">② 보증사채의 보증자는 주로 금융기관이다.</button>
+        <button class="q-option">③ IMF 금융위기 이후 신용문제가 대두되면서 대부분 무보증사채로 발행되고 있다.</button>
+        <button class="q-option">④ 무보증사채를 발행하려면 3개 이상의 신용평가기관에서 신용평가를 받아야 한다.</button>
+      </div>
+      <div class="explain">무보증사채는 발행회사의 자체 신용을 근거로 발행하며 2개 이상의 복수 신용평가를 받아야 한다. 문서에서는 투자등급을 AAA-BBB, 투기등급을 BB-D로 구분한다.</div>
+    </div></div>
+    <!-- Q03 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q03</span> 채권의 기본적 구조와 분류 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">금리변동부채권에 대한 설명 중 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 발행 당시 표면이율에 의하여 결정되는 미래현금흐름이 확정되지 않는다.</button>
+        <button class="q-option">② 일정 단위 기간마다 정해진 기준금리에 연동된 표면이율에 의하여 이자를 지급받는다.</button>
+        <button class="q-option">③ 이자율이 지표금리의 변동에 연동되기 때문에 일반채권과 마찬가지로 시장수익률변동위험에서 벗어날 수 없다.</button>
+        <button class="q-option">④ 금리변동부채권은 역금리 변동부채권 등으로 변용되기도 한다.</button>
+      </div>
+      <div class="explain">금리변동부채권(FRN)은 기준금리에 연동해 지급이자가 조정되므로 일반 고정금리채권보다 수익률변동위험이 낮다. 발행 시점에는 미래의 정확한 이자지급액이 확정되지 않으며, 시장금리가 상승하면 지급이자도 함께 조정되므로 투자자에게 유리할 수 있다.</div>
+    </div></div>
+    <!-- Q04 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q04</span> 발행시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">채권의 발행에 관한 잘못된 설명들로 모두 묶인 것은?<br>㉠ 발행된 채권을 채권수요자인 일반투자자에게 직접 매매하는 기관은 주관회사이다.<br>㉡ 간접모집에는 매출발행과 공모입찰발행이 있다.<br>㉢ 채권의 발행방법에는 크게 공모와 사모가 있다.<br>㉣ 인수모집에는 잔액인수방식과 총액인수방식이 있다.</div>
+      <div class="q-options">
+        <button class="q-option">① ㉠</button>
+        <button class="q-option">② ㉠, ㉡</button>
+        <button class="q-option">③ ㉠, ㉡, ㉢</button>
+        <button class="q-option">④ ㉠, ㉡, ㉢, ㉣</button>
+      </div>
+      <div class="explain">㉠과 ㉡이 잘못되었다. 주관회사는 발행회사와 인수조건을 결정하고 인수·청약업무를 총괄하지만 일반투자자에게 직접 매매하는 기관이라는 설명은 부정확하다. 또한 매출발행과 공모입찰발행은 직접모집에 속한다. 간접모집에는 위탁발행과 인수발행이 있으며, 인수발행은 잔액인수와 총액인수로 나뉜다.</div>
+    </div></div>
+    <!-- Q05 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q05</span> 발행시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">채권의 발행방법에 대한 설명 중 가장 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 통화안정증권은 국채이다.</button>
+        <button class="q-option">② 국채와 회사채는 총액인수방식으로 발행된다.</button>
+        <button class="q-option">③ 회사채의 대부분은 총액인수방식에 의한다.</button>
+        <button class="q-option">④ IMF 이후 채권자들의 원금보전에 대한 요구가 증가함에 따라 보증사채의 비중이 증가하고 있는 추세이다.</button>
+      </div>
+      <div class="explain">회사채의 대부분은 간접발행 중 총액인수방식으로 발행된다. 통화안정증권은 특수채인 금융채로 분류되며, 국채는 주로 직접모집으로 발행된다. IMF 이후에는 지급보증 금융기관에 대한 신뢰 저하 등으로 무보증사채 비중이 증가했다.</div>
+    </div></div>
+    <!-- Q06 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q06</span> 발행시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">다음 중 국채의 낙찰방식에서 낙찰된 것 중 최고수익률(최저가격)로 낙찰분을 통일하여 발행하는 방식은?</div>
+      <div class="q-options">
+        <button class="q-option">① Conventional방식</button>
+        <button class="q-option">② Dutch방식</button>
+        <button class="q-option">③ 평균가격입찰방식</button>
+        <button class="q-option">④ 역입찰방식</button>
+      </div>
+      <div class="explain">Dutch 방식은 응찰수익률을 낮은 수익률, 즉 높은 가격부터 배열해 발행예정액에 도달할 때까지 낙찰자를 정한 뒤, 낙찰된 수익률 중 가장 높은 수익률(가장 낮은 가격)을 모든 낙찰분에 동일하게 적용하는 단일가격경매방식이다. 반면 Conventional 방식은 각 낙찰자가 제시한 수익률을 차등 적용한다.</div>
+    </div></div>
+    <!-- Q07 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q07</span> 유통시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">채권의 유통시장에 대한 설명 중 옳은 것들로만 모두 묶인 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① ㉠ 채권거래는 집단경쟁매매를 통한 장외거래의 비중이 높다. ㉡ 장내거래는 상장채권으로 제한되어 있다. ㉢ 전환사채 및 일부 첨가소화채권은 장내거래를 원칙으로 하고 있다.</button>
+        <button class="q-option">② ㉠ 채권거래는 집단경쟁매매를 통한 장외거래의 비중이 높다. ㉣ 국채시장의 활성화를 위해 국채전문유통시장을 두고 있다. ㉤ 장외거래 시에는 당일결제가 보편적이며, 결제불이행위험을 제거하기 위해 채권동시결제제도(DVP)에 의한 결제방식이 확산되고 있다.</button>
+        <button class="q-option">③ ㉡ 장내거래는 상장채권으로 제한되어 있다. ㉢ 전환사채 및 일부 첨가소화채권은 장내거래를 원칙으로 하고 있다. ㉣ 국채시장의 활성화를 위해 국채전문유통시장을 두고 있다.</button>
+        <button class="q-option">④ ㉢ 전환사채 및 일부 첨가소화채권은 장내거래를 원칙으로 하고 있다. ㉣ 국채시장의 활성화를 위해 국채전문유통시장을 두고 있다. ㉤ 장외거래 시에는 당일결제가 보편적이며, 결제불이행위험을 제거하기 위해 채권동시결제제도(DVP)에 의한 결제방식이 확산되고 있다.</button>
+      </div>
+      <div class="explain">장내거래는 상장채권으로 제한되며, 전환사채 및 일부 첨가소화채권은 장내거래를 원칙으로 한다. 국채시장의 활성화를 위해 국채전문유통시장을 두고 있다. 반면 채권거래는 집단경쟁매매 방식의 장내거래보다 상대매매 중심의 장외거래 비중이 높다. 장외거래의 결제는 익일결제가 보편적이며, 매도자와 매수자가 합의하여 정한다. 결제불이행위험을 줄이기 위해 채권동시결제제도(DVP)가 활용된다.</div>
+    </div></div>
+    <!-- Q08 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q08</span> 유통시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">K-Bond시장에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 채권딜러들 간의 중개업무를 수행하기 위한 시장이다.</button>
+        <button class="q-option">② 장외시장에서 시장참여자들의 채권거래를 지원하는 시장이다.</button>
+        <button class="q-option">③ 한국금융투자협회가 운영하는 전자시스템이다.</button>
+        <button class="q-option">④ 채권거래브로커, 딜러, 매니저, 트레이더 등이 주요 시장참여자이다.</button>
+      </div>
+      <div class="explain">채권딜러 간 중개업무를 수행하는 시장은 IDB(Inter-Dealer Broker) 시장이다. K-Bond는 장외시장에서 시장참여자의 채권거래를 지원하기 위해 한국금융투자협회가 운영하는 전자시스템이다.</div>
+    </div></div>
+    <!-- Q09 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q09</span> 우리나라 채권시장의 특성 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">우리나라의 채권시장에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 보험사는 고객자산의 수익성을 위해 적극적 운용성향을 가지고 있다.</button>
+        <button class="q-option">② 연기금은 장기자금의 운용이라는 면에서 보험사와 유사하다.</button>
+        <button class="q-option">③ 은행은 안정성을 추구하는 특성을 보인다.</button>
+        <button class="q-option">④ 발행주체에 따라 국채, 지방채, 특수채, 회사채로 구분한다.</button>
+      </div>
+      <div class="explain">보험사는 자산·부채 듀레이션 매칭과 고객자산의 안정성을 위해 우량 장기물 투자를 선호한다. 연기금은 장기자금 운용 측면에서 보험사와 유사하지만 보다 적극적이고, 자산운용사는 적극적 운용을 위해 장기채와 신용물을 운용하는 것으로 정리된다.</div>
+    </div></div>
+    <!-- Q10 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q10</span> 채권의 분류 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">발행주체에 따른 채권에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 국채는 전문딜러제도를 이용해 발행한다.</button>
+        <button class="q-option">② 지방채는 규모가 크고 거래도 활발하게 이루어진다.</button>
+        <button class="q-option">③ 특수채는 안정성이 높고 장기물발행이 가능하다.</button>
+        <button class="q-option">④ 회사채를 발행하기 위해서는 2곳 이상의 신용평가기관으로부터 신용등급을 받아야 한다.</button>
+      </div>
+      <div class="explain">지방채는 규모가 크지 않고 거래도 활발하지 않다. 지방개발 재원이 주로 지방공기업의 채권발행으로 조달되어 지방채 시장이 충분히 활성화되지 못했다고 설명한다. 회사채는 2곳 이상의 신용평가기관에서 신용등급을 받아야 하며 ABS는 1곳 이상이다.</div>
+    </div></div>
+    <!-- Q11 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q11</span> 채권의 수익과 위험 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">다음 중 채권투자의 위험에 해당하는 것을 모두 묶은 것은?<br>ㄱ 채무불이행위험<br>ㄴ 가격변동위험<br>ㄷ 재투자위험<br>ㄹ 인플레이션위험<br>ㅁ 유동성위험<br>ㅂ 수의상환위험<br>ㅅ 부외거래위험<br>ㅇ 금융기관위험</div>
+      <div class="q-options">
+        <button class="q-option">① ㄱ,ㄴ,ㄷ,ㄹ,ㅁ</button>
+        <button class="q-option">② ㄱ,ㄴ,ㄷ,ㄹ,ㅁ,ㅂ</button>
+        <button class="q-option">③ ㄱ,ㄴ,ㄷ,ㄹ,ㅁ,ㅂ,ㅅ</button>
+        <button class="q-option">④ ㄱ,ㄴ,ㄷ,ㄹ,ㅁ,ㅂ,ㅅ,ㅇ</button>
+      </div>
+      <div class="explain">채권투자의 주요 위험은 채무불이행위험, 가격변동위험, 재투자위험, 인플레이션위험, 유동성위험, 수의상환위험이다(부외거래위험·금융기관위험은 해당하지 않는다). 가격변동위험과 재투자위험은 금리변동에 대해 상반된 방향으로 작용하며, 수의상환위험은 시장금리가 하락할 때 발행자가 조기상환하면 기대수익률을 달성하지 못할 수 있는 위험이다.</div>
+    </div></div>
+    <!-- Q12 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q12</span> 채권가격 결정과정 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">잔존만기가 2년 15일 남은 할인채의 액면가가 10,000원, 만기가 3년, 표면이율이 8%, 만기수익률이 10%일 때 이 채권의 가격을 구하는 식으로 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① P = 10,000 ÷ [(1+0.10)<sup>2</sup> × (1+0.10×15/365)]</button>
+        <button class="q-option">② P = 10,000/(1+0.10)<sup>3</sup> + 800/(1+0.10)<sup>3</sup></button>
+        <button class="q-option">③ P = 10,800 ÷ [(1+0.08)<sup>2</sup> × (1+0.08×15/365)]</button>
+        <button class="q-option">④ P = 10,000 ÷ (1+0.10)<sup>2×15</sup></button>
+      </div>
+      <div class="explain">할인채는 만기 전 이자 현금흐름이 없고 만기에 액면금액만 지급하므로 10,000원을 만기수익률 10%로 할인한다. 연 단위 2년은 복리로 할인하고, 나머지 15일은 단리로 할인하므로 P = 10,000 ÷ [(1.10)<sup>2</sup>×(1+0.10×15/365)]가 된다. 표면이율 8%는 할인채의 중간 현금흐름 계산에 사용하지 않는다.</div>
+    </div></div>
+    <!-- Q13 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q13</span> 채권가격 결정과정 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">다음 조건을 지닌 이표채를 발행 당일에 유통수익률 8%로 매매하려고 할 때 관행적 방식에 의한 세전 단가를 구하는 식으로 옳은 것은? (액면금액 10,000원, 만기 3년, 매 3개월 후급, 표면이율 6%)</div>
+      <div class="q-options">
+        <button class="q-option">① P = Σ<sub>t=1</sub><sup>3</sup> 600/(1+0.08)<sup>t</sup> + 10,600/(1+0.08)<sup>3</sup></button>
+        <button class="q-option">② P = Σ<sub>t=1</sub><sup>6</sup> 300/(1+0.08/2)<sup>t</sup> + 10,300/(1+0.08/2)<sup>6</sup></button>
+        <button class="q-option">③ P = Σ<sub>t=1</sub><sup>12</sup> 150/(1+0.08)<sup>t</sup> + 10,150/(1+0.08)<sup>12</sup></button>
+        <button class="q-option">④ P = Σ<sub>t=1</sub><sup>12</sup> 150/(1+0.08/4)<sup>t</sup> + 10,000/(1+0.08/4)<sup>12</sup></button>
+      </div>
+      <div class="explain">표면이율 6%이므로 연 이자는 600원이고 3개월마다 지급하는 이자는 150원이다. 3년 동안 총 12회의 이자 현금흐름이 발생하며, 유통수익률 8%도 분기 단위로 환산해 0.08/4를 사용한다. 따라서 각 150원을 12회 할인하고 만기 액면 10,000원을 같은 분기 할인율로 할인한 현재가치를 합산한다.</div>
+    </div></div>
+    <!-- Q14 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q14</span> 채권가격 결정과정 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">다음 중 채권가격의 정리에 대한 설명으로 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 채권의 잔존만기가 길어질수록 동일한 수익률변동에 대한 가격변동폭은 작아진다.</button>
+        <button class="q-option">② 채권의 수익률이 하락하면 채권가격은 상승한다.</button>
+        <button class="q-option">③ 채권의 잔존만기가 길어짐으로써 증가하는 가격변동률은 체증한다.</button>
+        <button class="q-option">④ 동일한 크기의 수익률변동이 발생하면 채권의 가격변동률은 수익률이 하락할 때와 상승할 때 모두 동일하다.</button>
+      </div>
+      <div class="explain">채권가격과 채권수익률은 역의 관계이므로 수익률이 하락하면 가격은 상승한다. 말킬의 정리에 따르면 잔존만기가 길수록 동일한 수익률변동에 대한 가격변동폭은 커지지만 그 증가율은 체감한다. 또한 볼록성 때문에 같은 폭의 금리변동이라도 금리 하락에 따른 가격상승폭이 금리 상승에 따른 가격하락폭보다 크다.</div>
+    </div></div>
+    <!-- Q15 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q15</span> 채권의 투자위험도 측정 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">듀레이션(Duration)의 특징에 대한 설명 중 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 만기 시 일시상환채권의 듀레이션은 채권의 잔존만기와 동일하다.</button>
+        <button class="q-option">② 이표채의 듀레이션은 채권의 잔존만기보다 작다.</button>
+        <button class="q-option">③ 채권의 시장수익률이 높을수록 듀레이션은 작아진다.</button>
+        <button class="q-option">④ 이표채는 표면이율이 높을수록 듀레이션이 커진다.</button>
+      </div>
+      <div class="explain">이표채는 표면이율이 높을수록 중간 현금흐름의 비중이 커져 원금 회수의 가중평균 시점이 앞당겨지므로 듀레이션이 작아진다. 일반적으로 만기가 길수록 듀레이션은 커지고, 만기수익률이 높을수록 듀레이션은 작아지며, 이자지급 빈도가 증가해도 듀레이션은 작아진다.</div>
+    </div></div>
+    <!-- Q16 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q16</span> 채권의 투자위험도 측정 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">컨벡시티(볼록성)에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 듀레이션이 증가할수록 컨벡시티는 가속도로 증가한다.</button>
+        <button class="q-option">② 만기수익률의 수준이 높을수록 컨벡시티는 증가한다.</button>
+        <button class="q-option">③ 만기와 수익률이 일정하면 이표가 낮을수록 컨벡시티가 커진다.</button>
+        <button class="q-option">④ 채권 현금흐름의 분산도가 클수록 컨벡시티가 높다.</button>
+      </div>
+      <div class="explain">만기수익률 수준이 낮을수록 컨벡시티는 증가한다. 볼록성은 듀레이션의 선형 가격변동 추정에서 발생하는 오차를 보정한다. 수익률이 상승할 때는 듀레이션만으로 추정한 가격하락폭을 줄이고, 수익률이 하락할 때는 추정 가격상승폭을 확대하는 방향으로 작용한다.</div>
+    </div></div>
+    <!-- Q17 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q17</span> 채권의 투자위험도 측정 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">잔존만기가 3년, 표면이율이 8%인 연 단위 후급 이표채의 만기수익률이 10%이고 듀레이션이 2.78년이다. 만기수익률이 8%로 하락할 경우 듀레이션을 이용하여 추정한 채권가격의 변동률로 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 5.6% 상승</button>
+        <button class="q-option">② 5.6% 하락</button>
+        <button class="q-option">③ 5.05% 상승</button>
+        <button class="q-option">④ 5.05% 하락</button>
+      </div>
+      <div class="explain">수정듀레이션은 D<sub>M</sub> = D/(1+r) = 2.78/1.10 ≈ 2.527이다. 수익률 변화는 Δr = 0.08-0.10 = -0.02이므로 가격변동률은 ΔP/P ≈ -D<sub>M</sub>×Δr = -2.527×(-0.02) = 0.05054이다. 따라서 약 5.05% 상승한다. 금리와 채권가격이 반대로 움직인다는 부호 관계도 함께 확인해야 한다.</div>
+    </div></div>
+    <!-- Q18 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q18</span> 채권의 투자수익성 측정 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">만기가 2년이고 액면 10,000원, 연 단위 5% 복리채의 1년째 지급액(A)과 만기 시 지급액(B)의 현금흐름으로 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① A 500원, B 10,500원</button>
+        <button class="q-option">② A 500원, B 10,525원</button>
+        <button class="q-option">③ A 0원, B 11,000원</button>
+        <button class="q-option">④ A 0원, B 11,025원</button>
+      </div>
+      <div class="explain">복리채는 중간에 이자를 지급하지 않고 이자를 원금에 가산해 재투자한 뒤 만기에 원금과 이자를 함께 지급한다. 따라서 1년째 현금흐름은 0원이고 만기 지급액은 10,000×(1.05)<sup>2</sup>=11,025원이다.</div>
+    </div></div>
+    <!-- Q19 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q19</span> 채권의 투자수익성 측정 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">채권수익률에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 만기수익률은 투자기간 중 실제로 실현된 이자수입과 이자의 재투자수익 그리고 자본손익의 합계액인 실현총수익에 대한 매입가격의 비율을 말한다.</button>
+        <button class="q-option">② 연평균수익률은 단순평균수익률이기 때문에 이자의 이자, 투자기간 등을 반영하지 못한다.</button>
+        <button class="q-option">③ 중도상환수익률의 산식은 만기수익률의 산식과 동일하나 만기까지의 기간이 다르다.</button>
+        <button class="q-option">④ 발행수익률은 동일채권에 대하여 하나밖에 없지만, 유통수익률은 유통 시마다 다르다.</button>
+      </div>
+      <div class="explain">①은 만기수익률이 아니라 실효수익률에 대한 설명이다. 만기수익률(YTM)은 만기까지 발생하는 원리금 현금흐름의 현재가치 합을 현재 채권가격과 일치시키는 할인율이다. 실효수익률은 실제 투자기간 동안 발생한 최종 총수입을 투자원금과 비교해 복리로 측정한다.</div>
+    </div></div>
+    <!-- Q20 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q20</span> 채권의 투자수익성 측정 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">다음 중 채권투자수익에 대한 설명으로 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 할인채의 가격수익은 (+)이고 할증채의 가격수익은 (-)이다.</button>
+        <button class="q-option">② 시장수익률이 하락하는 경우 가격수익은 (-)이다.</button>
+        <button class="q-option">③ 보유기간이 길 경우 재투자수익이 총수익에 미치는 영향이 가장 적다.</button>
+        <button class="q-option">④ 보유기간이 짧은 경우 시장수익률의 변화가 클수록 가격요소가 총수익에 미치는 영향은 감소한다.</button>
+      </div>
+      <div class="explain">할인채는 액면보다 낮은 가격으로 매입하고 만기에 액면을 받으므로 가격수익이 양(+)이고, 할증채는 액면보다 높은 가격으로 매입해 만기에 액면을 받으므로 가격수익이 음(-)이다. 시장수익률이 하락하면 채권가격은 상승해 가격수익은 양(+)이 되며, 보유기간이 길수록 재투자수익의 영향이 커진다.</div>
+    </div></div>
+    <!-- Q21 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q21</span> 수익률곡선 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">수익률곡선 이론 중 불편기대가설에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 수익률곡선에는 미래의 단기수익률들에 대한 투자자의 기대가 반영되어 있다.</button>
+        <button class="q-option">② 단기채와 장기채는 불완전대체관계에 있다.</button>
+        <button class="q-option">③ 다양한 형태의 수익률곡선을 잘 설명할 수 있다.</button>
+        <button class="q-option">④ 투자자들은 위험중립형 투자자이다.</button>
+      </div>
+      <div class="explain">불편기대가설에서는 단기채와 장기채를 완전대체관계로 본다. 투자자는 위험중립적이며 장기채 수익률은 미래 단기수익률에 대한 기대를 반영한다. 미래 금리 상승 예상은 상승형, 하락 예상은 하강형, 불변 예상은 수평형 수익률곡선으로 설명한다.</div>
+    </div></div>
+    <!-- Q22 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q22</span> 채권투자전략 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">채권투자전략에 대한 설명 중 옳은 것들로만 묶인 것은?<br>㉠ 면역전략은 투자기간과 잔존만기를 일치시키는 전략이다.<br>㉡ 인덱스전략은 구성종목의 숫자가 작을수록 추적오차가 감소한다.<br>㉢ 현금흐름일치전략은 일치시켜야 할 현금흐름이 단순할수록 효과적인 포트폴리오를 구성할 수 있다.<br>㉣ 상황대응적 면역전략에서는 최소한의 포트폴리오 목표수익률을 정한다.</div>
+      <div class="q-options">
+        <button class="q-option">① ㉠, ㉡</button>
+        <button class="q-option">② ㉡, ㉢</button>
+        <button class="q-option">③ ㉢, ㉣</button>
+        <button class="q-option">④ ㉠, ㉢, ㉣</button>
+      </div>
+      <div class="explain">㉢과 ㉣이 옳다. 면역전략은 투자기간과 잔존만기가 아니라 투자기간과 포트폴리오 듀레이션을 일치시키는 전략이다. 인덱스전략은 구성종목 수가 작을수록 기준지수를 충분히 복제하기 어려워 추적오차가 증가한다.</div>
+    </div></div>
+    <!-- Q23 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q23</span> 적극적 투자전략 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">다음 중 금리상승이 기대될 때 취할 수 있는 전략은?</div>
+      <div class="q-options">
+        <button class="q-option">① 변동금리 채권을 고정금리 채권으로 교체</button>
+        <button class="q-option">② 듀레이션이 높은 채권으로 교체</button>
+        <button class="q-option">③ 장기채권 매도, 단기채권 매수</button>
+        <button class="q-option">④ 사다리형 포트폴리오 구축</button>
+      </div>
+      <div class="explain">금리상승이 예상되면 채권가격 하락이 예상되므로 가격민감도가 낮은 짧은 듀레이션의 채권이 유리하다. 따라서 장기채를 매도하고 단기채를 매수한다. 반대로 금리하락이 예상되면 듀레이션이 긴 장기채와 표면이율이 낮은 채권이 가격상승 측면에서 유리하다.</div>
+    </div></div>
+    <!-- Q24 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q24</span> 적극적 투자전략 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">수익률곡선타기전략에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 수익률곡선이 우상향하고, 그 모양이 투자기간 동안 불변일 경우 사용 가능한 전략이다.</button>
+        <button class="q-option">② 단기채권과 장기채권만 보유하고, 중기채권은 매도하는 전략이다.</button>
+        <button class="q-option">③ 롤링효과(Rolling Effect)는 잔존만기가 단축됨에 따라 수익률이 하락하는 장기채 효과이다.</button>
+        <button class="q-option">④ 숄더효과(Shoulder Effect)는 각 잔존연수마다 수익률의 격차가 일정하지 않고 만기가 짧아질수록 수익률의 하락폭이 커지는 단기채 효과이다.</button>
+      </div>
+      <div class="explain">단기채와 장기채만 보유하고 중기채를 매도하는 것은 나비형 투자전략이다. 수익률곡선타기전략은 우상향 수익률곡선의 형태가 유지된다는 전제에서 만기 단축에 따른 수익률 하락과 가격상승 효과를 활용한다.</div>
+    </div></div>
+    <!-- Q25 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q25</span> 소극적 투자전략 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">다음 채권투자전략 중 일정 기간마다 현금흐름이 있어서 유동성이 높고, 일정 기간이 경과한 이후부터는 이 현금흐름을 장기채권에 다시 투자할 수 있어 수익률의 평준화를 기대할 수 있는 전략은?</div>
+      <div class="q-options">
+        <button class="q-option">① Bullet형 만기전략</button>
+        <button class="q-option">② Barbell형 만기전략</button>
+        <button class="q-option">③ 수익률곡선타기전략</button>
+        <button class="q-option">④ 사다리형 만기전략</button>
+      </div>
+      <div class="explain">사다리형 만기운용전략은 각 잔존기간별 채권보유량을 고르게 유지한다. 만기가 순차적으로 돌아오므로 일정한 현금흐름과 유동성을 확보할 수 있고, 만기자금을 다시 장기채에 투자하면서 금리변동에 따른 수익률과 위험을 평준화한다.</div>
+    </div></div>
+    <!-- Q26 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q26</span> 새로운 형태의 증권 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">특정한 상황에 처할 경우 채권이 자본으로 전환되거나 상각되는 채권은?</div>
+      <div class="q-options">
+        <button class="q-option">① 자산유동화증권(ABS)</button>
+        <button class="q-option">② 신종자본증권</button>
+        <button class="q-option">③ 조건부자본증권</button>
+        <button class="q-option">④ 이중상환청구권부채권</button>
+      </div>
+      <div class="explain">조건부자본증권은 금융회사의 심각한 재무적 위기 등 특정 조건이 발생하면 주식으로 전환되거나 상각되는 채권이다. 후순위성이 강해 일반채권보다 높은 금리를 제공할 수 있으나 조건 충족 시 손실흡수 기능이 작동한다.</div>
+    </div></div>
+    <!-- Q27 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q27</span> 새로운 형태의 증권 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">교환사채(EB)에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 발행사가 보유한 주식으로 교환될 수 있는 권리가 부여된 사채이다.</button>
+        <button class="q-option">② 발행사의 주식이 아닌 발행사가 보유한 주식으로 교환된다.</button>
+        <button class="q-option">③ 주식 취득 시 신규자금이 지출되지 않는다.</button>
+        <button class="q-option">④ 투자 여부는 패리티(Parity)로 판단한다.</button>
+      </div>
+      <div class="explain">패리티로 투자판단을 하는 것은 전환사채(CB)에 대한 설명이다. 교환사채(EB)는 발행사가 보유한 주식으로 교환되는 권리가 붙은 사채로, 발행기업 자신의 신주로 전환되는 CB와 다르며 주식 취득 시 별도의 신규자금이 필요하지 않다는 점에서 BW와도 다르다.</div>
+    </div></div>
+    <!-- Q28 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q28</span> 새로운 형태의 증권 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">자산유동화증권(ABS: Asset Backed Security)에 대한 설명 중 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 자산유동화증권을 발행하는 주체를 자산보유자(Originator)라고 부른다.</button>
+        <button class="q-option">② 기초자산에서 발생하는 현금을 그대로 투자자에게 이전하는 방식을 Pass-Through 방식이라 한다.</button>
+        <button class="q-option">③ 자산유동화증권의 기초자산으로는 주택저당채권, 자동차 할부금융, 대출채권, 신용카드계정, 리스채권 등이 있다.</button>
+        <button class="q-option">④ 자산유동화증권은 부외화의 효과를 거둘 수 있기 때문에 자기자본관리를 강화하는 방안으로 활용할 수 있다.</button>
+      </div>
+      <div class="explain">자산보유자(Originator)는 유동화할 자산을 보유한 금융기관 등이며, ABS를 실제 발행해 투자자에게 판매하는 주체는 유동화전문회사인 SPC다. ABS에서는 발행자 자체 신용보다 기초자산의 신용상태가 중요하고, 선·후순위 구조나 초과담보 등의 신용보강을 사용할 수 있다.</div>
+    </div></div>
+    <!-- Q29 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q29</span> 옵션이 첨부된 채권 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">액면가가 10,000원인 A기업 전환사채의 시장가격은 15,000원이다. A기업의 현재 주가가 7,000원이고 전환사채의 전환가격이 5,000원이라면, 이 전환사채의 전환프리미엄(괴리)은 얼마인가?</div>
+      <div class="q-options">
+        <button class="q-option">① 1,000원</button>
+        <button class="q-option">② 2,000원</button>
+        <button class="q-option">③ 5,000원</button>
+        <button class="q-option">④ 10,000원</button>
+      </div>
+      <div class="explain">전환주수는 10,000÷5,000=2주이고 전환가치(패리티가치)는 7,000×2=14,000원이다. 전환프리미엄은 전환사채 시장가격에서 전환가치를 차감하므로 15,000-14,000=1,000원이다.</div>
+    </div></div>
+  </div>
+</section>
+<section id="tab12" class="pane" hidden>
+<div class="practice"></div>
+<div id="q12">
+    <!-- Q01 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q01</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">채권의 기본적 특성과 거리가 먼 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 채권은 발행자격의 법적 제한 없이 이사회 결의를 통하여 자율적으로 발행할 수 있다.</button>
+        <button class="q-option">② 채권은 발행 시 약속한 확정이자율 또는 이자율 결정기준에 따라 이자가 확정적으로 지급 되는 채무증서이다.</button>
+        <button class="q-option">③ 채권발행에 의한 자금조달은 한시적이며 원리금에 대한 상환기간이 정해져 있다.</button>
+        <button class="q-option">④ 채권은 CD, CP 등에 비하여 장기상환기간을 가지고 있다.</button>
+      </div>
+      <div class="explain">채권은 발행자격의 법적 제한, 이자지급증권, 기한부증권, 장기증권이라는 특징을 갖고 있다. 채권은 누구나 발행할 수 있는 것이 아니라 발행주체의 자격요건 및 발행요건 등이 법으로 정해져 있다. 따라서 일반 차용증서와 달리 법적인 제약과 보호를 받게 된다.</div>
+    </div></div>
+    <!-- Q02 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q02</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">다음 중 채권에 대한 설명으로 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 채권의 단가는 액면 10,000원을 기준으로 산정 표시한다.</button>
+        <button class="q-option">② 표면이율은 시장수익률, 유통수익률 또는 수익률이라고도 한다.</button>
+        <button class="q-option">③ 채권의 발행으로부터 원금상환이 이루어지기까지의 기간을 잔존기간이라 한다.</button>
+        <button class="q-option">④ 채권의 발행일 혹은 매출일로부터 매매일까지의 기간을 만기기간이라 한다.</button>
+      </div>
+      <div class="explain">② 만기수익률에 대한 설명이다.<br>③ 채권의 발행으로부터 원금상환이 이루어지기까지의 기간을 만기기간이라 한다.<br>④ 채권의 발행일 혹은 매출일로부터 매매일까지의 기간을 경과기간이라 한다.</div>
+    </div></div>
+    <!-- Q03 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q03</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">발행주체에 따라 채권을 분류한 것으로 바르게 연결된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 국채 - 지역개발채권</button>
+        <button class="q-option">② 특수채 — 신주인수권부사채권</button>
+        <button class="q-option">③ 금융채 - 통화안정증권</button>
+        <button class="q-option">④ 지방채 - 한국도로공사채권</button>
+      </div>
+      <div class="explain">① 지역개발채권은 지방채에 해당한다.<br>② 신주인수권부사채권은 회사채(사채권)에 해당한다.<br>③ 통화안정증권은 금융채에 해당한다. (옳은 연결)<br>④ 한국도로공사채권은 특수채에 해당한다.</div>
+    </div></div>
+    <!-- Q04 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q04</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">채권의 발행 방법에 대한 설명 중 잘못된 것으로만 묶인 것은?<br>㉠ Dutch방식은 경쟁입찰방식 중 하나이다.<br>㉡ 무보증회사채는 매출발행의 비중이 가장 높다.<br>㉢ Conventional방식은 복수의 낙찰수익률이 생긴다.<br>㉣ 총액인수방식은 직접발행방식이다.</div>
+      <div class="q-options">
+        <button class="q-option">① ㉠, ㉡</button>
+        <button class="q-option">② ㉠, ㉢</button>
+        <button class="q-option">③ ㉡, ㉣</button>
+        <button class="q-option">④ ㉢, ㉣</button>
+      </div>
+      <div class="explain">㉡ 무보증회사채는 간접모집의 일종인 총액인수방식에 의하여 주로 발행된다.<br>㉣ 총액인수방식은 발행의 위험을 발행기관이 부담하는 간접발행방식이다.</div>
+    </div></div>
+    <!-- Q05 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q05</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">다음 설명에 해당하는 채권의 직접모집 방법으로 옳은 것은? · 발행기관이 내부적으로 정한 내정수익률 이하에서 낮은 수익률 응찰분부터 발행예정액에 도달하기까지 순차적으로 낙찰자를 결정한다. · 이때 모든 낙찰자에게는 낙찰된 수익률 중 가장 높은 수익률이 일률적으로 통일적용되어 발 행이 이루어진다.</div>
+      <div class="q-options">
+        <button class="q-option">① 단일가격(수익률)경매방식</button>
+        <button class="q-option">② 복수가격(수익률)경매방식</button>
+        <button class="q-option">③ 비경쟁입찰</button>
+        <button class="q-option">④ 매출발행</button>
+      </div>
+      <div class="explain">단일가격(수익률)경매방식인 Dutch방식에 대한 설명이다.</div>
+    </div></div>
+    <!-- Q06 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q06</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">채권발행에 대한 설명으로 거리가 먼 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① Conventional방식은 모든 낙찰자에게 낙찰된 수익률 중 가장 높은 수익률이 일률적으로 통일 적용됨으로써 단일가격으로 발행이 이루어진다.</button>
+        <button class="q-option">② Dutch방식은 직접공모방식이다.</button>
+        <button class="q-option">③ 총액인수방식은 발행기관이 총액을 인수하여 기관들의 책임으로 매출하는 방식이다.</button>
+        <button class="q-option">④ 위탁모집은 발행자가 위험부담을 진다.</button>
+      </div>
+      <div class="explain">Conventional방식은 최저수익률부터 발행예정액에 달할 때까지 순차적으로 낙찰자를 결정하는 방법으로, 제시한 수익률을 차등적용하여 복수의 낙찰가격이 생기게 된다.</div>
+    </div></div>
+    <!-- Q07 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q07</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">채권발행방법 중 사모발행에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 위탁모집, 잔액인수, 총액인수의 방법이 있다.</button>
+        <button class="q-option">② 소수투자자와 사적 교섭으로 채권을 매각하는 방법이다.</button>
+        <button class="q-option">③ 투자자는 주로 기관투자자이며, 공모채보다 이자율이 높고 만기가 짧은 것이 일반적이다.</button>
+        <button class="q-option">④ 유동성이 낮은 회사채의 발행에 주로 활용된다.</button>
+      </div>
+      <div class="explain">위탁모집, 잔액인수, 총액인수의 방법은 공모발행 중 간접모집의 방식이다.</div>
+    </div></div>
+    <!-- Q08 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q08</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">다음 채권신용등급 중 투자등급의 최하위등급은?</div>
+      <div class="q-options">
+        <button class="q-option">① AAA</button>
+        <button class="q-option">② BBB(-)</button>
+        <button class="q-option">③ BB</button>
+        <button class="q-option">④ B</button>
+      </div>
+      <div class="explain">BBB(-) 이상을 투자등급으로 하며, BB 이하는 투기등급으로 간주한다.</div>
+    </div></div>
+    <!-- Q09 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q09</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">채권발행자가 약속된 이자와 원금을 상환하지 않을 위험으로 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 채무불이행위험</button>
+        <button class="q-option">② 가격변동위험</button>
+        <button class="q-option">③ 재투자위험</button>
+        <button class="q-option">④ 유동성위험</button>
+      </div>
+      <div class="explain">발행사의 경영실적 악화에 따라 원금 및 이자상환이 불가능한 위험을 채무불이행위험이라고 한다.</div>
+    </div></div>
+    <!-- Q10 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q10</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">채권의 만기까지 현금흐름이 여러 번 발생하기 때문에 생기는 위험으로 투자 후 수익률 의 변동성이 높을수록 증가하는 위험으로 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 채무불이행위험</button>
+        <button class="q-option">② 인플레이션위험</button>
+        <button class="q-option">③ 재투자위험</button>
+        <button class="q-option">④ 가격변동위험</button>
+      </div>
+      <div class="explain">채권의 만기까지 이자의 수령과 재투자라는 현금흐름이 있기 때문에 재투자위험이 발생한다. 수익률의 변동성이 높다면 중도 에 지급받는 이자의 재투자수익률에 영향을 주게 된다.</div>
+    </div></div>
+    <!-- Q11 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q11</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">다음 복리채권의 조건을 보고 시장수익률로 매매할 경우 관행적 방식에 의한 세전 매매단가를 구하면?<br>· 연 단위 복리채<br>· 만기상환금액: 12,153원<br>· 잔존만기: 2년 73일<br>· 시장수익률: 10%</div>
+      <div class="q-options">
+        <button class="q-option">① 9,846원</button>
+        <button class="q-option">② 10,525원</button>
+        <button class="q-option">③ 10,846원</button>
+        <button class="q-option">④ 11,525원</button>
+      </div>
+      <div class="explain">관행적 방식에 의한 연 단위 복리채의 매매단가는 P = 만기상환금액 ÷ [(1+r)ⁿ × (1+r×d/365)]이다. P = 12,153 ÷ [(1+0.1)² × (1+0.1×73/365)] = 12,153 ÷ 1.2342 ≈ 9,846.86원</div>
+    </div></div>
+    <!-- Q12 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q12</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">만기 1년 단리채의 표면금리가 5%, 잔존만기가 200일이다. 채권수익률이 7%라고 가정할 때 이 채권의 세전 매매단가를 구하는 공식으로 옳은 것은? (단, 액면금액은 10,000원)</div>
+      <div class="q-options">
+        <button class="q-option">① P = 10,000 ÷ (1 + 0.05 × 200/365)</button>
+        <button class="q-option">② P = 10,000 ÷ (1 + 0.07 × 200/365)</button>
+        <button class="q-option">③ P = 10,500 ÷ (1 + 0.07 × 200/365)</button>
+        <button class="q-option">④ P = 10,700 ÷ (1 + 0.05 × 200/365)</button>
+      </div>
+      <div class="explain">관행적 방식에 의한 만기 시 일시상환채권(단리채)의 가격산정방법은 P = (액면금액+표면이자) ÷ (1+r×잔존일수/365)이다. 표면이자는 10,000×5%=500원이므로 P = 10,500 ÷ (1+0.07×200/365)이다.</div>
+    </div></div>
+    <!-- Q13 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q13</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">만기일에 상환받는 금액이 가장 큰 채권은? (단, 액면금액은 모두 동일하다고 가정)</div>
+      <div class="q-options">
+        <button class="q-option">① 표면이율 6%, 만기 1년인 할인채</button>
+        <button class="q-option">② 표면이율 5%, 만기 5년인 연 단위 복리채</button>
+        <button class="q-option">③ 표면이율 5%, 만기 5년인 3개월 단위 복리채</button>
+        <button class="q-option">④ 표면이율 6%, 만기 5년인 6개월 이자 후급 이표채</button>
+      </div>
+      <div class="explain">복리채의 경우 복리로 누적된 이자와 원금을 만기에 함께 수령하므로 동일한 조건의 할인채나 이표채보다 수령액이 크다. 또 한 같은 5년 만기라도 1년에 한 번씩 부리하는 연 단위 복리채보다 3개월에 한 번씩 부리하는 복리채의 만기수령액이 더 크다.</div>
+    </div></div>
+    <!-- Q14 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q14</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">다음 조건의 채권을 2025년 6월 15일에 시장수익률 4.2%로 매입하여 만기일까지 보유하면 매 이자지급일에 액면 10,000원당 ( )원의 이자를 총 ( )회 수령하게 된다. 빈칸 안에 들어갈 말을 순서대로 나열한 것은?<br>· 발행일: 2017년 7월 3일<br>· 만기일: 2027년 7월 3일<br>· 표면이율: 4%<br>· 이자지급 단위기간: 6개월 후급</div>
+      <div class="q-options">
+        <button class="q-option">① 200, 5</button>
+        <button class="q-option">② 220, 5</button>
+        <button class="q-option">③ 200, 6</button>
+        <button class="q-option">④ 220, 6</button>
+      </div>
+      <div class="explain">연 4%의 쿠폰을 연 2회 수령하므로, 액면 10,000원당 200원의 이자를 총 5회 수령하게 된다.</div>
+    </div></div>
+    <!-- Q15 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q15</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">다음 중 말킬의 채권가격의 정리에 대한 설명으로 거리가 먼 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 채권의 잔존만기가 길수록 금리변동에 따른 채권가격변동폭은 커진다.</button>
+        <button class="q-option">② 채권의 잔존만기가 길수록 금리변동에 따른 채권가격변동폭은 커지나 그 변동률은 체감 한다.</button>
+        <button class="q-option">③ 만기가 일정할 때 채권수익률의 하락으로 인한 가격상승폭은 같은 폭의 채권수익률의 상 승으로 인한 가격하락폭보다 작다.</button>
+        <button class="q-option">④ 표면이자율이 높을수록 금리 변동에 따른 가격의 변동률이 작다.</button>
+      </div>
+      <div class="explain">만기가 일정할 때 채권수익률의 하락으로 인한 가격상승폭은 같은 폭의 채권수익률의 상승으로 인한 가격하락폭보다 더 크다.</div>
+    </div></div>
+    <!-- Q16 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q16</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">말킬의 채권가격의 정리에 대한 설명으로 가장 거리가 먼 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 채권의 잔존만기가 짧을수록 동일한 수익률변동에 대한 가격변동률이 커진다.</button>
+        <button class="q-option">② 표면이율이 낮을수록 동일한 수익률변동에 대한 가격 변동률이 커진다.</button>
+        <button class="q-option">③ 동일한 수익률변동에 대한 채권가격의 변동률은 수익률이 상승할 때와 하락할 때가 동일 하지 않다.</button>
+        <button class="q-option">④ 채권가격은 수익률과 반대방향으로 움직인다.</button>
+      </div>
+      <div class="explain">채권의 잔존만기가 길수록 동일한 수익률변동에 대한 가격변동률이 커진다.</div>
+    </div></div>
+    <!-- Q17 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q17</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">채권가격과 채권수익률에 대한 설명으로 잘못된 것을 모두 고른 것은?<br>㉠ 채권가격은 수익률과 반대방향으로 움직인다.<br>㉡ 채권의 잔존만기가 길수록 동일한 수익률변동에 대한 가격변동률은 커진다.<br>㉢ 채권의 잔존만기가 길어짐으로써 발생하는 가격변동률은 체증한다.<br>㉣ 동일한 크기의 수익률변동이 발생한 경우 수익률이 하락할 때와 상승할 때가 동일하다.</div>
+      <div class="q-options">
+        <button class="q-option">① ㉠, ㉡</button>
+        <button class="q-option">② ㉡, ㉢</button>
+        <button class="q-option">③ ㉠, ㉣</button>
+        <button class="q-option">④ ㉢, ㉣</button>
+      </div>
+      <div class="explain">㉢ 채권의 잔존만기가 길어짐으로써 발생하는 가격변동률은 체감한다.<br>㉣ 동일한 크기의 수익률변동이 발생한 경우 수익률이 하락할 때와 상승할 때가 동일하지 않다.</div>
+    </div></div>
+    <!-- Q18 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q18</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">채권가격 및 수익률에 관한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 만기수익률의 변동에 따른 채권가격의 변동률은 만기가 길수록 크다.</button>
+        <button class="q-option">② 만기가 일정하다면 수익률하락으로 인한 가격상승폭이 같은 폭의 수익률상승으로 인한 가 격하락폭보다 크다.</button>
+        <button class="q-option">③ 만기수익률이 변하면 표면이자율이 작을수록 채권가격은 하락한다.</button>
+        <button class="q-option">④ 만기수익률이 변하면 채권가격의 변동폭은 만기가 길수록 커지고 변동률은 체감한다.</button>
+      </div>
+      <div class="explain">만기수익률이 변하면 표면이자율이 작을수록 채권가격은 상승한다.</div>
+    </div></div>
+    <!-- Q19 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q19</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">다음 중 듀레이션에 대한 내용으로 거리가 먼 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 이표채의 듀레이션은 잔존만기보다 클 수 없다.</button>
+        <button class="q-option">② 다른 조건이 동일하다면 표면금리가 낮을수록 듀레이션이 작다.</button>
+        <button class="q-option">③ 다른 조건이 동일하다면 만기가 길수록 듀레이션도 크다.</button>
+        <button class="q-option">④ 듀레이션은 현가로 산출된 가중평균만기이다.</button>
+      </div>
+      <div class="explain">다른 조건이 동일하다면 표면금리가 낮을수록 듀레이션은 크다.</div>
+    </div></div>
+    <!-- Q20 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q20</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">아래 내용에 제시된 채권들은 연 단위 후급 이표채들이다. 듀레이션이 작은 채권부터 순 서대로 바르게 나열된 것은? 구분 표면이율(%) 잔존만기 (년) 시장수익률(%) 채권 A 5 4 5 채권 B 6 4 5 채권 C 6 4 6 채권 D 6 3 6</div>
+      <div class="q-options">
+        <button class="q-option">① A&lt;B&lt;C&lt;D</button>
+        <button class="q-option">② D&lt;A&lt;B&lt;C</button>
+        <button class="q-option">③ D&lt;B&lt;A&lt;C</button>
+        <button class="q-option">④ D&lt;C&lt;B&lt;A</button>
+      </div>
+      <div class="explain">이표채의 듀레이션은 잔존만기가 짧을수록, 표면이율이 높을수록, 시장수익률이 높을수록 작게 나타난다. 실제 이들 채권의 듀레이션을 산출해 보면 채권 A = 3.72 년, 채권 B = 3.68 년, 채권 C = 3.67년, 채권 D = 2.83 년이므로, D&lt;C&lt;B&lt; A 이다.</div>
+    </div></div>
+    <!-- Q21 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q21</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">컨벡시티의 특징으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 동일한 듀레이션에서 컨벡시티가 큰 채권은 작은 채권보다 수익률의 상승이나 하락에 관 계 없이 항상 높은 가격을 지닌다.</button>
+        <button class="q-option">② 채권의 컨벡시티는 듀레이션이 증가함에 따라 감소한다.</button>
+        <button class="q-option">③ 수익률과 만기가 일정할 때 이표율이 낮을수록 채권의 컨벡시티는 커진다.</button>
+        <button class="q-option">④ 만기수익률이 높을수록 컨벡시티는 감소한다.</button>
+      </div>
+      <div class="explain">채권의 컨벡시티는 듀레이션이 증가함에 따라 증가한다.</div>
+    </div></div>
+    <!-- Q22 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q22</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">잔존만기가 3년, 표면이율이 8%인 연 단위 후급 이표채의 만기수익률이 10%인 채권이 있다. 이 채권의 듀레이션은 2.78년, 채권가격은 9,502.63원, 채권의 볼록성은 8.94이 다. 만기수익률이 10%에서 8%로 하락할 경우 볼록성에 기인한 가격변동폭은 얼마인가? (단, 가장 가까운 근사치를 구함)</div>
+      <div class="q-options">
+        <button class="q-option">① 13원</button>
+        <button class="q-option">② 15원</button>
+        <button class="q-option">③ 17원</button>
+        <button class="q-option">④ 19원</button>
+      </div>
+      <div class="explain">가격변동폭(볼록성 효과) = 1/2 × 볼록성 × (수익률변동폭)² × 채권가격 = 1/2 × 8.94 × (-0.02)² × 9,502.63 ≈ 17원</div>
+    </div></div>
+    <!-- Q23 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q23</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">A기업의 회사채 만기수익률이 8%에서 1%p 하락하였을 때 채권가격의 변화율로 옳은 것은? (단, 이 채권의 수정듀레이션은 2년, 볼록성은 2.4)</div>
+      <div class="q-options">
+        <button class="q-option">① 1.582% 상승</button>
+        <button class="q-option">② 1.582% 하락</button>
+        <button class="q-option">③ 2.012% 상승</button>
+        <button class="q-option">④ 2.012% 하락</button>
+      </div>
+      <div class="explain">채권가격변화율 ≈ -수정듀레이션×(Δy) + 1/2×볼록성×(Δy)² = -2×(-0.01) + 1/2×2.4×(-0.01)² = 0.02012, 즉 2.012% 상승한다.</div>
+    </div></div>
+    <!-- Q24 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q24</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">수정듀레이션이 3.5년인 채권에 100억원을 투자하였을 때 이자율이 10%에서 8%로 하 락하였다면 이 채권의 가치는 어떻게 변동하는가?</div>
+      <div class="q-options">
+        <button class="q-option">① 3.5억원 증가</button>
+        <button class="q-option">② 3.5억원 감소</button>
+        <button class="q-option">③ 7억원 증가</button>
+        <button class="q-option">④ 7억원 감소</button>
+      </div>
+      <div class="explain">채권가격 변동폭 = -수정듀레이션 × 금리변동폭 × 투자금액 = -3.5 × (-0.02) × 100억원 = 7억원</div>
+    </div></div>
+    <!-- Q25 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q25</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">잔존만기가 3년 남은 할인채를 만기수익률 5%에 매입하여 2년이 경과한 후 만기수익률 7%에 매도하였다. 액면 10,000원 단위로 산정한 손익금액은 얼마인가?(단, 가장 가까운 값을 구함)</div>
+      <div class="q-options">
+        <button class="q-option">① 21원 이익</button>
+        <button class="q-option">② 21원 손실</button>
+        <button class="q-option">③ 707원 이익</button>
+        <button class="q-option">④ 707원 손실</button>
+      </div>
+      <div class="explain">매입단가(P) = 10,000 ÷ (1+0.05)³ ≈ 8,638원<br>매도단가(P) = 10,000 ÷ (1+0.07)¹ ≈ 9,345원<br>액면 10,000원당 707원(= 9,345 - 8,638)의 이익을 얻는다.</div>
+    </div></div>
+    <!-- Q26 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q26</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">일반채권의 투자손익으로 가장 거리가 먼 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 이자율변화에 의한 가격변동이익</button>
+        <button class="q-option">② 양호한 경영성과로 인한 배당수익</button>
+        <button class="q-option">③ 표면이자수익</button>
+        <button class="q-option">④ 표면이자의 재투자수익</button>
+      </div>
+      <div class="explain">배당수익은 채권의 수익이 될 수 없다.</div>
+    </div></div>
+    <!-- Q27 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q27</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">유동성 프리미엄이론에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 투자자들은 만기가 길수록 증가하는 위험에 대해 유동성 프리미엄을 요구한다.</button>
+        <button class="q-option">② 향후 이자율이 기간에 상관없이 일정할 것이라고 예상될 때에는 수익률곡선이 수평의 형 태를 지닌다.</button>
+        <button class="q-option">③ 유동성 프리미엄은 만기까지의 기간이 길수록 체감적으로 증가한다.</button>
+        <button class="q-option">④ 장기채권수익률은 기대현물이자율에 유동성 프리미엄을 가산한 값의 기하평균과 같다.</button>
+      </div>
+      <div class="explain">유동성 프리미엄이론에 의하면 미래의 이자율이 일정할 것이라고 예상한다 하더라도 수익률곡선은 유동성 프리미엄의 영향 으로 인하여 우상향의 형태를 가진다.</div>
+    </div></div>
+    <!-- Q28 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q28</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">잔존만기가 3년 남은 할인채를 수익률 10%에 매입하여 2년 경과 후 수익률 8%에 매도 하였다면 액면 10,000원을 기준으로 할 때 손익은?</div>
+      <div class="q-options">
+        <button class="q-option">① 1,746원 이익</button>
+        <button class="q-option">② 1,746원 손실</button>
+        <button class="q-option">③ 1,523원 이익</button>
+        <button class="q-option">④ 1,523원 손실</button>
+      </div>
+      <div class="explain">매입가격은 10,000 ÷ (1+0.10)³ ≈ 7,513원이고, 2년 뒤에는 잔존만기가 1년이므로 매도가격은 10,000 ÷ (1+0.08) ≈ 9,259원이다. 따라서 이익은 약 9,259 - 7,513 = 1,746원이다.</div>
+    </div></div>
+    <!-- Q29 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q29</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">표면이율이 8%인 할인채를 잔존만기가 3년 남은 시점에서 8,150원에 매입한 후 만기상환받았다. 이 투자의 연 단위 실효수익률로 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① ³√[8,150×(1+0.08)³ ÷ 10,000] × 1/3</button>
+        <button class="q-option">② (10,000-8,150) ÷ 8,150 × 1/3</button>
+        <button class="q-option">③ √[8,150×(1+0.08)³ ÷ 10,000] - 1</button>
+        <button class="q-option">④ ³√(10,000 ÷ 8,150) - 1</button>
+      </div>
+      <div class="explain">할인채의 연 단위 실효수익률은 rₑ = ³√(10,000 ÷ 8,150) - 1로 계산한다.</div>
+    </div></div>
+    <!-- Q30 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q30</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">만기가 1 년 남은 회사채가 105,000원에 매매되고 있다. 이 회사채의 액면금액은 100,000원, 액면금리가 10%이고 이자를 연 1회 지급한다고 할 때 만기수익률은? (단, 가장 가까운 근 사치를 구함)</div>
+      <div class="q-options">
+        <button class="q-option">① 3.8%</button>
+        <button class="q-option">② 4.7%</button>
+        <button class="q-option">③ 8.2%</button>
+        <button class="q-option">④ 10.5%</button>
+      </div>
+      <div class="explain">채권가격은 P₀ = Σ[I÷(1+YTM)ᵗ] + F÷(1+YTM)ⁿ 으로 계산한다. 주어진 가격, 이자, 액면가액과 잔존만기를 대입하면 만기수익률은 약 4.7%이다.</div>
+    </div></div>
+    <!-- Q31 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q31</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">이자율의 기간구조에 대한 설명 중 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 불편기대가설에 의하면 미래의 단기이자율이 현재의 단기이자율보다 높으면 수익률 곡선은 수평이다.</button>
+        <button class="q-option">② 불편기대가설에서 장기이자율이 매년 상승할 것이라고 기대되면 수익률곡선은 우하향 한다.</button>
+        <button class="q-option">③ 유동성선호가설에 따르면 모든 조건이 동일할 때 장기이자율은 유동성 프리미엄으로 단기이자율보다 낮아진다.</button>
+        <button class="q-option">④ 시장분할가설은 기관투자자들의 경우 자산과 부채구조 등의 요인에 따라 수익률곡선 에서 선호하는 만기가 분할되어 있다고 본다.</button>
+      </div>
+      <div class="explain">① 불편기대가설에 의하면 미래의 단기이자율이 현재의 단기이자율보다 높으면 수익률곡선은 우상향한다.<br>② 불편기대가설에서 장기이자율이 매년 상승할 것이라고 기대되면 수익률곡선은 우상향한다.<br>③ 유동성선호가설에 따르면 모든 조건이 동일할 때 장기이자율은 유동성 프리미엄으로 단기이자율보다 높아진다.</div>
+    </div></div>
+    <!-- Q32 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q32</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">법적 · 제도적 요인 등에 의한 구조적 경직성이 존재함으로써 채권시장이 몇 개의 하위시 장으로 분할되어 채권수익률과 잔존만기 간에 어떠한 체계적 관계도 존재하지 않는다는 수익률곡선에 대한 가설로 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 불편기대가설</button>
+        <button class="q-option">② 유동성선호가설</button>
+        <button class="q-option">③ 시장분할가설</button>
+        <button class="q-option">④ 선호영역가설</button>
+      </div>
+      <div class="explain">시장분할가설에 대한 설명이다. 시장분할가설에서는 단기채·중기채·장기채 시장이 별도로 형성되고, 수익률의 결정은 각 시장의 수급에 의하여 결정되기 때문에 수익률곡선은 불연속적이라고 본다.</div>
+    </div></div>
+    <!-- Q33 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q33</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">기간구조이론 중 불편기대가설에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 장기채권의 수익률은 미래의 단기채권들에 예상되는 수익률들의 기하평균과 같다.</button>
+        <button class="q-option">② 미래 이자율이 일정할 것이라고 예상될 때 수익률곡선은 수평이다.</button>
+        <button class="q-option">③ 미래 이자율이 상승할 것이라고 예상될 때 수익률곡선은 우상향한다.</button>
+        <button class="q-option">④ 투자자를 위험회피형으로 가정한다.</button>
+      </div>
+      <div class="explain">불편기대가설의 특징<br>- 투자자를 위험중립형으로 가정<br>- 단기채권과 장기채권은 완전대체관계에 있음<br>- 미래 이자율을 정확하게 예상할 수 있다고 가정</div>
+    </div></div>
+    <!-- Q34 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q34</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">채권투자전략에 대한 설명 중 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 호황이나 금리상승이 예상될 때 채권의 만기구성을 단기화한다.</button>
+        <button class="q-option">② 수익률곡선이 상승하는 경우에는 수익률곡선타기 전략이 유효하다.</button>
+        <button class="q-option">③ 이자율하락이 예상되면 단기채를 매각하고 장기채를 매입한다.</button>
+        <button class="q-option">④ 이자율하락이 예상되면 액면이자율이 낮은 채권을 매각하고, 액면이자율이 높은 채권을 매입한다.</button>
+      </div>
+      <div class="explain">이자율하락이 예상되면 액면이자율이 높은 채권을 매각하고, 액면이자율이 낮은 채권을 매입한다.</div>
+    </div></div>
+    <!-- Q35 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q35</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">채권가격의 상승 예상 시(채권수익률의 하락 예상 시) 적절한 전략은?</div>
+      <div class="q-options">
+        <button class="q-option">① 장기채 비중을 낮춘다.</button>
+        <button class="q-option">② 표면이자율이 낮은 채권의 비중을 높인다.</button>
+        <button class="q-option">③ 듀레이션을 짧게 한다.</button>
+        <button class="q-option">④ 금리선물매도포지션(Short Position)을 취한다.</button>
+      </div>
+      <div class="explain">① 장기채 비중을 높인다.<br>③ 듀레이션을 길게 한다.<br>④ 금리선물 매수포지션(Long Position)을 취한다.</div>
+    </div></div>
+    <!-- Q36 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q36</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">채권투자전략 중 소극적 투자전략에 해당하는 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 면역전략</button>
+        <button class="q-option">② 수익률예측전략</button>
+        <button class="q-option">③ 채권교체전략</button>
+        <button class="q-option">④ 수익률곡선타기전략</button>
+      </div>
+      <div class="explain">적극적 채권투자전략에는 수익률예측전략, 채권교체전략, 수익률곡선타기전략, 나비형 투자전략, 역나비형 투자전략 등이 있다. 면역전략, 만기보유전략, 인덱스전략, 현금흐름일치전략 등은 소극적 투자전략이다.</div>
+    </div></div>
+    <!-- Q37 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q37</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">채권투자전략에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 시장이자율이 상승할 것이라고 예상될 때 표면금리가 낮은 채권의 보유비중을 늘리는 것이 좋다.</button>
+        <button class="q-option">② 시장이자율이 하락할 것이라고 예상될 때 단기채보다는 장기채의 보유비중을 늘리는 것이 좋다.</button>
+        <button class="q-option">③ 시장이자율이 상승할 것이라고 예상될 때 이자지급 횟수가 많은 채권의 비중을 늘리는 것이 좋다.</button>
+        <button class="q-option">④ 시장이자율이 하락할 것이라고 예상될 때 할인채의 비중을 늘리는 것이 좋다.</button>
+      </div>
+      <div class="explain">금리상승이 예상되면 만기를 단기로 하고 표면금리와 이자지급횟수를 늘려 듀레이션을 짧게 한다. 금리하락이 예상되면 장기채 비중을 높이고 표면금리와 이자지급횟수가 낮은 채권으로 듀레이션을 길게 한다. 금리 방향이 불명확하면 사다리형 또는 바벨형 포트폴리오를 활용한다.</div>
+    </div></div>
+    <!-- Q38 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q38</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">채권투자전략 중 수익률변동위험을 제거하고 투자목표를 달성하기 위해 투자기간과 채 권 포트폴리오의 듀레이션을 일치시키는 전략은?</div>
+      <div class="q-options">
+        <button class="q-option">① 채권교체전략</button>
+        <button class="q-option">② 인덱스전략</button>
+        <button class="q-option">③ 면역전략</button>
+        <button class="q-option">④ 현금흐름일치전략</button>
+      </div>
+      <div class="explain">면역전략은 수익률변동위험을 제거하고 투자목표를 달성하기 위한 전략이다.<br>투자기간과 채권 포트폴리오의 듀레이션을 일치시킴으로써 수익률상승(하락) 시 채권가격하락(상승)분과 표면이자에 대한 재투자수익 증대(감소)분을 상호 상쇄시켜, 채권투자 종료 시 실현수익률을 목표수익률과 일치시키는 전략이다.</div>
+    </div></div>
+    <!-- Q39 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q39</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">현재 시중 실세금리가 낮은 수준이고 향후 금리가 서서히 상승할 것이라고 예상될 때 가 장 적절한 투자방안은?</div>
+      <div class="q-options">
+        <button class="q-option">① 표면금리가 낮고, 잔존만기가 긴 채권에 투자</button>
+        <button class="q-option">② 표면금리가 높고, 잔존만기가 긴 채권에 투자</button>
+        <button class="q-option">③ 표면금리가 낮고, 잔존만기가 짧은 채권에 투자</button>
+        <button class="q-option">④ 표면금리가 높고, 잔존만기가 짧은 채권에 투자</button>
+      </div>
+      <div class="explain">금리하락 시에는 표면금리가 낮은 장기채에 투자하여 변동성을 최대한 활용하고, 금리상승 시에는 표면금리가 높은 단기채에 투자하여 위험을 회피한다.</div>
+    </div></div>
+    <!-- Q40 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q40</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">수익률곡선타기전략에 대한 설명 중 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 예상운용기간보다 만기가 긴 채권을 매입한다.</button>
+        <button class="q-option">② 수익률곡선이 우상향일 때 가능하다.</button>
+        <button class="q-option">③ 만기 이전에 채권을 매각하여 가격상승효과까지 기대한다.</button>
+        <button class="q-option">④ 기간구조에 관한 순수기대이론이 옳다고 가정한다.</button>
+      </div>
+      <div class="explain">수익률곡선타기전략은 유동성 프리미엄으로 인하여 수익률곡선이 우상향한다고 판단될 때 써야 하는 전략이다. 수익률곡선 의 형태가 예측대로 유지되어야만 투자목표의 실현이 가능하다는 한계를 지니고 있다.</div>
+    </div></div>
+    <!-- Q41 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q41</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">다음 A기업의 주식과 관련된 채권 중 채권에 부가된 권리가 실행될 때 A기업으로 현금 이 유입되는 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 전환사채 (CB)</button>
+        <button class="q-option">② 신주인수권부사채 (BW)</button>
+        <button class="q-option">③ 교환사채 (EB)</button>
+        <button class="q-option">④ 어느 것도 아님</button>
+      </div>
+      <div class="explain">신주인수권부사채(BW)의 신주인수권이 행사되는 경우 A기업으로 현금이 유입된다.</div>
+    </div></div>
+    <!-- Q42 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q42</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">채권의 만기일 이전에 당해 채권을 매입할 수 있는 권리를 채권발행자에게 부여한 채권은?</div>
+      <div class="q-options">
+        <button class="q-option">① 수의상환채권</button>
+        <button class="q-option">② 교환사채</button>
+        <button class="q-option">③ 전환사채</button>
+        <button class="q-option">④ 비분리형 신주인수권부사채</button>
+      </div>
+      <div class="explain">수의상환채권(Callable Bond)은 채권의 만기일 이전에 당해 채권을 매입할 수 있는 권리를 채권발행자에게 부여한 채권이다.</div>
+    </div></div>
+    <!-- Q43 -->
+    <div class="q-card" data-answer="2"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q43</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">자산유동화증권(ABS)에 대한 설명으로 거리가 먼 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 유동화대상 자산에는 부동산, 자동차할부채권, 신용카드채권, 리스채권 등이 있다.</button>
+        <button class="q-option">② Primary CBO는 신규발행한 회사채를 기초자산으로 하는 ABS, Secondary CBO는 기존 에 발행된 회사채를 기초자산으로 하는 ABS를 의미한다.</button>
+        <button class="q-option">③ Pay-Through방식은 기초자산에서 발생하는 현금흐름이 그대로 투자자에게 이전된다.</button>
+        <button class="q-option">④ 내부적 신용보강방식에는 선 · 후순위 증권발행(일반적), 초과담보, 현금담보 등이 있고 외 부적 신용보강방식에는 지급보증, 신용공여 등이 있다.</button>
+      </div>
+      <div class="explain">Pay-Through방식은 기초자산에서 발생하는 현금흐름을 기초로 하되, 유동화전문회사가 별도의 현금흐름을 투자자에게 지 급한다.</div>
+    </div></div>
+    <!-- Q44 -->
+    <div class="q-card" data-answer="3"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q44</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">다음 중 자산유동화증권(ABS)에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 기업이나 금융기관이 보유하고 있는 자산을 표준화하고 특정 조건별로 집합하여 이를 바 탕으로 증권을 발행하고 기초자산의 현금흐름을 상환하는 것이다.</button>
+        <button class="q-option">② 유동화대상 자산은 유동성이 낮은 것이 특징이다.</button>
+        <button class="q-option">③ 현금흐름의 예측과 자산의 양도가 가능하여야 한다.</button>
+        <button class="q-option">④ 동질성이 적은 자산을 대규모로 집합하여 기초자산을 구성하는 것이 바람직하다.</button>
+      </div>
+      <div class="explain">동질성이 높은 자산을 대규모로 집합하여 기초자산을 구성하는 것이 바람직하다. 동질성이 결여된 자산으로 구성하면 현금흐 름 예측의 정확성이 감소하므로 이에 수반되는 신용보강 및 평가에 따른 비용이 증가하게 된다.</div>
+    </div></div>
+    <!-- Q45 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q45</span> 채권시장 <span class="stars" aria-label="중요도 별 1개">★</span></div>
+      <div class="q-text">자산유동화증권(ABS)에 대한 설명으로 가장 거리가 먼 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 자산보유자(Originator)는 자산유동화증권을 발행하여 투자자에게 판매하는 회사이다.</button>
+        <button class="q-option">② 유동화를 통하여 자산의 부외화(Off-Balance) 효과를 거둘 수 있다.</button>
+        <button class="q-option">③ 부실자산의 조기정리, BIS비율의 증대, 유동성확보 등의 사유로 발행한다.</button>
+        <button class="q-option">④ 은행 등의 신용보증기관에 의한 지급보증은 외부적 신용보강방식이다.</button>
+      </div>
+      <div class="explain">자산보유자(Originator): 유동화자산을 보유한 각종 금융기관<br>유동화전문회사(SPC: Special Purpose Company): 자산유동화증권을 발행하여 투자자에게 판매하는 회사</div>
+    </div></div>
+    <!-- Q46 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q46</span> 채권시장 <span class="stars" aria-label="중요도 별 3개">★★★</span></div>
+      <div class="q-text">신종자본증권에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 부채의 성격이 강한 채권이다.</button>
+        <button class="q-option">② 후순위성, 만기의 영구성, 이자지급의 임의성이 강할수록 자본성이 높아진다.</button>
+        <button class="q-option">③ 하이브리드채권과 동일한 개념이다.</button>
+        <button class="q-option">④ 코코펀드와 유사한 개념이다.</button>
+      </div>
+      <div class="explain">신종자본증권은 자본의 성격이 강한 채권이며, 후순위성, 만기의 영구성, 이자지급의 임의성이 강할수록 자본성이 높아진다.</div>
+    </div></div>
+    <!-- Q47 -->
+    <div class="q-card" data-answer="0"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q47</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">커버드본드에 대한 설명으로 잘못된 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 은행이나 금융지주회사가 발행하는 코코펀드와 유사하다.</button>
+        <button class="q-option">② 은행이 정상적인 방법으로 자금을 조달하기 어려울 경우 이용된다.</button>
+        <button class="q-option">③ 보유채권의 담보를 제공하면서 자금을 조달하는 방법이다.</button>
+        <button class="q-option">④ 일반적으로 담보가 제공되므로 조달금리는 일반채권보다 낮다.</button>
+      </div>
+      <div class="explain">커버드본드는 은행이 채권을 발행하면서 보유하고 있는 자산을 담보로 제공하는 채권이다. 은행이나 금융지주회사가 발행하는 코코펀드와 유사한 금융상품은 신종자본증권이다.</div>
+    </div></div>
+    <!-- Q48 -->
+    <div class="q-card" data-answer="1"><div class="q-card-inner">
+      <div class="q-meta"><span class="q-num">Q48</span> 채권시장 <span class="stars" aria-label="중요도 별 2개">★★</span></div>
+      <div class="q-text">기업이 단기자금 조달을 위해 발행하는 융통어음으로 옳은 것은?</div>
+      <div class="q-options">
+        <button class="q-option">① 전자단기사채(STB)</button>
+        <button class="q-option">② 기업어음(CP)</button>
+        <button class="q-option">③ 표지어음</button>
+        <button class="q-option">④ 발행어음</button>
+      </div>
+      <div class="explain">기업어음에 관한 설명이다. 표지어음과 발행어음은 새로운 형태의 증권으로 볼 수 없는 전통적 금융상품이다.</div>
+    </div></div>
+  </div>
+</section>
+  <section id="tab13" class="pane" hidden></section>
+  <section id="tab14" class="pane" hidden></section>
+  <footer>제1과목 · 제6장 채권시장<a href="#top">맨 위로 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a></footer>
+ </main>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="d-head"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="닫기"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div><div id="d-body"></div></dialog>
+<div class="sr" role="status" id="live"></div>
+<script>
+(() => {
+'use strict';
+const $=(id)=>document.getElementById(id), all=(s,e=document)=>Array.from(e.querySelectorAll(s));
+const icon=k=>'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-'+k+'"/></svg>';
+const names=['장 요약','채권의 기초','발행·유통시장','시장 분류·특성','투자분석','위험과 수익성','수익률곡선','투자전략','신종 채무증권','개념문제','심화문제','개념(H)','심화(H)','오답 노트','북마크'];
+const sets=[9,10,11,12], lessons=[1,2,3,4,5,6,7,8], panes=names.map((_,n)=>$('tab'+n));
+const key='bond.v1', root=document.documentElement, sys=matchMedia('(prefers-color-scheme:dark)');
+function storage(k,value) {
+ try {
+  if(value===undefined)return localStorage.getItem(k);
+  if(value===null)localStorage.removeItem(k);else localStorage.setItem(k,value);
+ } catch { $('unsaved').hidden=false; }
+}
+let state={};
+try{state=JSON.parse(storage(key)||'{}')||{}}catch{}
+if(typeof state!=='object'||Array.isArray(state))state={};
+for(const k of ['answers','saved','done','retry','pos'])if(!state[k]||typeof state[k]!=='object'||Array.isArray(state[k]))state[k]={};
+function save(){storage(key,JSON.stringify(state))}
+function announce(t){$('live').textContent=t}
+function color(){
+ const dark=root.dataset.theme?root.dataset.theme==='dark':sys.matches;
+ root.style.colorScheme=dark?'dark':'light';
+ root.classList.toggle('night',dark);
+ const b=$('theme'); b.innerHTML=icon(dark?'sun':'moon');
+ b.title=(dark?'라이트':'다크')+' 모드로 전환'; b.setAttribute('aria-label',b.title);
+}
+color();sys.addEventListener('change',color);
+$('theme').onclick=()=>{
+ const dark=!root.classList.contains('night');
+ if(dark===sys.matches)delete root.dataset.theme;else root.dataset.theme=dark?'dark':'light';
+ storage(key+'.theme',root.dataset.theme||null);color();
+};
+function size(){
+ $('size').setAttribute('aria-pressed',root.classList.contains('large'));
+ $('size').title=root.classList.contains('large')?'본문 글자 기본 크기':'본문 글자 크게';
+}
+size();
+$('size').onclick=()=>{
+ storage(key+'.large',root.classList.toggle('large')?'1':'0');size();measure();
+};
+const questions=[],items=new Map(),bySet={},concepts=all('article.card');
+const number=n=>String(n).padStart(2,'0'), button=(text,cls,cmd)=>'<button class="'+cls+'" data-action="'+cmd+'">'+text+'</button>';
+const panelOf=el=>Number(el.closest('.pane').id.slice(3));
+let current=0,anchor='',timer,reviewing=false;
+function mark(el,title){
+ const b=document.createElement('button');
+ b.type='button';b.className='mark';b.dataset.mark=el.id;b.innerHTML=icon('mark');
+ b.setAttribute('aria-label',title+' 북마크');
+ b.setAttribute('aria-pressed',!!state.saved[el.id]);b.title=state.saved[el.id]?'북마크 해제':'북마크 추가';
+ return b;
+}
+concepts.forEach((card,i)=>{
+ card.id='c'+(i+1);
+ const h=card.querySelector('h3'),txt=Array.from(h.childNodes).find(x=>x.nodeType===3&&x.textContent.trim());
+ const ct=document.createElement('span');ct.className='ct';ct.textContent=txt.textContent.trim();txt.replaceWith(ct);
+ const title=ct.textContent;
+ items.set(card.id,{el:card,title,desc:'개념 '+number(i+1)+' · '+names[panelOf(card)]});
+ h.append(mark(card,title));
+});
+lessons.forEach(n=>{
+ const el=panes[n];el.insertAdjacentHTML('beforeend','<div class="end">'+button('학습 완료','outline','finish')+
+ '<a class="primary" href="#tab'+(n+1)+'">'+(n===8?'개념문제 풀기':'다음 절')+icon('right')+'</a></div>');
+});
+const tables=all('.table-wrap');
+tables.forEach((wrap,i)=>{
+ const t=wrap.querySelector('table'), cols=t.rows[0].cells.length;
+ const name=Array.from(t.rows[0].cells).map(el=>el.textContent.trim()).join(', ');
+ wrap.setAttribute('aria-label','표 '+(i+1)+' · '+name);
+ t.style.minWidth=cols===2?'0':(cols*9.6)+'em';
+ const hint=document.createElement('p');hint.className='hint';hint.hidden=true;
+ hint.innerHTML=icon('swap')+'표를 좌우로 밀어 보세요';wrap.before(hint);
+});
+function measure(){
+ for(const wrap of tables){
+  if(!wrap.offsetWidth)continue;
+  const wide=wrap.scrollWidth>wrap.clientWidth+1;
+  wrap.classList.toggle('wide',wide);wrap.previousElementSibling.hidden=!wide;
+  if(wide){wrap.tabIndex=0;wrap.setAttribute('role','region')}
+  else{wrap.removeAttribute('tabindex');wrap.removeAttribute('role')}
+ }
+ root.style.setProperty('--offset',document.querySelector('header').offsetHeight+'px');
+}
+window.addEventListener('resize',measure);
+const answered=q=>Number.isInteger(state.answers[q.id])&&!!q.opts[state.answers[q.id]];
+const correct=q=>state.answers[q.id]===q.answer;
+const wrong=()=>questions.filter(q=>answered(q)&&!correct(q));
+const pending=()=>wrong().filter(q=>state.retry[q.id]!==q.answer);
+const marks=()=>Object.keys(state.saved).filter(id=>items.has(id)&&state.saved[id]);
+const score=n=>{
+ const group=bySet[n],count=group.filter(answered).length,ok=group.filter(correct).length;
+ return {count,ok,miss:count-ok,total:group.length,remaining:group.length-count}
+};
+const progress=(label,n,total)=>'<div class="progress-label"><strong>'+label+'</strong><span><b>'+n+'</b> / '+total+'</span></div><progress value="'+n+'" max="'+total+'" aria-label="'+label+'"></progress>';
+function paint(q,el=q.el,choice=state.answers[q.id]){
+ const opts=all('.q-option',el),done=Number.isInteger(choice)&&!!opts[choice],ok=choice===q.answer;
+ opts.forEach((b,i)=>{
+  b.disabled=done;b.classList.toggle('correct',done&&i===q.answer);b.classList.toggle('wrong',done&&!ok&&choice===i);
+  if(done&&(i===choice||i===q.answer)){
+   b.setAttribute('aria-label',b.textContent+(i===choice?' · 선택함':'')+(i===q.answer?' · 정답':' · 오답'));
+  }else b.removeAttribute('aria-label');
+ });
+ el.querySelector('.explain').classList.toggle('visible',done);
+ const links=el.querySelector('.detail-links');if(links)links.hidden=!done;
+}
+function announceChoice(q,el,choice,event){
+ if(event.detail===0)el.querySelector('.explain').focus();
+ announce(q.desc+' · '+(choice===q.answer?'정답':'오답, 정답은 '+'①②③④'[q.answer]));
+}
+sets.forEach(n=>{
+ const pane=panes[n];
+ const group=bySet[n]=all('.q-card',pane).map((el,i)=>{
+  el.id='q'+n+'-'+(i+1);
+  const meta=el.querySelector('.q-meta'),num='Q'+number(i+1),title=el.querySelector('.q-text').textContent.trim();
+  const q={el,n,id:el.id,num,title,desc:names[n]+' · '+num,opts:all('.q-option',el),answer:Number(el.dataset.answer)};
+  items.set(q.id,q);questions.push(q);meta.append(mark(el,q.desc));
+  if(!answered(q))delete state.answers[q.id];
+  el.querySelector('.explain').tabIndex=-1;
+  const refs=(meta.querySelector('.q-ref')?.textContent||'').match(/\d+/g)||[];
+  if(refs.length){
+   const links=document.createElement('div');links.className='detail-links';
+   refs.forEach(x=>{if(items.has('c'+Number(x)))links.insertAdjacentHTML('beforeend','<a href="#c'+Number(x)+'">개념 '+x+' 복습하기 →</a>')});
+   el.querySelector('.explain').after(links);
+  }
+  q.opts.forEach((b,j)=>{
+   if(j===q.answer)b.setAttribute('data-answer-key','');
+   b.addEventListener('click',e=>{
+    if(answered(q))return;
+    state.answers[q.id]=j;paint(q);updateScore(n);updateNav();state.practice=n;state.last=n;remember();save();
+    announceChoice(q,el,j,e);
+   });
+  });
+  paint(q);return q
+ });
+ const heading=pane.querySelector('.practice');
+ heading.innerHTML='<div class="eyebrow">제6장 채권시장 <span>/</span> 문제 풀이</div><h2>'+names[n]+'</h2><p>보기를 선택하면 바로 채점하고 해설을 보여 드립니다.</p><div class="totals"></div>';
+ heading.insertAdjacentHTML('afterend','<div class="actions">'+button(icon('grid')+'문제 번호','outline','numbers')+button('미풀이 이동','outline','nextOpen')+button(icon('retry')+'다시 풀기','quiet','reset')+'</div>');
+ pane.insertAdjacentHTML('beforeend','<div class="end">'+button('채점 요약','outline','score')+'<a class="primary" href="#tab'+(n+1)+'">'+(n===12?'오답 복습하기':names[n+1]+' 풀기')+icon('right')+'</a></div>');
+ updateScore(n);
+});
+function updateScore(n){
+ const {count,ok,miss,total,remaining}=score(n),pane=panes[n];
+ pane.querySelector('.totals').innerHTML=progress('풀이 진도',count,total)+'<div class="progress-label"><span>정답 '+ok+'　오답 '+miss+'　남음 '+remaining+'</span><span>정답률 '+(count?Math.round(ok/count*100)+'%':'—')+'</span></div>';
+ pane.querySelector('[data-action=nextOpen]').hidden=!remaining;
+ pane.querySelector('[data-action=reset]').disabled=!count;
+}
+function sideMenu(){
+ const done=lessons.filter(n=>state.done[n]).length;
+ const navItem=(n,pre,post='')=>'<a href="#tab'+n+'" class="menu-item"'+(current===n?' aria-current="page"':'')+'>'+pre+names[n]+post+'</a>';
+ return '<div class="progress-box">'+progress('학습 진도',done,8)+'</div>'+navItem(0,icon('grid'))+
+ '<div class="side-heading">개념 학습<button data-action="search" aria-label="개념 찾기">'+icon('search')+'</button></div>'+
+ lessons.map(n=>navItem(n,'<span class="ordinal">'+number(n)+'</span>',state.done[n]?'<span class="finished" aria-label="완료">✓</span>':'')).join('')+
+ '<div class="side-heading">문제 풀이<span>'+questions.filter(answered).length+' / 117</span></div>'+
+ sets.map(n=>navItem(n,icon('pencil'),'<small>'+score(n).count+' / '+bySet[n].length+'</small>')).join('');
+}
+function updateNav(){
+ $('side').innerHTML=sideMenu();
+ const active=current<9?0:current<13?1:current-11;
+ all('.modes a').forEach((a,i)=>{
+  if(i===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  if(i>=2){const count=i===2?pending().length:marks().length;a.lastElementChild.textContent=count;a.lastElementChild.hidden=!count}
+ });
+ $('nav0').href='#tab0';$('nav1').href='#tab'+(sets.includes(state.practice)?state.practice:9);
+ const done=lessons.filter(n=>state.done[n]).length;
+ $('mobileProgress').innerHTML='<div class="progress-box">'+progress('학습 진도',done,8)+'</div>';
+ $('compact').innerHTML=current>0&&current<=12?button(icon('list')+(current<9?'제'+current+'절 · '+names[current]:names[current])+'<span>목차 보기</span>','quick','menu'):'';
+ if(lessons.includes(current)){
+  const b=panes[current].querySelector('[data-action=finish]');
+  b.setAttribute('aria-pressed',!!state.done[current]);b.innerHTML=icon('check')+(state.done[current]?'학습 완료됨':'학습 완료');
+ }
+ let last=state.last;
+ if(!panes[last]||last>12||last<1)last=0;
+ const next=lessons.find(n=>!state.done[n])||9;
+ const target=last&&last<=8&&state.done[last]?next:last||next;
+ $('start').href='#tab'+target;
+ $('start').innerHTML=(last||done?names[target]+' 이어보기':'학습 시작하기')+icon('right');
+}
+
+function esc(t){const s=document.createElement('span');s.textContent=t;return s.innerHTML}
+function entry(it,removable=false){
+ return '<div class="entry"><a href="#'+it.el.id+'"><small>'+esc(it.desc)+'</small><strong>'+esc(it.title)+'</strong></a>'+
+ (removable?mark(it.el,it.desc).outerHTML:icon('chev'))+'</div>';
+}
+function empty(label,n,text,go){
+ return '<div class="empty">'+icon(n===9?'retry':'mark')+'<h3>'+label+'</h3><p>'+text+'</p><a class="primary" href="#tab'+n+'">'+go+icon('right')+'</a></div>'
+}
+function collection(n){
+ const box=panes[n],top='<div class="collection"><div class="eyebrow">제6장 채권시장</div><h2>'+names[n]+'</h2>';
+ if(n===14){
+  const ids=marks();
+  box.innerHTML=top+'<p>저장한 개념과 문제 '+ids.length+'개</p></div>'+(ids.length?ids.reverse().map(id=>entry(items.get(id),true)).join(''):empty('아직 저장한 항목이 없습니다',1,'개념이나 문제 오른쪽의 북마크를 눌러 저장하세요.','개념 보러 가기'));
+  return;
+ }
+ const errors=wrong(),open=pending(),completed=errors.filter(q=>!open.includes(q));
+ box.innerHTML=top+'<p>처음 틀린 문제 '+errors.length+'개 · 복습 완료 '+completed.length+'개 · 남은 문제 '+open.length+'개</p></div>';
+ if(!errors.length){box.insertAdjacentHTML('beforeend',empty('복습할 오답이 없습니다',9,'문제를 풀고 나면 틀린 문항이 이곳에 모입니다.','문제 풀기'));return}
+ if(reviewing){
+  box.insertAdjacentHTML('beforeend','<div class="actions">'+button('목록으로','outline','backReview')+'<span class="small">첫 풀이 점수는 유지됩니다.</span></div>');
+  for(const q of open){
+   const copy=q.el.cloneNode(true);copy.removeAttribute('id');
+   copy.querySelector('.q-meta').insertAdjacentHTML('afterbegin','<span class="tag">'+names[q.n]+'</span>');paint(q,copy,null);
+   all('.q-option',copy).forEach((b,i)=>b.onclick=e=>{
+    if(b.disabled)return;
+    state.retry[q.id]=i;paint(q,copy,i);save();updateNav();
+    announceChoice(q,copy,i,e);
+    box.querySelector('.collection p').textContent='처음 틀린 문제 '+errors.length+'개 · 복습 완료 '+(errors.length-pending().length)+'개 · 남은 문제 '+pending().length+'개';
+    $('reviewEnd').textContent=pending().length?'남은 오답 다시 풀기':'복습 결과 보기';
+   });
+   box.append(copy);
+  }
+  box.insertAdjacentHTML('beforeend','<div class="end"><button id="reviewEnd" class="primary" data-action="retry">남은 오답 다시 풀기</button></div>');return
+ }
+ if(open.length)box.insertAdjacentHTML('beforeend','<div class="actions">'+button(icon('retry')+'오답 '+open.length+'개 다시 풀기','primary','retry')+'</div>'+open.map(q=>entry(q)).join(''));
+ if(completed.length)box.insertAdjacentHTML('beforeend','<h3 class="revised">복습 완료</h3>'+completed.map(q=>entry(q)).join(''));
+}
+const modal=$('modal'),body=$('d-body');
+function dialog(title,html,drawer=false){
+ $('modalTitle').textContent=title;modal.classList.toggle('drawer',drawer);body.innerHTML=html;
+ if(!modal.open)modal.showModal();modal.scrollTop=0;
+}
+$('close').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{
+ if(e.target!==modal)return;const r=modal.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+});
+function search(){
+ dialog('개념 찾기','<input type="search" id="find" aria-label="개념과 본문 검색" placeholder="듀레이션, 전환가치 등 검색"><div id="matches"></div>');
+ const input=$('find');input.focus();
+ const run=()=>{const clean=t=>t.toLowerCase().replace(/\s+/g,'');
+ const found=concepts.filter(c=>clean(c.textContent).includes(clean(input.value)));
+ $('matches').innerHTML='<p class="small" role="status">개념 '+found.length+'개</p>'+found.map(c=>entry(items.get(c.id))).join('')};
+ input.oninput=run;run();
+}
+$('menu').onclick=()=>dialog('채권시장 목차',sideMenu(),true);
+$('search').onclick=search;
+function numbers(){
+ const n=current;
+ dialog(names[n]+' · 문제 번호','<p class="small">번호를 누르면 해당 문항으로 이동합니다.</p><div class="pager">'+bySet[n].map((q,i)=>{
+ const tag=answered(q)?(correct(q)?'정답':'오답'):'미풀이';
+ return '<a href="#'+q.id+'" class="'+(!answered(q)?'':correct(q)?'ok':'bad')+'">'+number(i+1)+'<small>'+tag+'</small></a>';
+ }).join('')+'</div>');
+}
+function act(cmd){
+ const n=current;
+ if(cmd==='menu')$('menu').click();
+ if(cmd==='search')search();
+ if(cmd==='finish'){
+  state.done[n]=!state.done[n];save();updateNav();announce(state.done[n]?'학습 완료로 표시했습니다.':'학습 완료 표시를 해제했습니다.');
+ }
+ if(cmd==='numbers')numbers();
+ if(cmd==='nextOpen'){const q=bySet[n].find(q=>!answered(q));if(q)go(q.id)}
+ if(cmd==='reset'){
+  dialog('다시 풀기','<p>'+names[n]+'의 풀이 기록과 오답 복습 기록을 초기화할까요? 북마크와 다른 문제 세트는 유지됩니다.</p><div class="actions">'+button('취소','outline','cancel')+button('초기화','primary','clear')+'</div>');
+ }
+ if(cmd==='cancel')modal.close();
+ if(cmd==='clear'){
+  bySet[n].forEach(q=>{delete state.answers[q.id];delete state.retry[q.id];paint(q)});
+  modal.close();updateScore(n);state.pos[n]=0;save();go('tab'+n,true);announce('이 세트의 풀이 기록을 초기화했습니다.');
+ }
+ if(cmd==='score'){
+  const {ok,miss,total,remaining}=score(n);
+  dialog(names[n]+' 채점 요약',progress('정답 수',ok,total)+'<p class="revised">전체 기준 '+Math.round(ok/total*100)+'점 · 오답 '+miss+'개 · 미풀이 '+remaining+'개</p><div class="actions">'+button('닫기','outline','cancel')+'<a class="primary" href="#tab13">오답 노트</a></div>');
+ }
+ if(cmd==='retry'||cmd==='backReview'){
+  reviewing=cmd==='retry'&&pending().length>0;collection(13);window.scrollTo(0,0);$('content').focus({preventScroll:true});
+ }
+}
+function remember(){
+ if(current>0&&current<13){state.pos[current]=Math.max(0,Math.round(window.scrollY));save()}
+}
+function resolve(id){
+ return items.has(id)?panelOf(items.get(id).el):/^tab(?:[0-9]|1[0-4])$/.test(id)?Number(id.slice(3)):null;
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function show(id,restore=false,initial=false){
+ const n=resolve(id)??0;
+ clearTimeout(timer);current=n;anchor=id;reviewing=false;
+ if(n>0&&n<13)state.last=n;
+ if(sets.includes(n))state.practice=n;
+ state.view=n;
+ if(n>=13)collection(n);
+ panes.forEach((el,i)=>el.hidden=n!==i);
+ updateNav();measure();
+ document.title='채권시장 · '+names[n]+' | 증권자문 학습노트';
+ const target=items.get(id)?.el;
+ const destination=target||$('content');
+ if(!initial){destination.tabIndex=-1;destination.focus({preventScroll:true})}
+ if(restore&&Number.isFinite(state.pos[n]))window.scrollTo(0,state.pos[n]);
+ else if(target)target.scrollIntoView({block:'start'});
+ else window.scrollTo(0,0);
+ save();
+}
+function go(id,top=false){
+ if(resolve(id)===null)return;
+ if(modal.open)modal.close();
+ if(!top)remember();
+ const resume=!top&&current===0&&id===$('start').hash.slice(1)&&resolve(id)===state.last;
+ if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ show(id,resume);remember();
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]');
+ if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+  const id=link.hash.slice(1);
+  e.preventDefault();
+  if(id==='top'||id==='content'){window.scrollTo(0,0);$('content').focus({preventScroll:true});return}
+  go(id);return;
+ }
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.action)act(b.dataset.action);
+ if(b.dataset.mark){
+  const id=b.dataset.mark;
+  if(state.saved[id])delete state.saved[id];else state.saved[id]=true;
+  all('[data-mark="'+id+'"]').forEach(other=>{other.setAttribute('aria-pressed',!!state.saved[id]);other.title=state.saved[id]?'북마크 해제':'북마크 추가'});
+  announce(state.saved[id]?'북마크에 저장했습니다.':'북마크에서 삭제했습니다.');
+  if(current===14){collection(14);$('content').focus({preventScroll:true})}
+  updateNav();save();
+ }
+});
+function historyView(){
+ const id=location.hash.slice(1)||'tab0';
+ if(id!==anchor){remember();show(id,!items.has(id))}
+}
+window.addEventListener('popstate',historyView);
+window.addEventListener('hashchange',historyView);
+window.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(remember,160)},{passive:true});
+window.addEventListener('pagehide',remember);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remember()});
+const initialId=location.hash.slice(1);
+const first=initialId||'tab'+(Number.isInteger(state.view)&&panes[state.view]?state.view:0);
+const reload=performance.getEntriesByType('navigation')[0]?.type==='reload';
+show(first,!initialId||reload,true);
+})();
+
+</script>
+</body>
+</html>
