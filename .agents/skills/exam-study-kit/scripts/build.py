@@ -91,13 +91,21 @@ def questions(qs, where, concepts):
         strings(q['choices'], loc, 2)
         check(len(q['choices']) <= len(SYMBOLS), loc, '선지는 최대 10개입니다')
         check(len({x.strip() for x in q['choices']}) == len(q['choices']), loc, '중복된 선지입니다')
-        integer(q['answer'], 1, len(q['choices']), loc + '.answer')
+        answers = q['answer']
+        if isinstance(answers, list):
+            array(answers, loc + '.answer', 2)
+            for answer in answers:
+                integer(answer, 1, len(q['choices']), loc + '.answer')
+            check(len(answers) == len(set(answers)), loc, '정답 번호가 중복됩니다')
+        else:
+            integer(answers, 1, len(q['choices']), loc + '.answer')
         if 'ref' in q:
             check(q['ref'] in concepts, loc, '잘못된 개념 참조 ' + q['ref'])
 
 
 def validate(data):
-    require(data, 'id title', 'course', 'intro notes mocks')
+    require(data, 'id title', 'course', 'intro notes mocks theme')
+    check(data.get('theme', 'default') in ('aws', 'default'), 'course.theme', '지원하지 않는 테마입니다')
     slug(data['id'], 'course', set())
     fields(data, 'title intro', 'course')
     refs = set()
@@ -205,10 +213,14 @@ def render_block(b):
             f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
 
 
+def zero_based(answer):
+    return [a - 1 for a in answer] if isinstance(answer, list) else answer - 1
+
+
 def render_question(q, i, group):
     ref = 'c-' + q['ref'] if 'ref' in q else ''
     options = ''.join(f'<button class="q-option">{SYMBOLS[j]} {txt(t)}</button>' for j, t in enumerate(q['choices']))
-    return (f'<article class="q-card" id="q-{len(group)}-{group}-{q["id"]}" data-answer="{q["answer"]-1}" data-concept="{ref}">'
+    return (f'<article class="q-card" id="q-{len(group)}-{group}-{q["id"]}" data-answer="{json.dumps(zero_based(q["answer"]))}" data-concept="{ref}">'
             f'<div class="q-meta"><span class="q-num">Q{i:02}</span></div>'
             f'<h3 class="q-text">{txt(q["prompt"])}</h3><div class="q-options">{options}</div>'
             f'<div class="explain">{txt(q["explanation"])}</div></article>')
@@ -267,7 +279,7 @@ def note(page, cfg):
 def mock(page, cfg):
     cfg.update(minutes=page.get('minutes'), passPercent=page.get('passPercent'), questions=[], sources=page.get('sources', []))
     for q in page['questions']:
-        row = dict(q, answer=q['answer']-1)
+        row = dict(q, answer=zero_based(q['answer']))
         if 'ref' in q:
             note_id, concept = q['ref'].split('/')
             row['link'] = f'./note-{note_id}.html#c-{concept}'
@@ -314,15 +326,19 @@ def index(course, cfg):
                     INTRO=txt(course.get('intro', '')), COURSE=txt(course['title']), UP=icon('up'), ARROW=icon('right'), ART=asset('workbook.svg')), nav
 
 
+def styles(theme):
+    return asset('theme.css') + ('\n' + asset('aws.css') if theme == 'aws' else '')
+
+
 def render(course, page, kind):
     cfg = config(course, page, kind)
     body, nav = dict(index=index, note=note, mock=mock)[kind](page or course, cfg)
     js_data = json.dumps(cfg, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026')
     menu = ('<button id="menu" class="icon" aria-label="학습 목차 열기" aria-haspopup="dialog">' + icon('menu') + '</button>') if kind == 'note' else ''
     title = ((page['title'] + ' | ') if page else '') + course['title']
-    return template('layout', TITLE=escape(title), NS=cfg['namespace'], CSS=asset('theme.css'), ICONS=asset('icons.svg'),
+    return template('layout', TITLE=escape(title), NS=cfg['namespace'], CSS=styles(course.get('theme')), ICONS=asset('icons.svg'),
                     COURSE=escape(course['title']), MENU=menu, NAV=nav, BODY=body, CLOSE=icon('x'), CONFIG=js_data,
-                    COMMON_JS=asset('common.js'), PAGE_JS=asset(kind+'.js')).replace('<!DOCTYPE html>', '<!DOCTYPE html>\n'+MARKER, 1)
+                    COMMON_JS=asset('common.js') + '\n' + asset('selection.js'), PAGE_JS=asset(kind+'.js')).replace('<!DOCTYPE html>', '<!DOCTYPE html>\n'+MARKER, 1)
 
 
 def build(source, out):

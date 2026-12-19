@@ -29,6 +29,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Build and check study sites
         run: python scripts/build_site.py
+      - name: Check AIP-C01 published questions, answers and tables against sources
+        run: python aip-c01/tests/inventory.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact

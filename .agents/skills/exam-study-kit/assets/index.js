@@ -4,7 +4,7 @@ function refresh(){
   const s=readState(item.key),el=$(item.id);
   if(s.updated>latest){latest=s.updated; link=el.getAttribute('href')}
   const done=Object.values(s.done||{}).filter(Boolean).length;
-  const count=Object.keys(s.answers||{}).length;
+  const count=s.answeredCount??Object.keys(s.answers||{}).length;
   const caption=el.querySelector('.meta'),bar=el.querySelector('progress');
   if(item.kind==='note'){
    caption.textContent='학습 '+done+' / '+item.sections+'절'+(item.count?'  ·  풀이 '+count+' / '+item.count+'문항':'');

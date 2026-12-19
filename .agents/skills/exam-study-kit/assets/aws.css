@@ -1,0 +1,32 @@
+/* Optional AWS course palette. Keep text contrast independent of the orange accent. */
+:root,:root:not([data-theme]){
+ color-scheme:light dark;--bg:#f2f3f3;--ink:#192534;--paper:white;--sub:#46586b;--faint:#53677c;
+ --soft:#f7f9fb;--line:#dce2e8;--edge:#a8cff1;--tint:#f2f8fd;--accent:#0969c3;
+ --ok:#037f0c;--bad:#d13212;--good:#edf9ef;--wrong:#fff1ed;--navy:#232f3e;--orange:#ff9900;
+ --shade:0 2px 6px #121f3206
+}
+:root[data-theme=dark],:root.night:not([data-theme]){
+ --bg:#0f1b2a;--paper:#19283a;--ink:#f2f6fa;--sub:#c6d5e3;--faint:#a7bed1;
+ --line:#394c60;--soft:#203245;--tint:#112f49;--edge:#365f80;--accent:#80caff;
+ --ok:#85d993;--bad:#ffac95;--good:#13392e;--wrong:#442b29;--gold:#ffbd55;--warm:#3d3126
+}
+body>header{background:var(--navy);color:white;border:none}
+header .tools,header .modes a{color:#e0e8f0}
+header .modes a:hover,header .modes a[aria-current]{color:#ffb33f}
+header .modes a[aria-current]::after{background:var(--orange)}
+header .tools::before{border-color:#56697c}
+header .icon:is(:hover,[aria-pressed=true]),header #size[aria-pressed=true]{background:#384d63;color:white}
+header .brand svg rect{fill:var(--orange)}
+header .brand svg path{fill:#232f3e}
+header .brand svg path:nth-of-type(2){fill:#804700}
+header :focus-visible,.hero :focus-visible{outline-color:#ffcb75}
+.primary,.primary:hover,.hero .primary{background:var(--orange);color:#162335;font-weight:750;box-shadow:none}
+.primary:hover:not(:disabled){background:#ffb53e}
+.primary:disabled{opacity:.58}
+.hero,.night .hero{background:linear-gradient(116deg,#122030,#203951 75%,#284b64);color:white;border-color:#31465b}
+.hero .eyebrow{color:#ffb235}
+.hero p,.night .hero p{color:#dae6f3}
+.tile[class*=color]{color:var(--accent);background:var(--tint)}
+progress::-webkit-progress-value{background:#0972d3}
+.night progress::-webkit-progress-value{background:var(--accent)}
+@media(forced-colors:active){.primary,.outline,.q-option{border:1px solid ButtonText}}

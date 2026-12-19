@@ -1,6 +1,6 @@
 const qs=cfg.questions,stage=$('stage'),statusBox=$('status');
-const answer=q=>state.answers[q.id], answered=q=>Number.isInteger(answer(q));
-const correct=q=>answer(q)===q.answer;
+const answer=q=>state.answers[q.id], answered=q=>complete(answer(q),q.answer);
+const correct=q=>matchesAnswer(answer(q),q.answer);
 const clean=t=>esc(t).replaceAll('\n','<br>');
 const symbols='①②③④⑤⑥⑦⑧⑨⑩';
 const picked=()=>qs.filter(answered).length;
@@ -45,8 +45,9 @@ function report(){
  $('report').innerHTML=qs.map((q,i)=>{
   const result=correct(q)?'정답':answered(q)?'오답':'미응답';
   const options=q.choices.map((t,j)=>{
-   const label=(j===q.answer?'정답 ':'')+(j===answer(q)?'선택함 ':'');
-   return '<div class="q-option '+(j===q.answer?'correct':j===answer(q)?'wrong':'')+'"><span class="sr">'+label+'</span><span>'+symbols[j]+' '+clean(t)+'</span></div>';
+   const right=picks(q.answer).includes(j), chosen=picks(answer(q)).includes(j);
+   const label=(right?'정답 ':'')+(chosen?'선택함 ':'');
+   return '<div class="q-option '+(right?'correct':chosen?'wrong':'')+'"><span class="sr">'+label+'</span><span>'+symbols[j]+' '+clean(t)+'</span></div>';
   }).join('');
   return '<article class="q-card" data-correct="'+correct(q)+'"><div class="q-meta"><span class="q-num">Q'+number(i+1)+'</span><span class="sr">'+result+'</span>'+
     (!answered(q)?'<span class="tag">미응답</span>':'')+'</div><h3 class="q-text">'+clean(q.prompt)+'</h3><div class="q-options">'+options+
@@ -63,11 +64,11 @@ function render(focus=false){
   stage.innerHTML='<div class="empty">'+icon('pencil')+'<h2>응시 안내</h2><p>제출 전까지 답을 바꾸고 검토할 문제를 표시할 수 있습니다.<br>미응답은 0점입니다. 제출하면 해설을 볼 수 있습니다.'+
    (cfg.minutes?'<br>시작 후 창을 닫아도 시간이 흐릅니다. 제한 시간이 지나면 자동 제출됩니다.':'')+'</p><div class="actions">'+button('모의고사 시작 '+icon('right'),'primary','begin')+'</div></div>';
  }else{
-  const i=state.current,q=qs[i];
+  const i=state.current,q=qs[i],multi=Array.isArray(q.answer);
   stage.innerHTML='<div class="q-card"><div class="switcher"><h2 class="q-num" id="question" tabindex="-1">Q'+number(i+1)+' / '+qs.length+'</h2>'+
    '<button class="outline" data-action="flag" aria-pressed="'+!!state.flags[q.id]+'">'+icon('mark')+(state.flags[q.id]?'검토 표시됨':'검토 표시')+'</button></div>'+
-   '<fieldset class="answers"><legend class="q-text">'+clean(q.prompt)+'</legend><div class="q-options">'+q.choices.map((choice,j)=>
-    '<label class="q-option"><input type="radio" name="choice" value="'+j+'" '+(answer(q)===j?'checked':'')+'><span>'+symbols[j]+' '+clean(choice)+'</span></label>').join('')+'</div></fieldset>'+
+   '<fieldset class="answers"><legend class="q-text">'+clean(q.prompt)+(multi?' · '+q.answer.length+'개 선택':'')+'</legend><div class="q-options">'+q.choices.map((choice,j)=>
+    '<label class="q-option"><input type="'+(multi?'checkbox':'radio')+'" name="choice" value="'+j+'" '+(picks(answer(q)).includes(j)?'checked':'')+'><span>'+symbols[j]+' '+clean(choice)+'</span></label>').join('')+'</div></fieldset>'+
     '<div class="switcher">'+button('이전','outline','prev')+button('다음','primary','next')+button('제출하기','outline','confirm')+'</div></div>'+
     '<details open><summary>문제 번호표</summary><div class="pager" id="exam-map"></div></details>';
   stage.querySelector('[data-action=prev]').disabled=i===0;
@@ -79,7 +80,12 @@ function render(focus=false){
 stage.addEventListener('change',e=>{
  if(state.submitted||!state.started||e.target.name!=='choice')return;
  if(!remaining()){submit(true);return}
- state.answers[qs[state.current].id]=Number(e.target.value);save();update();
+ const q=qs[state.current], i=Number(e.target.value);
+ if(Array.isArray(q.answer)){
+  state.answers[q.id]=toggleChoice(answer(q),i,q.answer.length);
+  e.target.checked=answer(q).includes(i);
+ }else state.answers[q.id]=i;
+ state.answeredCount=picked();save();update();
 });
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action],[data-move]');if(!b)return;

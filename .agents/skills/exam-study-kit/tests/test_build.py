@@ -27,7 +27,7 @@ class Inventory(HTMLParser):
         if tag == 'a' and 'href' in attrs:
             self.links.append(attrs['href'])
         if attrs.get('class') == 'q-card':
-            self.cards.append(int(attrs['data-answer']))
+            self.cards.append(json.loads(attrs['data-answer']))
         if attrs.get('id') == 'config':
             self.reading = True
 
@@ -73,6 +73,20 @@ class KitTests(unittest.TestCase):
             qs = pages['mock-'+mock['id']+'.html'].config['questions']
             self.assertEqual([q['answer']+1 for q in qs], [q['answer'] for q in mock['questions']])
 
+    def test_multiple_answers_and_aws_theme(self):
+        self.data['theme'] = 'aws'
+        self.data['notes'][0]['sets'][0]['questions'][0]['answer'] = [1, 2]
+        self.data['mocks'][0]['questions'][0]['answer'] = [2, 1]
+        files = self.compile()
+        self.assertEqual(Inventory(files['note-summary.html']).cards[0], [0, 1])
+        mock = Inventory(files['mock-first.html']).config
+        self.assertEqual(mock['questions'][0]['answer'], [1, 0])
+        for html in files.values():
+            self.assertIn('--orange:#ff9900', html)
+        self.data['theme'] = 'unknown'
+        with self.assertRaises(ValueError):
+            validate(self.data)
+
     def test_standalone_note_and_revision(self):
         self.data.pop('mocks')
         note = self.data['notes'][0]
@@ -99,7 +113,9 @@ class KitTests(unittest.TestCase):
 
     def test_rejects_invalid_content(self):
         for prop, value in [('choices', ['same','same']), ('answer', 0), ('answer', 5),
-                            ('answer', True), ('ref','missing'), ('explanation',' ')]:
+                            ('answer', True), ('answer', [1, 1]), ('answer', [1]),
+                            ('answer', [0, 2]), ('answer', [1, False]),
+                            ('ref','missing'), ('explanation',' ')]:
             bad = copy.deepcopy(self.data)
             bad['notes'][0]['sets'][0]['questions'][0][prop] = value
             with self.subTest(prop=prop, value=value), self.assertRaises(ValueError):

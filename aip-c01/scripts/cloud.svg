@@ -1,0 +1,17 @@
+<svg class="art" viewBox="0 0 480 260" aria-hidden="true">
+ <defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#91dfed"/><stop offset="1" stop-color="#1670b0"/></linearGradient>
+  <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#90d7fa"/></linearGradient>
+  <pattern id="mesh" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 32 0l32 16-32 16z" fill="none" stroke="#90d7fa" opacity=".18"/></pattern>
+  <g id="chip" stroke-linejoin="round"><path d="m-86 0 86-42 86 42v11L0 54l-86-43z" fill="#0d3254" stroke="#2f6795"/><path d="m-86 0 86-42 86 42L0 43z" fill="url(#metal)" stroke="#99e1ff"/><path d="m-69 0 69-33 69 33L0 34z" fill="#15466b" stroke="#d7f4ff"/></g>
+  <g id="node"><path fill="#c46802" d="M-21 0 0-10 21 0v18L0 29l-21-11z"/><path fill="#ff9900" d="M-21 0 0 10v19l-21-11z"/><path fill="#ffd180" d="M-21 0 0-10 21 0 0 10z"/></g>
+ </defs>
+ <path fill="url(#mesh)" d="M10 139 215 30l257 89-198 139z"/>
+ <g fill="none" stroke="#70c6ef" stroke-width="1.8"><path d="m44 143 82-41 117 58 113-56 88 44M82 192l67-34 93 45 101-51 65 32M65 108l94 46m236-66-115 58"/><path stroke="#ffad32" stroke-width="3" d="m118 67 83 41m136 78 67 33m-272-17 83-42"/></g>
+ <use href="#chip" x="244" y="178"/><use href="#chip" x="244" y="150"/><use href="#chip" x="244" y="122"/>
+ <path d="M189 102a24 24 0 0 1 6-47 40 40 0 0 1 77-4 26 26 0 1 1 6 51z" fill="#4091c8" transform="translate(0,9)"/>
+ <path d="M189 102a24 24 0 0 1 6-47 40 40 0 0 1 77-4 26 26 0 1 1 6 51z" fill="url(#ice)"/>
+ <path d="m234 45 6 15 16 6-16 6-6 15-6-15-15-6 15-6z" fill="#2269a1"/>
+ <use href="#node" x="117" y="52"/><use href="#node" x="395" y="71"/><use href="#node" x="111" y="183"/>
+ <g fill="#ffc266"><circle cx="408" cy="184" r="5"/><circle cx="44" cy="143" r="4"/><circle cx="356" cy="104" r="4"/></g>
+</svg>

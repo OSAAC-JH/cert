@@ -78,10 +78,12 @@ def build(output):
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)
-    index = make_index(items)
-    if output == ROOT / '_site':
-        (ROOT / 'index.html').write_text(index, encoding='utf-8')
-    (output / 'index.html').write_text(index, encoding='utf-8')
+    if any(item['path']=='aws-genai-dev-pro-quiz-148.html' for item in items):
+        from study import publish
+        index = publish(output, items)
+    else:
+        index = make_index(items)
+    (output / 'index.html').write_text(index, encoding='utf-8', newline='\n')
     (output / '.nojekyll').touch()
     print(f'Built {len(items)} documents: {sum(i["kind"] == "exam" for i in items)} exams, {sum(i["kind"] == "notes" for i in items)} notes')
     for item in items:

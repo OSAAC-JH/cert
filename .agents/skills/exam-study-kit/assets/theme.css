@@ -157,6 +157,8 @@ sup,sub{font-size:.73em;line-height:0}
 .q-num{font-size:1.1em}
 .q-text{font-weight:650;line-height:1.78;margin-bottom:15px}
 .q-options{display:grid;gap:8px}
+.q-option[aria-pressed=true]:not(:disabled){border-color:var(--accent);background:var(--tint);font-weight:650}
+.multi-check{margin-top:12px}.multi-check:disabled{opacity:.6}
 .q-option{min-height:48px;background:var(--soft);border:1px solid var(--line);border-radius:10px;text-align:left;padding:11px 15px;line-height:1.65;font-size:.97em}
 .q-option.correct,.ok{color:var(--ok);background:var(--good);border-color:var(--ok)}
 .q-option.wrong,.bad{color:var(--bad);background:var(--wrong);border-color:var(--bad)}

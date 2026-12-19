@@ -1,7 +1,7 @@
 // Numbered panes follow the order declared in the source file.
 const names=cfg.names.map(esc), panes=names.map((_,n)=>$('tab'+n));
 const lessons=cfg.lessons,sets=cfg.sets,wrongTab=names.length-2,savedTab=names.length-1;
-for(const k of ['answers','saved','done','retry','pos']){
+for(const k of ['answers','saved','done','retry','pos','drafts']){
  if(!state[k]||typeof state[k]!=='object'||Array.isArray(state[k]))state[k]={};
 }
 const questions=[],items=new Map(),bySet={},concepts=all('article.card');
@@ -43,10 +43,10 @@ function measure(){
  root.style.setProperty('--offset',document.querySelector('header').offsetHeight+'px');
 }
 window.addEventListener('resize',measure);
-const answered=q=>Number.isInteger(state.answers[q.id])&&!!q.opts[state.answers[q.id]];
-const correct=q=>state.answers[q.id]===q.answer;
+const answered=q=>complete(state.answers[q.id],q.answer)&&picks(state.answers[q.id]).every(i=>!!q.opts[i]);
+const correct=q=>matchesAnswer(state.answers[q.id],q.answer);
 const wrong=()=>questions.filter(q=>answered(q)&&!correct(q));
-const pending=()=>wrong().filter(q=>state.retry[q.id]!==q.answer);
+const pending=()=>wrong().filter(q=>!matchesAnswer(state.retry[q.id],q.answer));
 const marks=()=>Object.keys(state.saved).filter(id=>items.has(id)&&state.saved[id]);
 const score=n=>{
  const group=bySet[n],count=group.filter(answered).length,ok=group.filter(correct).length;
@@ -54,11 +54,16 @@ const score=n=>{
 };
 const progress=(label,n,total)=>'<div class="progress-label"><strong>'+label+'</strong><span><b>'+n+'</b> / '+total+'</span></div><progress value="'+n+'" max="'+total+'" aria-label="'+label+'"></progress>';
 function paint(q,el=q.el,choice=state.answers[q.id]){
- const opts=all('.q-option',el),done=Number.isInteger(choice)&&!!opts[choice],ok=choice===q.answer;
+ const opts=all('.q-option',el),done=complete(choice,q.answer);
+ const check=el.querySelector('.multi-check');
+ const selection=el===q.el&&!done?state.drafts[q.id]:choice;
+ if(check){check.hidden=done;check.disabled=done||!complete(selection,q.answer)}
  opts.forEach((b,i)=>{
-  b.disabled=done;b.classList.toggle('correct',done&&i===q.answer);b.classList.toggle('wrong',done&&!ok&&choice===i);
-  if(done&&(i===choice||i===q.answer)){
-   b.setAttribute('aria-label',b.textContent+(i===choice?' · 선택함':'')+(i===q.answer?' · 정답':' · 오답'));
+  const right=picks(q.answer).includes(i),chosen=picks(selection).includes(i);
+  b.disabled=done;b.classList.toggle('correct',done&&right);b.classList.toggle('wrong',done&&!right&&chosen);
+  if(check)b.setAttribute('aria-pressed',chosen);
+  if(done&&(chosen||right)){
+   b.setAttribute('aria-label',b.textContent+(chosen?' · 선택함':'')+(right?' · 정답':' · 오답'));
   }else b.removeAttribute('aria-label');
  });
  el.querySelector('.explain').classList.toggle('visible',done);
@@ -66,14 +71,35 @@ function paint(q,el=q.el,choice=state.answers[q.id]){
 }
 function announceChoice(q,el,choice,event){
  if(event.detail===0)el.querySelector('.explain').focus();
- announce(q.desc+' · '+(choice===q.answer?'정답':'오답, 정답은 '+'①②③④⑤⑥⑦⑧⑨⑩'[q.answer]));
+ announce(q.desc+' · '+(matchesAnswer(choice,q.answer)?'정답':'오답, 정답은 '+picks(q.answer).map(i=>'①②③④⑤⑥⑦⑧⑨⑩'[i]).join(', ')));
+}
+function bindChoices(q,el,submit){
+ const options=all('.q-option',el), multi=Array.isArray(q.answer);
+ let draft=el===q.el?picks(state.drafts[q.id]):[];
+ const check=el.querySelector('.multi-check');
+ if(check)check.onclick=e=>submit([...draft],e);
+ options.forEach((b,i)=>{
+  if(picks(q.answer).includes(i))b.setAttribute('data-answer-key','');
+  b.onclick=e=>{
+   if(b.disabled)return;
+   if(!multi)return submit(i,e);
+   draft=toggleChoice(draft,i,q.answer.length);
+   if(el===q.el){
+    if(draft.length)state.drafts[q.id]=draft;else delete state.drafts[q.id];
+    state.practice=q.n;state.last=q.n;save();updateScore(q.n);
+   }
+   options.forEach((o,j)=>o.setAttribute('aria-pressed',draft.includes(j)));
+   check.disabled=!complete(draft,q.answer);
+  };
+ });
 }
 sets.forEach(n=>{
  const pane=panes[n];
  const group=bySet[n]=all('.q-card',pane).map((el,i)=>{
 
   const meta=el.querySelector('.q-meta'),num='Q'+number(i+1),title=el.querySelector('.q-text').textContent.trim();
-  const q={el,n,id:el.id,num,title,desc:cfg.names[n]+' · '+num,opts:all('.q-option',el),answer:Number(el.dataset.answer)};
+  const q={el,n,id:el.id,num,title,desc:cfg.names[n]+' · '+num,opts:all('.q-option',el),answer:JSON.parse(el.dataset.answer)};
+  if(Array.isArray(q.answer))el.querySelector('.q-options').insertAdjacentHTML('afterend','<button class="primary multi-check" disabled>'+q.answer.length+'개 선택 후 채점</button>');
   items.set(q.id,q);questions.push(q);meta.append(mark(el,q.desc));
   if(!answered(q))delete state.answers[q.id];
   el.querySelector('.explain').tabIndex=-1;
@@ -83,27 +109,27 @@ sets.forEach(n=>{
    const a=document.createElement('a');a.href='#'+ref;a.textContent=items.get(ref).title+' 복습하기 →';links.append(a);
    el.querySelector('.explain').after(links);
   }
-  q.opts.forEach((b,j)=>{
-   if(j===q.answer)b.setAttribute('data-answer-key','');
-   b.addEventListener('click',e=>{
+  q.submit=(j,e)=>{
     if(answered(q))return;
+    delete state.drafts[q.id];
     state.answers[q.id]=j;paint(q);updateScore(n);updateNav();state.practice=n;state.last=n;remember();save();
     announceChoice(q,el,j,e);
-   });
-  });
+  };
+  bindChoices(q,el,q.submit);
   paint(q);return q
  });
  const heading=pane.querySelector('.practice');
  heading.innerHTML='<div class="eyebrow">'+esc(cfg.title)+' <span>/</span> 문제 풀이</div><h2>'+names[n]+'</h2><p>보기를 선택하면 바로 채점하고 해설을 보여 드립니다.</p><div class="totals"></div>';
  heading.insertAdjacentHTML('afterend','<div class="actions">'+button(icon('grid')+'문제 번호','outline','numbers')+button('미풀이 이동','outline','nextOpen')+button(icon('retry')+'다시 풀기','quiet','reset')+'</div>');
  pane.insertAdjacentHTML('beforeend','<div class="end">'+button('채점 요약','outline','score')+'<a class="primary" href="#tab'+(n+1)+'">'+(n===sets.at(-1)?'오답 복습하기':names[n+1]+' 풀기')+icon('right')+'</a></div>');
+ if(group.some(q=>Array.isArray(q.answer)))heading.querySelector('p').textContent='단일 정답은 선택 즉시, 복수 정답은 필요한 개수를 선택하고 채점 버튼을 누르면 해설이 열립니다.';
  updateScore(n);
 });
 function updateScore(n){
  const {count,ok,miss,total,remaining}=score(n),pane=panes[n];
  pane.querySelector('.totals').innerHTML=progress('풀이 진도',count,total)+'<div class="progress-label"><span>정답 '+ok+'　오답 '+miss+'　남음 '+remaining+'</span><span>정답률 '+(count?Math.round(ok/count*100)+'%':'—')+'</span></div>';
  pane.querySelector('[data-action=nextOpen]').hidden=!remaining;
- pane.querySelector('[data-action=reset]').disabled=!count;
+ pane.querySelector('[data-action=reset]').disabled=!count&&!bySet[n].some(q=>state.drafts[q.id]);
 }
 function sideMenu(){
  const done=lessons.filter(n=>state.done[n]).length;
@@ -159,8 +185,7 @@ function collection(n){
   for(const q of open){
    const copy=q.el.cloneNode(true);copy.removeAttribute('id');
    copy.querySelector('.q-meta').insertAdjacentHTML('afterbegin','<span class="tag">'+names[q.n]+'</span>');paint(q,copy,null);
-   all('.q-option',copy).forEach((b,i)=>b.onclick=e=>{
-    if(b.disabled)return;
+   bindChoices(q,copy,(i,e)=>{
     state.retry[q.id]=i;paint(q,copy,i);save();updateNav();
     announceChoice(q,copy,i,e);
     box.querySelector('.collection p').textContent='처음 틀린 문제 '+errors.length+'개 · 복습 완료 '+(errors.length-pending().length)+'개 · 남은 문제 '+pending().length+'개';
@@ -204,7 +229,10 @@ function act(cmd){
  }
  if(cmd==='cancel')modal.close();
  if(cmd==='clear'){
-  bySet[n].forEach(q=>{delete state.answers[q.id];delete state.retry[q.id];paint(q)});
+  bySet[n].forEach(q=>{
+   delete state.answers[q.id];delete state.retry[q.id];delete state.drafts[q.id];paint(q);
+   bindChoices(q,q.el,q.submit);
+  });
   modal.close();updateScore(n);state.pos[n]=0;save();go('tab'+n,true);announce('이 세트의 풀이 기록을 초기화했습니다.');
  }
  if(cmd==='score'){
