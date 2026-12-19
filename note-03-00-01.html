@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<!-- exam-study-kit v1 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>전체 지도와 용어사전 | ADsP 학습실</title>
+<script>
+try {
+ const t=localStorage.getItem('exam-kit.v1.cert-adsp.theme');
+ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
+ if(localStorage.getItem('exam-kit.v1.cert-adsp.large')==='1')document.documentElement.classList.add('large');
+} catch {}
+</script>
+<style>:root{
+ color-scheme:light;--bg:#f7f8fc;--ink:#1b2135;--sub:#565e75;--faint:#697289;--paper:white;--line:#e1e5ef;--soft:#f5f6fb;
+ --accent:#6240d5;--tint:#eeeaff;--edge:#d8ceff;--ok:#087855;--good:#e9faf4;--bad:#be3844;--wrong:#fff1f1;--gold:#a35a03;--warm:#fff7e8;
+ --bar:69px;--body:.96rem;--shade:0 2px 5px #24265204;--muted:var(--sub);
+ font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif
+}
+:root.large{--body:1.1rem}
+:root[data-theme=dark]{color-scheme:dark;--bg:#131522;--ink:#f5f4ff;--sub:#c0c5dc;--faint:#a2aac5;--paper:#1d2131;--line:#333a50;--soft:#272c40;--accent:#bba9ff;--tint:#342d56;--edge:#504479;--ok:#75e1bb;--good:#123b36;--bad:#ff9aa4;--wrong:#45272f;--gold:#ffc370;--warm:#382f26}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#131522;--ink:#f5f4ff;--sub:#c0c5dc;--faint:#a2aac5;--paper:#1d2131;--line:#333a50;--soft:#272c40;--accent:#bba9ff;--tint:#342d56;--edge:#504479;--ok:#75e1bb;--good:#123b36;--bad:#ff9aa4;--wrong:#45272f;--gold:#ffc370;--warm:#382f26}}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 16px);accent-color:var(--accent);-webkit-text-size-adjust:100%}
+body,h1,h2,h3,h4,p,ul{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);line-height:1.6;letter-spacing:-.022em;word-break:keep-all;overflow-wrap:break-word}
+a,button{cursor:pointer;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;letter-spacing:inherit}
+button{background:none;padding:0;border:none}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main:focus,.pane:focus,.q-card:focus,article:focus{outline:none}
+[hidden]{display:none!important}
+.ic{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.skip,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{clip-path:none;top:8px;left:8px;width:auto;height:auto;padding:10px;background:var(--paper);z-index:20}
+.bounds{width:min(1216px,94%);margin-inline:auto}
+header{height:var(--bar);position:sticky;inset-block-start:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.head,.brand,.modes,.modes a,.tools,.compare,.icon,.primary,.quiet,.outline,.to-next,.end,.quick,.mark,.d-head,.actions,footer,footer a,.q-meta,.pager,.progress-label,.summary-heading,.summary h3,.side-heading,.menu-item,.eyebrow,.hero p,.switcher{display:flex;align-items:center}
+.head{height:100%;justify-content:space-between;gap:15px}
+.brand{font-size:1.1rem;font-weight:800;gap:10px;letter-spacing:-.05em}
+.brand b{font-weight:700;color:var(--accent)}
+.modes{height:100%;gap:clamp(20px,3vw,44px)}
+.modes a{height:100%;gap:7px;font-size:.96rem;font-weight:600;color:var(--sub);position:relative}
+.modes a[aria-current]{color:var(--accent);font-weight:750}
+.modes a[aria-current]::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--accent);border-radius:3px}
+.modes small{padding:0 5px;background:var(--tint);color:var(--accent);font-size:.72rem;border-radius:5px}
+.tools,.compare{gap:5px;color:var(--sub)}
+.compare{font-size:.84rem;font-weight:600;min-height:44px;gap:6px;margin-right:6px}
+.compare .ic,.quiet .ic,footer .ic{width:16px;height:16px}
+.tools::before{content:"";order:1;height:20px;border-left:1px solid var(--line);margin-right:3px}
+.tools button{order:2}
+.icon,.mark{min-height:44px;min-width:44px;justify-content:center;border-radius:10px}
+#size{font-size:1.06rem;font-weight:700}
+#size span{font-size:.78rem;transform:translate(1px,-3px)}
+#size[aria-pressed=true],.mark[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+.mark[aria-pressed=true] .ic{fill:currentColor}
+#menu,.mobile{display:none}
+.layout{display:grid;grid-template-columns:231px minmax(0,1fr);gap:clamp(28px,3vw,48px);align-items:start;padding-top:30px}
+aside{position:sticky;top:calc(var(--bar) + 24px);max-height:calc(100vh - var(--bar) - 36px);max-height:calc(100dvh - var(--bar) - 36px);overflow-y:auto;scrollbar-width:thin}
+#side{padding:0 5px 8px 1px}
+.progress-box{padding:1px 11px 22px}
+.progress-label{justify-content:space-between;gap:8px;font-size:.87rem;color:var(--sub);font-weight:650}
+.progress-label strong{color:var(--ink);font-size:1rem}
+.progress-label b{font-variant-numeric:tabular-nums;color:var(--accent)}
+progress{display:block;appearance:none;width:100%;height:7px;border:0;border-radius:8px;overflow:hidden;background:var(--line);margin:11px 0 0}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent);border-radius:8px}
+progress::-moz-progress-bar{background:var(--accent)}
+.menu-item{min-height:44px;color:var(--sub);gap:11px;padding:8px 12px;border-radius:9px;font-weight:550;font-size:.925rem;margin:1px 0}
+.menu-item .ordinal,.menu-item .ic{width:23px;text-align:center;color:var(--faint);font-size:.81rem;font-variant-numeric:tabular-nums;letter-spacing:0;font-weight:650}
+.menu-item small{margin-left:auto;letter-spacing:0;color:var(--faint);font-size:.77rem}
+.menu-item .finished{color:var(--ok);margin-left:auto;width:17px}
+.menu-item[aria-current],.menu-item[aria-current] :is(.ordinal,small,.ic){color:var(--accent);font-weight:750}
+.menu-item[aria-current]{background:var(--tint)}
+.side-heading{margin:20px 10px 6px;border-top:1px solid var(--line);padding-top:19px;font-size:.81rem;letter-spacing:.01em;color:var(--faint);font-weight:700;justify-content:space-between}
+.side-heading button{height:44px;width:44px;display:grid;place-items:center;margin:-14px -10px}
+.side-heading .ic{width:16px}
+main,.pane,.grid>*,.summary,.card,.q-card,.formula,.equation{min-width:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:21px;min-height:232px;background:linear-gradient(109deg,#efecff 3%,#eae5ff 46%,#dcd4ff 100%);padding:30px 4.2%;display:flex;align-items:center;color:#211a48;border:1px solid #dfd9ff}
+.night .hero{background:linear-gradient(110deg,#2b2651,#43376e);color:#faf9ff;border-color:var(--edge)}
+.art{position:absolute;right:2%;height:100%;width:45%;z-index:-1;pointer-events:none}
+.eyebrow{color:var(--accent);gap:10px;font-weight:700;font-size:.84rem}
+.eyebrow span{opacity:.46;font-size:.78rem}
+h1{font-size:clamp(2.2rem,3vw,2.7rem);letter-spacing:-.06em;line-height:1.3;margin:5px 0 7px;font-weight:800}
+.hero p{font-size:.93rem;color:#565172;font-weight:500;gap:10px}
+.night .hero p{color:#e1dcff}
+.hero i{height:3px;width:3px;border-radius:50%;background:currentColor;opacity:.5}
+.primary,.outline,.quiet,.to-next,.quick{min-height:44px;line-height:1.35;justify-content:center;font-size:.895rem;gap:8px;font-weight:650;border-radius:10px;padding:10px 16px}
+.primary{background:#6642dc;color:#fff;box-shadow:0 3px 7px #6544c322}
+.hero .primary{display:inline-flex;gap:15px;margin-top:23px;padding:12px 19px}
+.outline,.quick{border:1px solid var(--line);background:var(--paper);color:var(--sub)}
+.quiet{color:var(--sub);padding:7px 10px;font-size:.85rem}
+h2{font-size:1.36rem;line-height:1.45;letter-spacing:-.045em}
+.summary-heading{justify-content:space-between;margin:23px 0 10px}
+.summary-heading button{margin-right:-8px}
+.summary-grid,.grid{display:grid;gap:15px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.summary-grid{margin-bottom:28px}
+.summary,.card,.practice,.q-card,.entry,.empty{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shade);overflow-wrap:anywhere}
+.summary{padding:20px clamp(16px,1.5vw,23px) 22px;transition:box-shadow .16s,border-color .16s}
+.summary h3{font-size:1.05rem;gap:10px;letter-spacing:-.035em}
+.tile{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;flex:none}
+.tile .ic{height:21px;width:21px;stroke-width:2}
+.color0{background:#eee8ff;color:#6942d5}.color1{background:#e4f0ff;color:#246bce}.color2{background:#dff6ed;color:#058463}.color3{background:#fff0db;color:#c66a09}.color4{background:#ffe8ed;color:#ce486c}.color5{background:#e5edff;color:#4c5cda}
+.summary h3>.ic{margin-left:auto;width:16px;color:var(--faint)}
+.summary p{color:var(--sub);font-size:calc(var(--body) - .055rem);margin-top:14px;line-height:1.85;letter-spacing:-.024em}
+.summary b{color:var(--ink)}
+.card{padding:clamp(18px,2vw,28px);font-size:var(--body);line-height:1.78}
+.card+.card,.card+.grid,.grid+.card{margin-top:18px}
+.card h2{font-size:1.16rem;margin-bottom:13px}
+.to-next{margin:20px 0 0 auto;color:var(--accent);width:fit-content;background:var(--tint)}
+footer{justify-content:space-between;gap:12px;margin:35px 0 0;border-top:1px solid var(--line);padding:20px 0 38px;color:var(--faint);font-size:.8rem}
+footer a{gap:5px;min-height:44px}
+.lesson-heading{margin:0 0 21px;display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px}
+.lesson-heading .eyebrow{width:100%}
+.lesson-heading h2,.practice h2,.collection h2{font-size:1.68rem}
+.pct,.q-ref,.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);background:var(--tint);padding:3px 9px;border-radius:7px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card h3{font-size:1.18em;display:flex;align-items:center;gap:10px;line-height:1.45;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.no,.q-num{font-weight:750;color:var(--accent);flex:none;letter-spacing:0}
+.stars{font-size:.8rem;letter-spacing:.03em;flex:none;color:#ec9e15}
+.card h4{font-size:1.02em;color:var(--accent);margin:22px 0 7px}
+.card .mark,.q-meta .mark{margin:-5px -6px -5px auto;color:var(--faint);flex:none}
+.concept-list{list-style:none;padding-left:18px}
+.concept-list li{margin:6px 0;position:relative}
+.concept-list>li::before{content:"";width:5px;height:5px;background:var(--accent);border-radius:50%;position:absolute;left:-16px;top:.76em}
+.sub{list-style:disc;padding-left:18px;color:var(--sub)}
+.table-wrap{max-width:100%;overflow:auto;border-radius:10px;border:1px solid var(--line);margin:10px 0 14px}
+table{width:100%;border-collapse:separate;border-spacing:0;line-height:1.62;font-size:.94em}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;background:var(--paper)}
+th[scope=col]{background:var(--tint);color:var(--accent);font-weight:700}
+th[scope=row]{font-weight:600;min-width:7em}
+tr:nth-child(even) :is(td,th[scope=row]){background:var(--soft)}
+tbody tr:last-child>*{border-bottom:none}
+.table-wrap.wide{max-height:65vh}
+.wide thead th{position:sticky;top:0;z-index:2}
+.wide tr>:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 var(--line)}
+.wide thead th:first-child{z-index:3}
+.hint{color:var(--faint);font-size:.79rem;display:flex;align-items:center;gap:6px}
+.hint .ic{width:16px}
+.formula,.tip,.caution,.tree{padding:15px 18px;background:var(--tint);border-radius:11px;margin-top:14px}
+.formula{display:grid;gap:18px;color:var(--accent);border:1px solid var(--edge)}
+.equation{display:flex;flex-wrap:wrap;align-items:center;gap:7px;line-height:1.45}
+.eq-name{font-weight:700;margin-right:5px}
+.eq-line-break{flex-basis:100%}
+.frac{display:inline-grid;text-align:center;min-width:4.5em;line-height:1.3;vertical-align:middle}
+.num{border-bottom:1.6px solid;padding:0 5px 4px}.den{padding:4px 5px 0}
+sup,sub{font-size:.73em;line-height:0}
+.tip{background:var(--warm);font-size:.94em}
+.tip-label,.caution-label{display:block;color:var(--gold);font-weight:700}
+.caution{color:var(--bad);background:var(--wrong)}
+.caution-label{color:inherit}
+.tree{background:var(--soft);font-size:.94em}
+.tree ul{list-style:none;border-left:2px solid var(--edge);padding-left:16px}
+.tree>ul{padding-left:0;border-left:none}
+.tree li{margin:5px 0}
+.root,.branch,.badge-node{border-radius:5px;font-weight:650;background:var(--tint);color:var(--accent);display:inline-block;padding:3px 8px}
+.root{background:#6745db;color:white}.badge-node{font-size:.87em;margin-left:5px}
+.end{justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.end [aria-pressed=true]{color:var(--ok);background:var(--good)}
+.practice,.entry,.empty{padding:22px 24px}
+.actions,.q-meta,.pager,.d-head,.quick{gap:9px;flex-wrap:wrap}
+.actions{margin:10px 0 14px}.actions .quiet{margin-left:auto}
+.practice .progress-label,.practice p,.collection p{margin-top:10px;font-size:.92rem}
+.practice .progress-label,.small{flex-wrap:wrap}
+.small,.entry small,.collection p,.practice p,.empty p{color:var(--sub);font-size:.91rem}
+.q-card{padding:clamp(16px,2vw,25px);margin-bottom:16px;font-size:var(--body)}
+.q-meta{font-size:.89em;color:var(--sub);margin-bottom:15px}
+.q-meta .mark{margin-block:-7px}
+.q-num{font-size:1.1em}
+.q-text{font-weight:650;line-height:1.78;margin-bottom:15px}
+.q-options{display:grid;gap:8px}
+.q-option{min-height:48px;background:var(--soft);border:1px solid var(--line);border-radius:10px;text-align:left;padding:11px 15px;line-height:1.65;font-size:.97em}
+.q-option.correct,.ok{color:var(--ok);background:var(--good);border-color:var(--ok)}
+.q-option.wrong,.bad{color:var(--bad);background:var(--wrong);border-color:var(--bad)}
+.q-option.correct{font-weight:650}
+@media(forced-colors:active),(prefers-contrast:more){
+ .q-option.correct{outline:2px solid currentColor}
+ .q-option.wrong{outline:2px dashed currentColor}
+}
+.explain:not(.visible){display:none}
+.explain{margin-top:13px;line-height:1.76;font-size:.96em;padding:12px 15px;background:var(--tint);border-inline-start:3px solid var(--accent);border-radius:10px}
+.detail-links{display:flex;gap:15px;flex-wrap:wrap;margin-top:10px}
+.detail-links a{font-size:.9em;color:var(--accent);padding:10px 0;font-weight:650}
+.collection{margin:8px 0 24px}
+.collection .eyebrow{margin-bottom:8px}
+.empty{text-align:center;padding:48px 20px}
+.empty h3{margin:12px 0 6px}
+.empty>a{margin:22px auto 0;width:fit-content}
+.empty>.ic{width:32px;height:32px;color:var(--accent)}
+.entry{display:flex;align-items:center;gap:12px;margin:9px 0}
+.entry a{flex:1;min-width:0}
+.entry strong{display:block;font-size:var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entry small{color:var(--accent);font-size:.8rem}
+#unsaved{color:var(--bad);padding:12px;margin-bottom:10px;background:var(--wrong)}
+dialog{border:1px solid var(--line);color:var(--ink);background:var(--paper);padding:0;border-radius:19px;width:min(480px,93vw);max-height:86vh;max-height:86dvh;box-shadow:0 28px 90px #0906263d;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(16,18,39,.43)}
+dialog::backdrop{overscroll-behavior:contain;overflow:hidden}
+.d-head{justify-content:space-between;position:sticky;top:0;z-index:2;padding:12px 15px 10px 22px;background:var(--paper);border-bottom:1px solid var(--line)}
+.d-head h2{font-size:1.15rem}
+#d-body{padding:18px 22px 24px}
+#d-body .actions{justify-content:flex-end;margin-bottom:0}
+#d-body input{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:1rem;margin-bottom:12px;color:var(--ink)}
+#d-body .entry{padding:10px 12px}
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:7px;margin-top:16px}
+.pager a{min-height:44px;display:grid;place-items:center;align-content:center;border:1px solid var(--line);font-size:.9rem;border-radius:9px;font-weight:650}
+.pager small{font-size:.68rem}
+#modal.drawer{margin:0;width:min(360px,94vw);height:100vh;height:100dvh;max-height:100dvh;border-radius:0 18px 18px 0}
+.quick{justify-content:space-between;margin:0 0 16px;width:100%;font-size:.88rem}
+.quick .ic{width:17px}
+@media(hover:hover){
+ .icon:hover,.mark:hover,.quiet:hover,.menu-item:hover,.outline:hover,.pager a:hover,.entry:hover{background:var(--tint);color:var(--accent)}
+ .summary:hover,.q-option:hover:not(:disabled){border-color:var(--accent);box-shadow:0 4px 14px #5942af12}
+ .primary:hover{background:#5130bd}.compare:hover,.modes a:hover,footer a:hover{color:var(--accent)}
+}
+@media(max-width:1180px){
+ .layout{grid-template-columns:206px minmax(0,1fr);gap:24px}
+ .summary-grid{gap:12px}.summary{padding:17px 15px}.summary h3{gap:7px;font-size:.98rem}
+ .summary p{font-size:calc(var(--body) - .095rem)}
+}
+@media(max-width:1060px){
+ .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .brand{font-size:1rem}.modes{gap:19px}.modes a{font-size:.9rem}.tools{gap:1px}
+ .summary p{font-size:var(--body)}.grid{grid-template-columns:1fr}
+}
+@media(max-width:930px){
+ aside,.tools::before,.long{display:none}
+ .mobile:not(:empty){display:block}
+ #menu{display:flex;margin-left:-10px}
+ .layout{display:block;padding-top:20px}
+ .head{gap:5px}
+ .modes a>.ic{display:none}
+ .brand svg{width:29px}
+ .brand{gap:7px}.compare{margin:0 4px}
+ #mobileProgress{margin:16px 4px 0}
+ #mobileProgress .progress-box{padding:0}
+ .summary-heading{margin-top:17px}
+}
+@media(max-width:790px){
+ :root{--bar:102px}
+ .head{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:55px 46px;gap:0 5px}
+ .modes{grid-row:2;grid-column:1/-1;justify-content:space-around;gap:0}
+ .modes a{justify-content:center;flex:1;height:100%;font-size:.92rem;gap:5px}
+ .modes a>.ic{display:block;width:17px}
+ .tools{margin-right:-7px}
+ .brand{width:fit-content}
+ .hero{min-height:210px;padding:24px 27px}
+ .art{right:0}
+ .hero .primary{margin-top:17px}
+ .summary{padding:18px}
+ .summary p{font-size:calc(var(--body) - .04rem)}
+ .formula{padding:14px}
+ .eq-name{flex-basis:100%}
+ .equation{gap:5px}
+}
+@media(max-width:600px){
+ .bounds{width:calc(100% - 32px)}
+ .head{width:calc(100% - 28px)}
+ .brand svg,.modes a>.ic{display:none}
+ .modes a{font-size:.865rem;white-space:nowrap;gap:3px}
+ .modes small{font-size:.66rem;padding:0 4px}
+ .hero{padding:20px;min-height:190px;border-radius:17px}
+ h1{font-size:2rem;margin:2px 0 6px}
+ .hero p{font-size:.805rem;letter-spacing:-.04em;gap:6px}
+ .hero .primary{padding:10px 14px;font-size:.85rem;gap:10px;margin-top:15px}
+ .art{width:50%;top:9%;right:-5%;height:82%}
+ .layout{padding-top:14px}
+ .summary-grid{grid-template-columns:1fr;margin-bottom:18px}
+ .summary{padding:17px 19px}.summary h3{font-size:1.02rem;gap:10px}
+ .summary p{margin-top:9px;line-height:1.75}
+ .tile{height:32px;width:32px;border-radius:9px}
+ .lesson-heading h2,.practice h2,.collection h2{font-size:1.34rem}
+ .lesson-heading{margin-bottom:15px}
+ .card,.practice,.entry,.q-card{padding:16px}
+ .card h3{font-size:1.05em;gap:6px;flex-wrap:wrap}
+ .card h3 .no{align-self:flex-start}
+ .card h3 .ct{flex:1;min-width:4em}
+ .card h3 .stars{font-size:.68rem}
+ .q-meta{gap:6px;font-size:.79em}
+ .q-option{padding:10px 12px}
+ .q-text{line-height:1.68}
+ .actions,.end{gap:6px}
+ .actions :is(button,a),.end :is(button,a){font-size:.81rem;padding:8px 10px;gap:5px}
+ .progress-label{font-size:.82rem}.progress-label strong{font-size:.9rem}
+ .outline .ic,.actions .ic,.end .ic{width:15px}
+ .tip,.tree,.caution{padding:12px}
+ .tree ul{padding-left:10px}.tree>ul{padding-left:0}
+ th,td{padding:9px}
+ .wide tr>:first-child{min-width:0;width:5.7em;max-width:6.1em}
+ .table-wrap{margin-bottom:14px}
+ footer{font-size:.74rem}
+}
+@media(max-width:460px){
+ .hero p{flex-wrap:wrap;max-width:166px;row-gap:0}
+ .hero p i:last-child{display:none}
+ .art{width:54%;top:8%;right:-6%}
+ .hero .primary{margin-top:12px}
+ .hero{padding:17px}
+ .modes small{display:none}
+}
+@media(max-width:370px){
+ .brand{font-size:.89rem}.compare .ic{display:none}
+ .hero{padding:14px}.art{width:48%;right:-4%;top:4%}
+ .modes a{font-size:.815rem}
+ .actions .ic,.end .ic{display:none}
+ .actions :is(button,a){font-size:.78rem;padding-inline:8px}
+ .tools button{min-width:42px}
+ .card,.q-card{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ :root,html[data-theme],:root:not([data-theme]){color-scheme:light;--paper:white;--ink:black;--sub:#333;--accent:#333;--soft:white;--tint:white;--line:#999;--bg:white;--body:10pt}
+ .bounds,.layout{width:100%;display:block;padding:0;margin:0}
+ header,aside,footer,.art,.mobile,.hero a,.to-next,.mark,.end,.actions,.hint,.summary-heading button,.detail-links,.collection-pane,dialog,#unsaved,.practice p,.practice progress,.practice .progress-label{display:none!important}
+ main>.pane:not(.collection-pane),.pane .q-card[hidden],.explain:not(.visible){display:block!important}
+ .pane+.pane{break-before:page}
+ .card,.q-card,.summary,.practice,.hero{padding:10px;box-shadow:none;display:block;background:white!important;color:black!important}
+ .hero{min-height:auto}.hero p{color:#333!important}
+ .grid{display:block}.summary-grid{grid-template-columns:1fr 1fr}.summary p{font-size:10pt}
+ .table-wrap,.table-wrap.wide{overflow:visible;max-height:none}
+ table{min-width:0!important;table-layout:auto!important}
+ th,td,.wide tr>:first-child{position:static!important;min-width:0;box-shadow:none}
+ .q-card,.summary,.formula,tr{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+ .q-option{min-height:0;padding:4px 8px;border:1px solid #bbb;color:black!important;background:white!important}
+ .q-option[data-answer-key]{border-color:#333;font-weight:bold}
+ .explain{padding:5px}
+}
+
+.revised{margin-top:20px}
+.actions button:disabled{opacity:.56}
+@media screen and (max-width:460px){.hero p{display:block;max-width:166px}.hero p i{display:inline-block;vertical-align:middle;margin:0 6px}.hero p i:last-child{display:block;opacity:0;height:0}}
+@media print{.night .hero,.night .hero p{color:black!important}.pane.collection-pane{display:none!important}}
+/* Course catalogue and mock exam */
+h1,h2,h3,.menu-item,.hero-copy,.brand span,.modes a{overflow-wrap:anywhere}
+.brand{min-width:0}
+.brand span{max-width:14rem;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.brand svg{flex:none}
+.hero-copy{max-width:59%}
+.summary-grid:empty{display:none}
+.resources{margin-top:24px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.resources h2{font-size:1rem;margin-bottom:7px}
+.resources p,.resources a{font-size:.9rem;color:var(--sub);overflow-wrap:anywhere}
+.resources a{text-decoration:underline}
+.card .formula p{overflow-wrap:anywhere;color:var(--sub);font-size:.9em}
+.card .equation{overflow-wrap:anywhere}
+.catalog,.exam{max-width:1020px;margin:28px auto 0;width:min(92%,1020px)}
+.catalog section,.exam section{margin:22px auto 0}
+.catalog h2{margin-bottom:14px}
+.catalog .hero{min-height:214px}
+.catalog .hero-copy{max-width:62%}
+.catalog .hero p{display:block;max-width:100%}
+.catalog .summary p{line-height:1.6}
+.catalog .summary h3{align-items:flex-start}
+.catalog .tag{margin-bottom:14px}
+.catalog .small{margin:10px 0}
+.catalog .summary .meta{font-size:.825rem;color:var(--faint);margin-top:14px}
+.catalog .summary-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}
+#last{font-weight:700}
+.exam{max-width:820px}
+.exam h1{font-size:clamp(1.55rem,4vw,2rem)}
+.exam .practice{margin-bottom:16px}
+.exam .q-meta{justify-content:space-between}
+.exam .pager{grid-template-columns:repeat(auto-fit,minmax(49px,1fr));padding:10px 2px}
+.exam .pager a[aria-current]{border:2px solid var(--accent);font-weight:800}
+.exam .pager a.flag{color:var(--gold);background:var(--warm)}
+.exam .pager a.picked{background:var(--tint);color:var(--accent)}
+.exam .answers{margin-block:16px}
+.exam details>summary{min-height:44px;cursor:pointer;font-size:.94rem;font-weight:650;padding:9px 0}
+.exam .q-option{display:flex;align-items:baseline;gap:10px;cursor:pointer;overflow-wrap:anywhere}
+.exam .q-option:has(input:checked){background:var(--tint);border-color:var(--accent);font-weight:650}
+.exam input{flex:none;transform:scale(1.2)}
+.exam fieldset{border:none;min-width:0;padding:0;margin:0}
+.exam legend{max-width:100%;padding:0}
+.exam .switcher{justify-content:space-between;gap:8px;flex-wrap:wrap}
+.exam .switcher button[aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:var(--edge)}
+.exam .switcher button:disabled{opacity:.45}
+.exam .clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.exam .report{display:grid;gap:10px}
+.exam .q-option:disabled{opacity:1}
+.exam .q-card .explain{display:block}
+.exam .q-card .q-options div{cursor:default}
+.exam .review-link{display:block;color:var(--accent);margin-top:14px;width:fit-content;font-weight:650}
+.exam h2:focus{outline:none}
+.empty .actions{justify-content:center}
+.exam legend{width:100%}
+.exam .q-card .q-options div{display:block}
+.exam .q-card .q-options div.correct{font-weight:650}
+.table-wrap caption{text-align:left;font-weight:650;padding:10px 13px}
+.summary h3,.summary p,.lesson-heading h2,.entry strong,.q-text,.q-option,.formula,.progress-label{overflow-wrap:anywhere}
+.modes a{white-space:nowrap}
+.summary .tile{flex-shrink:0}
+@media(max-width:790px){
+ .head:not(:has(#menu)) .brand{grid-column:1/3;grid-row:1}
+ .head .tools{grid-column:3;grid-row:1}
+}
+@media(max-width:1050px){.brand span{max-width:10rem}}
+@media(max-width:790px){.brand span{max-width:42vw}.catalog,.exam{margin-top:15px}.hero p{display:block;max-width:100%}.hero .primary{max-width:100%}.hero h1{font-size:1.85rem}.hero-copy{max-width:62%}.hero .art{width:46%}}
+@media(max-width:480px){.hero-copy,.catalog .hero-copy{max-width:70%}.hero h1{font-size:1.6rem}.hero .art{width:42%;right:-5%}.exam .switcher{gap:5px}.exam .switcher button{font-size:.81rem;padding-inline:10px}}
+@media print{.catalog,.exam{width:100%;margin-top:0}.exam .switcher,.exam details{display:none}}
+
+
+:root{--shade:0 3px 9px #28224a04;--body:1rem}
+:root.large{--body:1.14rem}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.025em}
+.brand span{letter-spacing:-.04em}
+.brand svg{display:block}
+body:not(.note-body) .head{max-width:1060px}
+body:not(.note-body) .head .modes{gap:clamp(20px,3.1vw,44px)}
+body:not(.note-body) .head .modes a{font-size:.93rem}
+.catalog,.exam{max-width:1060px;width:min(92%,1060px);margin:32px auto 0}
+.hero{background:linear-gradient(107deg,#f1efff,#e7e2ff 52%,#e0d9ff);border-color:#ded7fd}
+.hero .art{right:2%;width:44%;height:100%;top:0}
+.hero-copy{max-width:58%}
+.hero h1{letter-spacing:-.055em}
+.hero p{line-height:1.65;font-size:calc(var(--body) - .04rem)}
+.catalog .hero{min-height:262px;padding:34px 4.4%}
+.catalog .hero h1{font-size:clamp(2rem,4vw,2.78rem);margin:6px 0 10px;letter-spacing:-.052em}
+.catalog .hero .primary{margin-top:22px}
+.hero .eyebrow{font-weight:750}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.catalog .shelf section{width:100%;min-width:0;margin-top:30px}
+.catalog h2,.imagelist h2{display:flex;align-items:center;gap:11px;font-size:1.22rem}
+.unit{display:flex;height:calc(100% - 50px);flex-direction:column;justify-content:space-between;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:0 4px 14px #25215c04;overflow:hidden}
+.unit-link{padding:25px 26px;display:flex;flex:1;flex-direction:column;align-items:stretch}
+.unit-link:focus-visible,.shortcuts a:focus-visible{outline-offset:-4px}
+.unit-link .tag{align-self:flex-start;margin-bottom:10px}
+.unit-link h3{font-size:1.45rem;display:flex;align-items:center;justify-content:space-between;letter-spacing:-.04em;line-height:1.4}
+.unit-link h3 svg{width:23px;height:23px;color:var(--accent)}
+.unit-link p,.info p,.imagelist p,.modebottom p,#d-body p{font-size:calc(var(--body) - .08rem);color:var(--sub);line-height:1.75;margin-top:7px}
+.unit-link p{margin-bottom:27px}
+.unit-link .progress-label{margin-top:auto;font-weight:500}
+.unit-link .progress-label b{font-size:.88rem}
+#mocks .unit{--accent:var(--ok);--tint:var(--good)}
+.shortcuts{display:flex;align-items:center;border-top:1px solid var(--line);color:var(--sub)}
+.shortcuts a{display:flex;gap:8px;align-items:center;justify-content:center;min-height:54px;font-weight:600;font-size:.88rem;flex:1}
+.shortcuts a .ic{height:17px;width:17px}
+.shortcuts:before{content:"";height:18px;border-right:1px solid var(--line);order:1}
+.shortcuts a:last-child{order:2}
+.unit-link:hover h3,.shortcuts a:hover{color:var(--accent)}
+.shortcuts a:hover{background:var(--tint)}
+.unit:has(.unit-link:hover){border-color:var(--edge);box-shadow:0 5px 18px #3520760a}
+.catalog footer{margin-top:28px;padding-top:14px}
+.catalog footer .quiet{white-space:nowrap;padding:0 2px}
+.summary p{line-height:1.68}
+.summary h3{font-size:1.01rem}
+.note-body .summary h3{gap:7px}
+.note-body .summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.note-body .hero{min-height:222px}
+.note-body .hero-copy p{max-width:none}
+.note-body .hero-copy a{max-width:100%}
+.card>p+p,.card>p+.concept-list,.card>.formula+p,.card>.rbar+p,.card>.rpanel+p{margin-top:14px}
+.bridge{display:flex;align-items:center;gap:14px;padding:16px 19px;background:var(--tint);color:var(--accent);font-weight:700;font-size:.96rem;border-radius:14px}
+.bridge .ic:last-child{margin-left:auto}
+.bridge small{font-size:.82rem;margin-inline-start:10px;white-space:nowrap}
+.bridge:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.resources{background:transparent;border:0;padding:0 3px}
+.resources h2{font-size:.88rem}
+.resources p{font-size:.82rem}
+.rpanel,.experiment,.plots figure{padding:18px;margin:16px 0 0;background:var(--soft);border-radius:14px}
+.experiment figcaption{display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:8px;flex-wrap:wrap}
+.experiment figcaption span{color:var(--sub);font-size:.82rem;font-weight:500}
+.experiment svg{display:block;width:min(100%,500px);margin:10px auto 16px}
+.experiment label{display:flex;align-items:center;gap:8px;font-size:.9em;font-weight:650}
+.experiment input{min-width:0;height:44px;flex:1;cursor:pointer}
+.experiment output{display:block;font-weight:700;font-size:.92em;color:var(--accent);text-align:center;padding:10px 5px;border-radius:9px;background:var(--paper)}
+.rpanel pre{font-size:.88em;white-space:pre-wrap;overflow-wrap:anywhere;background:#20223d;color:#edeaff;padding:12px;border-radius:9px;margin:0 auto 14px}
+.rpanel table{font-variant-numeric:tabular-nums;min-width:35em!important}
+.rpanel :is(td,th){white-space:nowrap;text-align:right;vertical-align:middle;padding:7px 11px}
+.rpanel th:first-child{text-align:left;width:7em;max-width:none}
+.rpanel th[scope=row]{padding:0 4px}
+.rpanel button{padding:5px 7px;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--accent);font-weight:700}
+.rpanel tr.selected :is(th,td){background:var(--tint);color:var(--accent);font-weight:700}
+#meaning{font-size:.94em;padding:13px;border-left:3px solid var(--accent);background:var(--paper);border-radius:9px;line-height:1.7}
+.stats{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:.83em;margin-top:12px;color:var(--sub)}
+.rbar{display:flex;margin:18px 0 4px;border-radius:8px;overflow:hidden;color:white;font-size:.83em;font-weight:700}
+.rbar span{text-align:center;padding:10px 0;background:#6440ce;width:83.69%}
+.rbar span+span{background:#525679;width:16.31%}
+.plots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.plots figure{margin:0;text-align:center;padding:12px}
+.plots figcaption{font-size:.87em;color:var(--sub);font-weight:650}
+.plots svg{width:100%;max-width:240px}
+.exam:not(:has(.playgrid)){max-width:850px}
+.exam .hero{min-height:198px;padding:26px 4.6%}
+.exam .hero h1{line-height:1.26;font-size:2rem}
+.exam .hero .art{width:42%}
+.exam section{margin:18px auto 0}
+.welcome,.info,.imagelist{padding:23px 26px}
+.modepair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.modepair button{font-size:1em;display:grid;text-align:left;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px 19px}
+.modepair button .ic{grid-row:1/3;width:24px;height:24px}
+.modepair small{color:var(--sub);font-size:.84em}
+.modepair [aria-pressed=true],.filters [aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.modebottom{display:flex;align-items:center;gap:16px;justify-content:space-between}
+.modebottom p{margin:0;font-size:.86em}
+.modebottom button{white-space:nowrap}
+.subjectlist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.subjectlist>div{display:flex;flex-direction:column;align-items:flex-start;background:var(--soft);border-radius:12px;padding:14px 18px;gap:2px}
+.subjectlist :is(small,span),.credit{font-size:.84em;color:var(--sub)}
+.subjectlist small{color:var(--accent);font-weight:700}
+.subjectlist span{border-radius:6px}
+.subjectlist span:is(.ok,.bad){padding:2px 7px}
+.subjectlist .bad{color:var(--bad)}.subjectlist .ok{color:var(--ok)}
+.imagelist h2{margin-bottom:0}
+.imagelist .ic,.keytip svg{color:var(--accent)}
+.credit{margin-top:22px;text-align:center}
+.imgnums{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:9px;margin-top:14px}
+.imgnums button{padding-inline:6px}
+.playgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.board{padding:18px;position:sticky;top:calc(var(--bar) + 12px);max-height:calc(100dvh - var(--bar) - 20px);overflow:auto}
+.exam .board .progress-label{margin-top:0}
+.exam .pager{grid-template-columns:repeat(5,minmax(0,1fr));padding:0;gap:6px;margin-top:12px}
+.exam .pager button{border-radius:9px;color:var(--sub);font-size:.85rem;display:grid;align-content:center;justify-items:center;min-height:44px;border:1px solid var(--line);line-height:1.35;font-weight:700}
+.exam .pager button small{font-weight:500;font-size:.65rem}
+.pager button.flag{background:var(--warm);color:var(--gold)}
+.pager button.picked{background:var(--tint);color:var(--accent)}
+.pager button.ok{color:var(--ok)}.pager button.bad{color:var(--bad)}
+.pager button[aria-current],.pager button:hover{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.crumb,.numbers-head,.keytip,.exam .review-link{display:flex;align-items:center;gap:8px;font-size:.89rem;font-weight:600}
+.crumb,.numbers-head{justify-content:space-between;color:var(--sub)}
+.crumb{margin-bottom:8px}
+.crumb button{margin-left:-8px}
+.numbers-head{margin-top:15px}
+.numbers-head span{font-size:.75rem}
+.shortcuts2{margin:13px 0 8px}
+.shortcuts2 button{flex:1;font-size:.8rem;min-height:44px;padding:7px}
+.finish{width:100%}
+.play .q-num span{font-size:.82em;color:var(--sub);letter-spacing:-.02em;margin-inline-start:8px}
+.flagbutton{font-size:.82em;padding:8px 11px}
+.play .q-text,.exam .q-text{margin:16px 0;font-size:1.08em;letter-spacing:-.02em}
+.exam .answers{margin-block:0}
+.given{background:var(--soft);border:1px solid var(--line);padding:13px 16px;margin-bottom:16px;font-size:.97em;border-radius:9px;line-height:1.75}
+.stepbar{margin-top:20px}.stepbar button:first-child,.stepbar button:last-child{min-width:84px}
+.picture{width:100%;display:block;position:relative;background:white;margin:0 0 16px;border-radius:12px;overflow:hidden;border:1px solid var(--line);padding:10px;cursor:zoom-in}
+.picture img{max-width:100%;max-height:400px;height:auto;object-fit:contain;display:block;margin:auto}
+.picture span{display:flex;margin:4px 0 0 auto;font-size:.8rem;gap:5px;width:fit-content;align-items:center;color:#5335b4;font-weight:700}
+.picture span svg{width:15px}
+.lightbox{width:min(94vw,1100px);max-width:96vw;max-height:94dvh}
+.lightbox #d-body{padding:0}
+#imgarea{background:white;overflow:auto;max-height:calc(94dvh - 160px);overscroll-behavior:contain}
+#imgarea img{display:block}
+.zoombar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px}
+.exam .explain p{margin-top:6px}
+.exam .explain{overflow-wrap:anywhere}
+.keytip{border-top:1px solid var(--edge);margin-top:12px;padding-top:12px}
+.exam .review-link{min-height:44px}
+.exam .q-option{min-width:0}
+.exam .q-option span{min-width:0}
+.exam .q-option>span:first-child{flex:none}
+.resultbox .switcher{margin-top:16px}
+.filters{margin:16px 0}
+.exam .q-num{font-size:1.12em}
+.running .exam{margin-top:10px}
+#report .q-card .q-meta{margin-bottom:6px}
+#question:focus{outline:none}
+@media(max-width:1140px){.note-body .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:950px){.playgrid{grid-template-columns:minmax(0,1fr) 286px}.board{padding:12px}.unit-link{padding:21px}.shelf{gap:16px}.unit-link h3{font-size:1.28rem}}
+
+
+@media(max-width:790px){
+ .catalog,.exam{margin-top:16px;width:calc(100% - 32px)}
+ body:not(.note-body) .head .modes{gap:0}
+ .shelf{grid-template-columns:1fr;gap:0}
+ .catalog .shelf section{margin-top:20px}
+ .unit-link{padding:18px}
+ .unit-link p{margin-bottom:16px}
+ .catalog .hero{min-height:210px;padding:23px}
+ .catalog h2{margin-bottom:9px;font-size:1.1rem}
+ .unit{height:auto}
+ .modebottom{display:block}
+ .modebottom button{margin-top:12px;width:100%}
+ .playgrid{grid-template-columns:1fr;gap:0}
+ .running .exam .board{position:static;max-height:none;overflow:visible;padding:16px}
+ .running .exam .board>.progress-label{margin:0;position:fixed;top:var(--bar);left:0;width:100%;background:var(--paper);border-bottom:1px solid var(--line);padding:6px 16px;z-index:5}
+ .running .exam .board>.progress-label strong{font-size:.86rem}
+ .running .board #bar{position:fixed;top:calc(var(--bar) + 33px);height:3px;z-index:6;left:0;margin:0}
+ .running .exam{margin-top:45px}
+ .running{scroll-padding-top:calc(var(--bar) + 45px)}
+ .numbers-head{margin:0}
+ .modepair button{padding:12px}
+ .subjectlist>div{padding:12px}
+ .modepair button .ic{width:20px}
+ .catalog .hero h1{font-size:1.85rem}
+ .catalog .hero .art{right:-1%}
+ .note-body .hero .art{right:-2%}
+ .hero-copy p,.catalog .hero-copy p,.note-body .hero-copy p{font-size:calc(var(--body) - .18rem)}
+}
+@media(max-width:600px){
+ .note-body .summary-grid{grid-template-columns:1fr;gap:10px}
+ .catalog .hero{padding:19px;min-height:190px}
+ .catalog .hero .art,.note-body .hero .art{width:46%;right:-4%;top:0}
+ .catalog .hero h1{font-size:1.62rem}
+ .hero .eyebrow{font-size:.72rem;gap:5px}
+ .hero-copy,.catalog .hero-copy{max-width:62%}
+ .hero-copy p,.catalog .hero-copy p,.note-body .hero-copy p{font-size:calc(var(--body) - .21rem);letter-spacing:-.045em}
+ .hero p br{display:none}
+ .hero-copy .primary{padding:10px 12px;font-size:.82rem;gap:6px}
+ .catalog .hero-copy .primary{margin-top:15px}
+ .catalog .hero-copy p{max-width:14em}
+ .note-body .hero{min-height:180px}
+ .note-body .hero-copy p{max-width:11em}
+ .hero .eyebrow{display:block}
+ .hero .eyebrow span{margin:0 2px}
+ .summary h3{font-size:1rem}
+ .bridge{gap:8px;font-size:.88rem;padding:12px}
+ .bridge small{display:block;margin:2px 0}
+ .unit-link h3{font-size:1.24rem}
+ .unit-link p,.unit-link .progress-label{font-size:calc(var(--body) - .15rem)}
+ .shortcuts a{font-size:.84rem;min-height:47px}
+ .catalog footer{font-size:.72rem;gap:6px;margin:20px 0 0}
+ .exam .hero h1{font-size:1.55rem}
+ .exam .hero{min-height:164px;padding:18px}
+ .exam .hero .art{right:-2%}
+ .exam .hero-copy{max-width:65%}
+ .exam .card{padding:16px}
+ .exam .card h2{font-size:1.02em}
+ .exam .card+.card{margin-top:12px}
+ .modepair{gap:8px}
+ .modepair button{display:flex;flex-direction:column;gap:4px;font-size:.95em;align-items:flex-start}
+ .modepair button small{line-height:1.5;font-size:.83em;letter-spacing:-.035em}
+ .subjectlist{gap:6px}
+ .subjectlist>div{padding:9px 8px;font-size:.8em}
+ .subjectlist span{font-size:.86em}
+ .imgnums{grid-template-columns:repeat(5,1fr)}
+ .rpanel,.experiment{padding:11px}
+ .rpanel table{font-size:.82em}
+ .rpanel :is(td,th){padding-inline:9px}
+ .rpanel .wide tr>:first-child{width:6em;max-width:none}
+ .plots{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .plots figure{padding:6px 2px}
+ .plots figcaption{font-size:.72em;letter-spacing:-.06em}
+ .rbar{font-size:.73em}
+ .rbar span+span{min-width:51px}
+ .play .q-num span{margin-left:4px;font-size:.73em}
+ .play .q-text,.exam .q-text{font-size:1em;margin:13px 0}
+ .exam .q-option{font-size:.95em}
+ .exam .q-card{padding:15px}
+ .exam .q-option{gap:7px}
+ .stepbar button:first-child,.stepbar button:last-child{min-width:64px}
+ .filters button{font-size:.75rem;padding-inline:8px}
+ .picture{padding:5px}
+ .lightbox .d-head{display:grid;grid-template-columns:1fr auto;padding:8px 9px 8px 14px}
+ .lightbox .d-head h2{font-size:.91em}
+}
+@media(max-width:370px){
+ .hero .art,.note-body .hero .art,.catalog .hero .art{width:43%;right:-5%}
+ .hero .eyebrow{font-size:.68rem}
+ .catalog .hero,.exam .hero{padding:14px}
+ .hero-copy .primary{font-size:.79rem}
+ .exam .hero h1{font-size:1.35rem}
+ .modepair button{padding:9px}
+ .exam .card,.exam .q-card{padding:12px}
+ .subjectlist>div{font-size:.74em}
+ .exam .pager{gap:4px}
+ .exam .board{padding:12px!important}
+ .exam .switcher{gap:4px}
+ .play .q-num span{font-size:.69em}
+ .exam .switcher .flagbutton{padding:7px 9px}
+ .brand{gap:4px}
+ body:not(.note-body) .head .modes a{font-size:.84rem}
+ .unit-link .progress-label{font-size:.78rem}
+ .rbar{font-size:.69em}
+}
+@media print{.bridge,.experiment input,.modepair,.modebottom,.imgnums,.filters,.board,.picture span,.crumb{display:none!important}.rpanel table{min-width:0!important}.playgrid{display:block}.rpanel,figure,.plots{break-inside:avoid}#report .q-card{break-inside:auto}.picture img{max-height:260px}.exam .q-option.correct{outline:2px solid black}}
+
+
+.exam .textImage{margin:-10px 0 10px;color:var(--sub)}
+.exam .textImage summary{font-size:.84em;min-height:44px;display:list-item;line-height:26px}
+.exam .textImage p{font-size:.91em;line-height:1.75;background:var(--soft);border-radius:10px;padding:12px}
+.exam .answers .q-option span:only-of-type{overflow-wrap:anywhere}
+@media (max-width:600px){.rpanel .wide tr>:first-child{max-width:7.6em;min-width:6em}.catalog .hero-copy p{word-break:keep-all}}
+
+
+
+.series .hero-copy p{margin-top:10px}
+.series section{margin:34px 0 40px}
+.seriesHead,.findNote,#courseTabs,.adjacent,.adjacent a{display:flex;align-items:center}
+.seriesHead,.adjacent{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.series .seriesHead{margin-bottom:16px}
+.seriesHead>span,.list-meta{color:var(--sub);font-size:.88rem}
+.seriesHead h2{margin:0}
+.findNote{padding:0 13px;gap:8px;color:var(--faint);background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.findNote:focus-within{outline:2px solid var(--accent)}
+.findNote input{font-size:.9rem;color:var(--ink);background:none;border:0;min-height:44px;width:190px;outline:none}
+.findNote .ic{width:17px}
+#courseTabs{gap:9px}
+#courseTabs button{background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:1.02rem;min-height:54px;flex:1;font-weight:700;line-height:1.36;padding:10px}
+#courseTabs small{font-size:.81rem;margin-right:10px;color:var(--sub)}
+#courseTabs [aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:var(--edge);box-shadow:inset 0 0 0 1px var(--accent)}
+#courseTabs [aria-pressed=true] small{color:inherit}
+.list-meta,.series .list-meta{margin:17px 1px 12px}
+.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.series .unit{height:auto;display:flex;flex-direction:column}
+.series .unit-link{flex:1;padding:19px 19px 16px;display:flex;flex-direction:column}
+.series .unit-link h3{font-size:1.18rem;letter-spacing:-.045em;gap:6px}
+.series .unit-link h3 .ic{width:19px}
+.series .unit-link p{font-size:.9rem;line-height:1.52;margin:8px 0 17px}
+.series .progress-label{font-size:.84rem;gap:6px;margin-top:auto}
+.series .shortcuts a{font-size:.86rem;min-height:48px}
+.series .tag{align-self:flex-start;margin-bottom:9px}
+.series .unit-link progress{margin-top:9px}
+.series #mocks .unit-link{padding-top:21px}
+.note-body .hero-copy h1{font-size:clamp(1.7rem,2.65vw,2.47rem);line-height:1.32}
+.adjacent{margin:32px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.adjacent a,.reading a{font-weight:650;color:var(--accent)}
+.adjacent a{font-size:.92rem;gap:8px;min-height:44px}
+.reading{min-width:0;overflow-wrap:anywhere}
+.reading div,.reading a,.reading p,.reading span,.reading li{min-width:0}
+.reading :is(ul,ol){padding-left:1.45em}
+.reading :is(li,p)+:is(li,p),.reading .z-content>div+div{margin-top:7px}
+.reading h4{font-size:1.03em;margin:14px 0 5px}
+.reading h4:first-child{margin-top:0}
+.reading :is(.z-grid,.z-grid2,.z-grid3,.z-grid4,.z-two-path,.z-pair-cols,.z-compare,.z-three,.z-four,.z-five,.z-structure-grid,.z-model3,.z-goal-grid,.z-scope-grid,.z-function-grid,.z-method-grid,.z-role-grid,.z-official-grid,.z-callout-grid,.z-decision-grid,.z-deid-grid,.z-readiness-grid,.z-org-row,.z-can-grid,.z-v3,.z-feature4,.z-triad,.z-seci,.z-quad,.z-repeat-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-block:15px}
+.reading :is(.z-card,.z-chart,.z-mini,.z-metric-card,.z-feature,.z-term,.z-case,.z-readiness-item,.z-v3-card,.z-chart-card,.z-deid,.z-tile,.z-pair-box,.z-goal-card,.z-scope-card,.z-official-card,.z-structure-card,.z-function-card,.z-decision-card,.z-method,.z-org-card,.z-cell,.z-guide,.z-can-box,.z-role){padding:15px;background:var(--soft);border-radius:12px}
+.reading :is(.z-eli5-note,.z-eli5,.z-memory,.z-lead,.z-note,.z-tip,.z-callout,.z-keyline,.z-learning-layer,.z-formula,.z-expert-layer){padding:15px 17px;border-radius:12px;background:var(--tint);margin:14px 0}
+.reading .z-eli5-note,.reading .z-eli5,.reading .z-learning-layer{background:var(--soft)}
+.reading :is(.z-warn,.z-danger,.z-memory,.z-wrong){background:var(--warm);color:var(--gold);border-radius:10px;padding:12px 15px;margin-block:12px}
+.reading .z-memory,.reading .z-note,.reading .z-callout{font-size:.94em}
+.reading :is(.z-brand,.z-accent,.z-eli5-label,.z-term b,.z-mini>b,.z-rate,.z-kind,.z-no,.z-name,.z-verb,.z-pair-title,.z-step,.z-num,.z-rule,.z-label,.z-v3-letter,.z-stage,.z-ctrl){font-weight:700;color:var(--accent)}
+.reading .z-eli5-label,.reading .z-mini span,.reading .z-pair-box b,.reading .z-mcell small,.reading .z-matrix small,.reading .z-order-item span,.reading .z-more{display:block}
+.reading :is(.z-pill,.z-tag,.z-badge,.z-chip){display:inline-block;color:var(--accent);background:var(--tint);font-size:.85em;padding:2px 9px;margin:2px 5px 2px 0;border-radius:6px;font-weight:650}
+.reading .z-hint,.reading .z-more,.reading small,.reading .z-jump{font-size:.87em}
+.reading .z-hint,.reading small{color:var(--sub)}
+.reading :is(.z-trap,.z-trap-row,.z-block,.z-step,.z-pair,.z-shift,.z-order-item,.z-info-level,.z-metric-study,.z-path-step,.z-map-step,.z-read-step,.z-arrow-link,.z-reason,.z-pipe-step,.z-tier,.z-map-row,.z-output-card){padding:13px 4px;border-bottom:1px solid var(--line)}
+.reading :is(.z-order-item,.z-trap-row,.z-trap,.z-read-step,.z-map-step,.z-node,.z-step,.z-method,.z-info-level,.z-deid,.z-tier,.z-shift,.z-repeat,.z-pipe-step,.z-card,.z-cell,.z-feature,.z-tile,.z-block,.z-pair) :is(b,span,strong)+:is(span,b,strong){margin-left:.36em}
+.reading .z-node,.reading .z-flow-step{padding:10px 14px;background:var(--soft);border-radius:10px}
+.reading .z-arrow,.reading .z-arr{color:var(--accent);margin:2px 9px;font-weight:700}
+.reading .z-matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:16px 0;line-height:1.52}
+.reading .z-matrix>*{padding:12px;background:var(--soft);border-radius:8px;text-align:center}
+.reading .z-matrix :is(.z-h,.z-mhead,.z-focus-head){color:var(--accent);font-weight:650;background:var(--tint)}
+.reading .z-matrix :is(.z-pos,.z-good,.z-answer,.z-num-key){background:var(--good);color:var(--ok)}
+.reading .z-matrix :is(.z-neg,.z-bad){background:var(--wrong);color:var(--bad)}
+.reading .z-matrix .z-scope{background:var(--warm)}
+.reading :is(.z-code-box,pre,.z-output,.z-code){background:var(--soft);padding:12px 14px;white-space:pre-wrap;font: .9em/1.7 Consolas,monospace;overflow-wrap:anywhere;border-radius:9px;margin:10px 0}
+.reading .z-mini-chart,.reading .z-bars{display:flex;height:145px;gap:6px;align-items:end;justify-content:center;padding:14px}
+.z-mini-chart .z-bar{background:var(--edge);flex:1;max-width:52px;border-radius:4px 4px 0 0}
+.z-mini-chart .z-bar.z-accent{background:var(--accent)}
+.z-boxplot,.z-scatter{height:150px;position:relative;margin-top:14px}
+.z-boxplot>*{position:absolute}.z-boxplot .z-axis{top:74px;left:7%;width:86%;height:1px;background:var(--faint)}
+.z-boxplot .z-whisker{top:73px;left:24%;right:22%;height:3px;background:var(--accent)}
+.z-boxplot .z-box{top:48px;left:38%;width:32%;height:52px;background:var(--tint);border:3px solid var(--accent)}
+.z-boxplot .z-median{top:48px;left:55%;height:52px;width:3px;background:var(--accent)}
+.z-scatter{border-left:1px solid var(--faint);border-bottom:1px solid var(--faint)}
+.z-dot,.z-scatter i{position:absolute;width:8px;height:8px;background:var(--accent);border-radius:50%}
+.z-barwrap{height:100%;position:relative;flex:1}
+.z-zero{position:absolute;top:50%;height:2px;width:100%;background:var(--faint)}
+.z-stem{position:absolute;left:50%;width:5px;border-radius:3px;background:var(--accent)}
+.z-stem.z-pos{bottom:50%}.z-stem.z-neg{top:50%;background:var(--bad)}
+.z-lab{position:absolute;bottom:-15%;width:100%;text-align:center;font-size:13px}
+.exam .table-wrap{overflow:auto;max-width:100%;margin:12px auto}
+.exam .table-wrap table{width:100%;font-size:.91em;font-variant-numeric:tabular-nums}
+.exam .table-wrap th,.exam .table-wrap td{padding:9px;min-width:5em}
+.exam .table-wrap th{background:var(--tint);color:var(--accent)}
+@media(max-width:950px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}.series .unit-link h3{font-size:1.12rem}}
+@media(max-width:760px){
+ #courseTabs small{display:block;margin:0 0 3px;font-size:12px}#courseTabs button{font-size:.91rem;padding:9px 2px}
+ .series section{margin-block:26px}
+ .series .unit-link{padding:16px}.series .unit-link p{font-size:.86rem}
+ .note-body .hero-copy h1{font-size:1.6rem}
+ .reading .z-matrix>*{font-size:.84em;overflow-wrap:anywhere;padding:9px 4px}
+}
+@media(max-width:620px){
+ .units{grid-template-columns:1fr;gap:13px}
+ .findNote input{width:107px;font-size:13px}.findNote{gap:5px;padding-inline:9px}.series .seriesHead{gap:4px;margin-bottom:12px}
+ #courseTabs{gap:6px}#courseTabs button{font-size:clamp(12px,3.45vw,15px);letter-spacing:-.04em}
+ .series .unit-link h3{font-size:1.14rem}.series .unit-link .tag{font-size:.75rem}
+ .series .list-meta{font-size:.82rem}
+ .series .hero-copy p{font-size:.86rem}.series .hero-copy{max-width:64%}
+ .note-body .hero-copy h1{font-size:1.48rem;overflow-wrap:anywhere}
+ .note-body .hero-copy p{max-width:none}
+ .reading :is(.z-eli5-note,.z-eli5,.z-memory,.z-lead,.z-note,.z-tip,.z-callout,.z-keyline,.z-learning-layer,.z-formula,.z-expert-layer){padding:13px}
+ .reading .z-matrix{font-size:.91em}
+ .exam .table-wrap table{min-width:355px}
+ .adjacent{flex-direction:column;align-items:stretch;gap:3px}
+ .adjacent a:last-child{justify-content:flex-end}
+}
+@media print{.adjacent{display:none}.reading .z-matrix,.z-card,.z-tip{break-inside:avoid}}
+
+
+.reading :is(.z-seci,.z-quad,.z-pair-cols,.z-grid2,.z-feature4,.z-grid4){grid-template-columns:repeat(2,minmax(0,1fr))}
+.reading :is(.z-table-scroll,.z-tw,.z-table-wrap){max-width:100%;overflow:hidden}
+.reading :is(.z-signal,.z-name,.z-v3-key,.z-stage,.z-key,.z-no,.z-verb,.z-dir){display:block}
+.reading .z-eli5-note li+li{margin-top:4px}
+@media(max-width:670px){.reading :is(.z-seci,.z-quad,.z-pair-cols,.z-grid2,.z-feature4,.z-grid4){grid-template-columns:1fr}}
+@media(max-width:365px){.series .hero-copy p{font-size:13px}.series .hero .art{right:0}}
+
+</style>
+</head>
+<body class="note-body">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1zm0 0v14"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M17 4l3 3M10 17l-3 .7.6-3.4L18.2 3.6q1.6-1.6 3.1 0t-.1 3L10 17z"/></symbol><symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 1 9M12 7v5l3 2"/></symbol><symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M10 14L21 3m-8 0h8v8"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4 4-4-4 4-4"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="m2 9 10-6 10 6H2zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19v-6m6 6V9m6 10V5m5 14v-8" stroke-width="3.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4m5 5 1.5-1.5"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15q5-1 6-5t8-5m-5-1 5 1-1 5"/></symbol><symbol id="i-papers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.3M3 12h.3M3 18h.3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol></svg>
+
+<a class="skip" href="#content">본문 바로가기</a>
+<header>
+ <div class="head bounds">
+  <button id="menu" class="icon" aria-label="학습 목차 열기" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+  <a class="brand" href="./index.html" aria-label="ADsP 학습실 홈"><svg aria-hidden="true" viewBox="0 0 36 36" width="33" height="33"><rect width="36" height="36" rx="10" fill="#6846dd"/><path d="M6.5 9.5q5.5-1 10.5 2v15q-5-3-10.5-2z" fill="#fff"/><path d="M29.5 9.5q-5.5-1-10.5 2v15q5-3 10.5-2z" fill="#d8d1ff"/><path d="M19 11.5V24q3-3.5 7-4.2V6.5q-4.2 1-7 5" fill="#fff"/></svg><span>ADsP 학습실</span></a>
+  <nav class="modes" aria-label="학습 메뉴"><a id="nav0" href="#tab0"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg>개념 학습</a><a id="nav1" href="#tab4"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pencil"/></svg>문제 풀이</a><a id="nav2" href="#tab5"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-retry"/></svg>오답 노트<small hidden></small></a><a id="nav3" href="#tab6"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mark"/></svg>북마크<small hidden></small></a></nav>
+  <div class="tools">
+   <button class="icon" id="size" aria-label="본문 글자 크게" title="본문 글자 크게" aria-pressed="false">가<span>+</span></button>
+   <button class="icon" id="theme" aria-label="다크 모드"></button>
+  </div>
+ </div>
+</header>
+<div class="bounds" id="unsaved" hidden role="status">브라우저 저장소를 사용할 수 없어 이 화면을 닫으면 기록이 사라집니다.</div>
+<div class="bounds layout">
+ <aside><nav id="side" aria-label="학습 목차"></nav></aside>
+ <main id="content" tabindex="-1">
+  <div id="compact" class="mobile"></div>
+  <section class="pane" id="tab0">
+   <div class="hero">
+    <div class="hero-copy">
+     <div class="eyebrow">제3과목  ·  데이터분석    /    03–00–01</div>
+     <h1>전체 지도와 용어사전</h1>
+     <p>3개 절 · 핵심 개념 146개 · 연습문제 16개</p>
+     <a class="primary" id="start" href="#tab1">학습 시작하기 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+    </div>
+    <svg viewBox="0 0 440 250" class="art" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="cover" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ae92ff"/><stop offset=".54" stop-color="#8052f0"/><stop offset="1" stop-color="#5632ce"/></linearGradient>
+      <linearGradient id="lead" x1="0" y1="0" x2="1" y2=".1"><stop stop-color="#ec9035"/><stop offset=".46" stop-color="#ffce61"/><stop offset="1" stop-color="#ffac38"/></linearGradient>
+      <filter id="lift" x="-40%" y="-40%" width="200%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#412286" flood-opacity=".19"/></filter>
+      <pattern id="gridpaper" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#fff" stroke-opacity=".42" stroke-width="1.2" /></pattern>
+      <path id="spark" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13"/>
+    </defs>
+    <circle cx="226" cy="127" r="113" fill="#b097fa" opacity=".19"/>
+    <ellipse cx="224" cy="126" rx="206" ry="63" stroke="white" opacity=".74" stroke-width="1.4" transform="rotate(-15 224 126)"/>
+    <use href="#spark" x="66" y="70" fill="#9273ef"/><use href="#spark" x="366" y="175" fill="#a891f8"/><use href="#spark" x="316" y="26" fill="#fff"/>
+    <circle cx="77" cy="194" r="4" fill="#ffb342"/><circle cx="393" cy="92" r="5" fill="#fff"/>
+    <g filter="url(#lift)"><g transform="translate(112 44) rotate(-12 84 90)">
+     <rect x="0" y="10" width="162" height="184" rx="12" fill="#5031a9"/>
+     <rect x="6" y="5" width="154" height="185" rx="9" fill="#f8f5ff"/>
+     <path d="M13 186H154M15 182H155" stroke="#cbc2f5" stroke-width="1.5"/>
+     <rect width="162" height="179" rx="11" fill="url(#cover)" stroke="#ab95fd" stroke-width="1.2"/>
+     <rect x="23" width="139" height="179" rx="10" fill="url(#gridpaper)" opacity=".32"/>
+     <path d="M21 0V179" stroke="#5335b4" opacity=".6" stroke-width="2"/>
+     <path d="M23 0V179" stroke="#efeaff" opacity=".5"/>
+     <circle cx="12" cy="24" r="4.7" fill="#4529a0"/><rect x="-6" y="20.5" width="21" height="6" rx="3" fill="#eeeaff"/><circle cx="12" cy="56" r="4.7" fill="#4529a0"/><rect x="-6" y="52.5" width="21" height="6" rx="3" fill="#eeeaff"/><circle cx="12" cy="88" r="4.7" fill="#4529a0"/><rect x="-6" y="84.5" width="21" height="6" rx="3" fill="#eeeaff"/><circle cx="12" cy="120" r="4.7" fill="#4529a0"/><rect x="-6" y="116.5" width="21" height="6" rx="3" fill="#eeeaff"/><circle cx="12" cy="152" r="4.7" fill="#4529a0"/><rect x="-6" y="148.5" width="21" height="6" rx="3" fill="#eeeaff"/>
+     <text x="39" y="57" font-size="33" fill="#fff" font-family="Arial,sans-serif" font-weight="800" letter-spacing="-1.6">ADsP</text>
+     <path d="M42 72H99" stroke="#d4caff" stroke-width="4" stroke-linecap="round"/>
+     <path d="M48 147V131M66 147V116M84 147V124M102 147V100M120 147V88" stroke="#e5dcff" stroke-width="10" stroke-linecap="round"/>
+    </g></g>
+    <g filter="url(#lift)"><g transform="translate(231 68) rotate(10 80 65) scale(.91)">
+     <rect width="165" height="131" rx="14" y="3" fill="#c5b9ef"/><rect width="165" height="131" rx="14" fill="#fff"/>
+     <g transform="translate(8 9)">
+      <path d="M8 0V108H145 M8 27H145M8 54H145M8 81H145M42 0V108M76 0V108M110 0V108" stroke="#dbdbfc" stroke-width="1"/>
+      <path d="M11 97L144 10" stroke="#6845dd" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#9173ef"><circle cx="23" cy="97" r="3.8"/><circle cx="32" cy="74" r="3.8"/><circle cx="36" cy="87" r="3.8"/><circle cx="44" cy="70" r="3.8"/><circle cx="51" cy="81" r="3.8"/><circle cx="61" cy="55" r="3.8"/><circle cx="68" cy="72" r="3.8"/><circle cx="74" cy="61" r="3.8"/><circle cx="82" cy="45" r="3.8"/><circle cx="87" cy="54" r="3.8"/><circle cx="98" cy="33" r="3.8"/><circle cx="103" cy="43" r="3.8"/><circle cx="113" cy="36" r="3.8"/><circle cx="124" cy="15" r="3.8"/><circle cx="131" cy="25" r="3.8"/></g><circle cx="61" cy="55" r="4.5" fill="#ff9a53"/><circle cx="98" cy="33" r="4.5" fill="#ff9a53"/>
+      </g>
+    </g></g>
+    <g transform="translate(328 29) rotate(36)" filter="url(#lift)">
+     <path d="M0 10h17v105l-8.5 21L0 115Z" fill="url(#lead)"/><path d="M0 115h17l-8.5 21z" fill="#ffe8bf"/><path d="M5 128h7l-3.5 8z" fill="#393071"/>
+     <rect width="17" height="15" rx="4" fill="#fa809b"/><rect y="13" width="17" height="8" fill="#fff5ea"/><path d="M5 22v92" stroke="#ffe69d" stroke-width="3.5"/>
+    </g>
+    <g transform="translate(101 174)" filter="url(#lift)"><circle r="24" fill="#f8ffff"/><circle r="19" fill="#28b59e"/><path d="M-9 0l6 6 12-13" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
+   </div>
+   <div class="mobile" id="mobileProgress"></div>
+   <div class="summary-heading"><h2>핵심 요약</h2><button id="search" class="quiet"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg> 개념 찾기</button></div>
+   <div class="summary-grid"><a class="summary" href="#tab1"><h3><span class="tile color0"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg></span>전체 지도<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>통계분석과 정형 데이터 마이닝의 흐름</p></a>
+<a class="summary" href="#tab2"><h3><span class="tile color1"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-papers"/></svg></span>용어 사전<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>핵심 용어 132개의 뜻과 시험 지문</p></a>
+<a class="summary" href="#tab3"><h3><span class="tile color2"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chart"/></svg></span>핵심 구분<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>분석 목적·자료 유형에 따른 기법 구별</p></a></div>
+   <div class="resources"><h2>출처</h2><p>제3과목 학습노트 · M03-00-01 제3과목 전체지도 용어사전</p></div>
+  </section>
+  <section id="tab1" class="pane" hidden><div class="lesson-heading"><div class="eyebrow">전체 지도와 용어사전 <span>/</span> 제1절</div><h2>전체 지도</h2></div>
+<article class="card" id="c-p1-1"><h3><span class="no">01</span><span class="ct">제3과목을 한 장의 지도처럼 보기</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-learning-layer z-eli5">
+      
+      <h4>제3과목은 ‘형태 읽기 → 판단 → 모델 평가’입니다</h4>
+      <p>데이터의 형태와 분석 출력을 읽고, 전처리·통계적 추론·모형 선택·성과평가로 이어지는 흐름입니다. R은 긴 코드를 쓰는 과목이 아니라 자료구조와 결과표를 읽는 도구로 다룹니다.</p>
+      <div class="z-pipeline">
+        <div class="z-pipe-step"><span class="z-pipe-no">STEP 1</span><strong>형태 읽기</strong><span>자료구조·함수 역할·출력 열을 식별</span></div>
+        <div class="z-pipe-step"><span class="z-pipe-no">STEP 2</span><strong>품질 점검</strong><span>데이터 마트·결측값·이상값 처리</span></div>
+        <div class="z-pipe-step"><span class="z-pipe-no">STEP 3</span><strong>탐색·요약</strong><span>EDA·기술통계·그래프로 분포 확인</span></div>
+        <div class="z-pipe-step"><span class="z-pipe-no">STEP 4</span><strong>추론</strong><span>추정·검정으로 표본의 증거를 평가</span></div>
+        <div class="z-pipe-step"><span class="z-pipe-no">STEP 5</span><strong>모델링</strong><span>회귀·분류·군집·연관으로 패턴 학습</span></div>
+        <div class="z-pipe-step"><span class="z-pipe-no">STEP 6</span><strong>평가·판독</strong><span>출력표·오분류표·ROC·잔차를 해석</span></div>
+      </div>
+    </div></div>
+</article>
+<article class="card" id="c-p1-2"><h3><span class="no">02</span><span class="ct">01 공식 목차의 3대 영역</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section">
+      
+      <div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">제3과목의 세 서랍</span><ul><li><b>① 통계·확률·EDA</b>는 데이터를 이해하는 기초, <b>② 통계분석</b>은 차이·관계·시간을 검정하는 방법입니다.</li><li><b>③ 정형 데이터 마이닝</b>은 예측·분류·군집·연관규칙으로 데이터에서 패턴을 찾습니다.</li><li>문제를 보면 어느 서랍인지 먼저 정하면 후보 기법이 빠르게 줄어듭니다.</li></ul></div>
+        <div class="z-official-grid">
+          <div class="z-official-card"><h4>R 기초와 데이터 마트</h4><ul><li>자료구조·대표 함수 역할</li><li>짧은 호출문·모형 출력 판독</li><li>데이터 마트·결측값·이상값</li></ul></div>
+          <div class="z-official-card"><h4>통계분석</h4><ul><li>기술통계·확률·추정·검정</li><li>회귀·상관·분산분석</li><li>다변량·시계열 분석</li></ul></div>
+          <div class="z-official-card"><h4>정형 데이터 마이닝</h4><ul><li>분류모형과 성과평가</li><li>군집분석</li><li>연관분석</li></ul></div>
+        </div>
+        <div class="z-note z-accent"><strong>범위 재정의:</strong> R 설치·반복문·사용자 정의 함수·긴 코드 작성은 핵심 범위에서 제외합니다. 자료구조, 함수의 목적, <code>summary()</code>·<code>lm()</code>·<code>glm()</code> 출력 판독에 집중합니다.</div>
+      </div>
+    </div></div>
+</article>
+<article class="card" id="c-p1-3"><h3><span class="no">03</span><span class="ct">02 R 범위: 코드를 쓰기보다 출력을 읽는다</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section">
+      
+      <div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">R은 계산기보다 결과표 통역</span><ul><li><b>R</b>은 통계 계산과 그래프를 만드는 프로그래밍 언어입니다.</li><li>시험에서는 긴 코드를 새로 쓰기보다 함수 이름, 회귀계수, p-value, R² 같은 출력의 뜻을 읽는 능력이 중요합니다.</li><li>호출문은 데이터·목적·옵션, 출력은 방향·유의성·모형 전체 순으로 봅니다.</li></ul></div>
+        <div class="z-table-wrap"><div class="table-wrap"><table><thead><tr><th scope="col">등급</th><th scope="col">학습 대상</th><th scope="col">처리 원칙</th></tr></thead><tbody>
+          <tr><td><strong>CORE</strong></td><td>벡터·행렬·리스트·데이터프레임·요인, 결측·이상값</td><td>정의와 구분을 반드시 학습</td></tr>
+          <tr><td><strong>READ</strong></td><td><code>summary()</code>, <code>lm()</code>, <code>glm()</code>, Estimate·p-value·R²·deviance</td><td>짧은 호출문과 출력표를 판독</td></tr>
+          <tr><td><strong>SUPPORT</strong></td><td>formula, 배열, 기본 인덱싱, NA 관련 표현</td><td>접이식 보충 수준</td></tr>
+          <tr><td><strong>EXCLUDE</strong></td><td>설치, 반복문, 사용자 함수, apply 세부 비교, 긴 코드 작성</td><td>핵심 본문·퀴즈에서 제외</td></tr>
+        </tbody></table></div></div>
+        <div class="z-note z-danger"><strong>판별 기준:</strong> 코드의 괄호와 인수를 외우는 문제가 아니라, “무슨 모형인가 → 어느 열을 보는가 → 무엇을 말할 수 있고 없는가”를 묻는 형태로 대비합니다.</div>
+      </div>
+    </div></div>
+</article>
+<article class="card" id="c-p1-4"><h3><span class="no">04</span><span class="ct">03 권장 학습 순서와 01~15 문서 지도</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section">
+      
+      <div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">기초→검정→모형의 계단</span><ul><li>자료형·척도·분포를 먼저 알아야 어떤 검정과 모형을 선택할지 판단할 수 있습니다.</li><li>추정·가설검정 뒤에 t·χ²·ANOVA·회귀를, 마지막에 시계열과 데이터마이닝을 연결합니다.</li><li>모르는 용어가 나오면 그 용어의 앞 단계 문서로 한 칸만 돌아가면 됩니다.</li></ul></div><div class="z-lesson-grid"></div></div>
+    </div></div>
+</article>
+<article class="card" id="c-p1-5"><h3><span class="no">05</span><span class="ct">04 점수 전략과 회독 순서</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section">
+      
+      <div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">넓게 한 번, 별 많은 곳 깊게</span><ul><li>1회독은 전체 구조와 자주 나오는 용어, 2회독은 ★★★ 이상 공식·비교표, 3회독은 오답과 출력 판독에 집중합니다.</li><li>중요도가 높은 항목은 정의뿐 아니라 비슷한 개념과의 차이·선택 조건까지 설명할 수 있어야 합니다.</li><li>낮은 중요도는 핵심 한 줄과 대표 함정부터 확보합니다.</li></ul></div>
+        <div class="z-callout-grid">
+          <div class="z-metric-card"><strong>1회독</strong><span>01→05로 자료 형태·EDA·확률·검정 언어를 먼저 익힙니다.</span></div>
+          <div class="z-metric-card"><strong>2회독</strong><span>06→14에서 검정 선택·출력 판독·모형 목적·평가지표를 연결합니다.</span></div>
+          <div class="z-metric-card"><strong>시험 직전</strong><span>15 압축노트와 오답 용어만 반복합니다.</span></div>
+        </div>
+        <div class="z-note z-danger"><strong>과락 방지보다 득점 과목:</strong> 제3과목은 60점 배점입니다. 다만 공식 계산보다 ‘방향을 뒤집는 선지’가 더 자주 발목을 잡습니다. p-value, 오류, 척도, 분류지표, AR·MA, 지지도·신뢰도·향상도의 방향을 우선 고정하세요.</div>
+      </div>
+    </div></div>
+</article>
+<article class="card" id="c-p1-6"><h3><span class="no">06</span><span class="ct">/expert · 개념 의존관계와 학습 분기</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section z-expert-layer">
+      
+      <div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">막힌 지점을 거꾸로 추적</span><ul><li>검정 선택이 어렵다면 변수 척도와 표본 관계, 출력 해석이 어렵다면 귀무가설과 p-value로 돌아갑니다.</li><li>회귀·PCA·군집은 표준화, 거리, 분산 개념에 의존합니다.</li><li>시계열은 독립성 대신 자기상관과 정상성을 먼저 이해해야 합니다.</li></ul></div>
+        <div class="z-decision-grid">
+          <div class="z-decision-card"><h4>추정·검정을 배우기 전</h4><p>모집단·표본 → 확률분포 → 표본분포 → 신뢰구간 → p-value 순서가 자연스럽습니다.</p></div>
+          <div class="z-decision-card"><h4>회귀를 배우기 전</h4><p>척도 → 산점도 → 공분산·상관 → 잔차 → t·F검정이 연결됩니다.</p></div>
+          <div class="z-decision-card"><h4>분류모형을 배우기 전</h4><p>지도학습 → 데이터 분할 → 과대적합 → 오분류표를 먼저 고정합니다.</p></div>
+          <div class="z-decision-card"><h4>군집·연관을 배우기 전</h4><p>목표변수가 없다는 공통점은 같지만, 군집은 ‘객체 묶기’, 연관은 ‘항목 규칙 찾기’입니다.</p></div>
+        </div>
+      </div>
+    </div></div>
+</article>
+<article class="card" id="c-p1-7"><h3><span class="no">07</span><span class="ct">장별 학습노트</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-grid2"><a class="z-guide" href="./note-03-01-01.html"><b>R 자료구조와 출력 읽기 →</b></a><a class="z-guide" href="./note-03-01-02.html"><b>데이터 마트·결측값·이상값 →</b></a><a class="z-guide" href="./note-03-01-03.html"><b>EDA와 기술통계 →</b></a><a class="z-guide" href="./note-03-01-04.html"><b>표본추출과 확률분포 →</b></a><a class="z-guide" href="./note-03-02-01.html"><b>추정과 가설검정 →</b></a><a class="z-guide" href="./note-03-02-02.html"><b>t검정·카이제곱·비모수검정 →</b></a><a class="z-guide" href="./note-03-02-03.html"><b>분산분석과 상관분석 →</b></a><a class="z-guide" href="./note-03-04.html"><b>회귀분석 →</b></a><a class="z-guide" href="./note-03-02-05.html"><b>다변량분석 →</b></a><a class="z-guide" href="./note-03-02-06.html"><b>시계열분석 →</b></a><a class="z-guide" href="./note-03-03-01.html"><b>데이터 마이닝과 모형 평가 →</b></a><a class="z-guide" href="./note-03-03-02.html"><b>로지스틱 회귀와 의사결정나무 →</b></a><a class="z-guide" href="./note-03-03-03.html"><b>앙상블과 신경망 →</b></a><a class="z-guide" href="./note-03-03-04.html"><b>분류·군집·연관분석 →</b></a><a class="z-guide" href="./note-03-00-02.html"><b>최종 압축과 함정 노트 →</b></a></div></div>
+</article>
+</section>
+<section id="tab2" class="pane" hidden><div class="lesson-heading"><div class="eyebrow">전체 지도와 용어사전 <span>/</span> 제2절</div><h2>용어 사전</h2></div>
+<article class="card" id="c-p2-1"><h3><span class="no">08</span><span class="ct">R</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">R Language / Environment</p><p>통계 계산·분석·시각화를 수행하는 도구. 시험에서는 직접 코딩보다 결과를 읽는 데 쓰인다.</p><p>ADsP에서는 대표 자료구조, 함수의 역할, 짧은 모형 호출문과 출력표 판독을 중심으로 학습한다.</p><div class="z-memory">R 설치·반복문·긴 코드 작성이 제3과목의 중심이라는 설명은 범위를 과도하게 넓힌 것이다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-2"><h3><span class="no">09</span><span class="ct">객체</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Object</p><p>R이 메모리에 저장해 이름으로 다루는 값.</p><p>R에서 값·자료구조·모형 결과를 이름으로 저장해 다루는 단위다.</p><div class="z-memory">객체 생성 문법을 세세히 암기하는 것은 핵심 범위가 아니다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-3"><h3><span class="no">10</span><span class="ct">벡터</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Vector</p><p>같은 종류의 값이 한 줄로 모인 자료.</p><p>동질적 원소로 구성되며 R의 가장 기본적인 1차원 자료구조다.</p><div class="z-memory">숫자와 문자를 섞으면 각 원소의 자료형이 그대로 유지되는 것이 아니라 공통 자료형으로 강제 변환될 수 있다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-4"><h3><span class="no">11</span><span class="ct">행렬</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Matrix</p><p>행과 열이 있는 숫자 표.</p><p>동일한 자료형의 원소를 가진 2차원 자료구조로 행렬 연산에 적합하다.</p><div class="z-memory">열마다 서로 다른 자료형을 보존하려면 행렬보다 데이터프레임이 적합하다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-5"><h3><span class="no">12</span><span class="ct">배열</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Array</p><p>행렬을 3차원 이상으로 확장한 상자.</p><p>동질적 원소를 가진 다차원 자료구조다.</p><div class="z-memory">배열은 반드시 2차원이라는 설명은 틀리다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-6"><h3><span class="no">13</span><span class="ct">리스트</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">List</p><p>서로 다른 종류의 자료를 한 바구니에 담는 구조.</p><p>이질적 객체를 원소로 포함할 수 있으며 [[ ]] 또는 $로 개별 원소를 선택한다.</p><div class="z-memory">리스트 원소는 모두 같은 자료형이어야 한다는 설명은 틀리다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-7"><h3><span class="no">14</span><span class="ct">데이터프레임</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Data Frame</p><p>엑셀 표처럼 열마다 자료형이 달라도 되는 데이터 표.</p><p>열은 벡터이며 열별 자료형이 다를 수 있지만 각 열의 길이는 같아야 한다.</p><div class="z-memory">전체 원소가 하나의 자료형으로 강제되는 행렬과 혼동하지 않는다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-8"><h3><span class="no">15</span><span class="ct">요인</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Factor</p><p>성별·등급처럼 정해진 범주를 표현하는 자료형.</p><p>범주형 변수의 고유값을 수준(level)으로 관리한다.</p><div class="z-memory">요인은 연속형 측정값을 그대로 표현하는 자료형이 아니다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-9"><h3><span class="no">16</span><span class="ct">인덱싱</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Indexing</p><p>필요한 행·열·원소만 골라 꺼내는 방법.</p><p>위치, 이름, 논리값을 사용해 객체의 부분집합을 선택한다.</p><div class="z-memory">R 인덱스는 기본적으로 0이 아니라 1에서 시작한다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-10"><h3><span class="no">17</span><span class="ct">summary()</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Summary Function</p><p>데이터나 모형의 핵심 내용을 한 번에 요약해 보여주는 함수.</p><p>일반 객체에는 요약 통계량을, lm·glm 모형에는 계수·유의성·설명력 등의 요약 출력을 제공한다.</p><div class="z-memory">summary()가 항상 평균만 계산한다고 설명하면 틀리다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-11"><h3><span class="no">18</span><span class="ct">lm()</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Linear Model</p><p>연속형 결과를 설명하는 선형회귀모형을 만드는 대표 함수.</p><p>lm(y ~ x1 + x2, data=df)는 y를 종속변수, x1·x2를 설명변수로 둔 선형모형을 뜻한다.</p><div class="z-memory">함수 인수 순서를 외우기보다 formula에서 왼쪽이 종속변수라는 점을 읽는다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-12"><h3><span class="no">19</span><span class="ct">glm()</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Generalized Linear Model</p><p>결과 형태에 맞는 연결함수를 쓰는 일반화 선형모형 함수.</p><p>family=binomial이면 보통 이진 로지스틱 회귀로 해석한다.</p><div class="z-memory">glm이라는 이름만 보고 항상 연속형 값을 예측한다고 판단하지 않는다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-13"><h3><span class="no">20</span><span class="ct">formula</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Model Formula: y ~ x1 + x2</p><p>무엇을 무엇으로 설명할지 적은 모형의 설계도.</p><p>물결표 왼쪽은 종속변수, 오른쪽은 설명변수다.</p><div class="z-memory">+는 반드시 숫자 덧셈을 뜻하는 것이 아니라 설명변수를 추가한다는 표현이다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-14"><h3><span class="no">21</span><span class="ct">Estimate</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Estimated Coefficient</p><p>모형이 추정한 절편이나 변수 효과의 크기와 방향.</p><p>부호는 영향 방향, 절댓값은 단위당 변화 크기를 나타내지만 유의성은 p-value와 함께 판단한다.</p><div class="z-memory">Estimate가 크다는 이유만으로 통계적으로 유의하다고 단정하지 않는다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-15"><h3><span class="no">22</span><span class="ct">Std. Error</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Standard Error of Estimate</p><p>추정한 계수가 표본마다 얼마나 흔들릴 수 있는지 나타내는 값.</p><p>계수 추정의 불확실성을 나타내며 t값 또는 z값 계산에 사용된다.</p><div class="z-memory">자료 자체의 표준편차와 계수의 표준오차를 같은 값으로 보지 않는다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-16"><h3><span class="no">23</span><span class="ct">t value·z value</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Test Statistic</p><p>추정치가 표준오차에 비해 얼마나 멀리 있는지 나타내는 검정통계량.</p><p>대체로 Estimate/Std. Error 형태이며 절댓값이 클수록 귀무가설에 반하는 증거가 강해진다.</p><div class="z-memory">부호만으로 유의성을 결정하지 않는다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-17"><h3><span class="no">24</span><span class="ct">Pr(&gt;|t|)·Pr(&gt;|z|)</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Coefficient p-value</p><p>각 회귀계수가 0이라는 가설을 판단할 때 보는 p-value 열.</p><p>유의수준보다 작으면 다른 조건을 고정했을 때 해당 계수가 0과 다르다고 판단한다.</p><div class="z-memory">p-value가 작다고 인과관계가 자동으로 증명되는 것은 아니다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-18"><h3><span class="no">25</span><span class="ct">R-squared·Adjusted R-squared</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">R² / Adjusted R²</p><p>모형이 결과의 변동을 얼마나 설명하는지 보여주는 요약값.</p><p>수정 결정계수는 설명변수 수에 대한 벌점을 반영해 다중회귀 모형 비교에 더 적합하다.</p><div class="z-memory">R²가 높다는 이유만으로 모든 회귀 가정과 예측력이 보장되지는 않는다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-19"><h3><span class="no">26</span><span class="ct">F-statistic</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Overall Regression F Test</p><p>설명변수들을 한꺼번에 보았을 때 모형 전체가 의미 있는지 확인하는 값.</p><p>일반적으로 모든 기울기 계수가 0이라는 귀무가설을 검정한다.</p><div class="z-memory">개별 변수 하나의 유의성은 계수표의 t검정과 구분한다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-20"><h3><span class="no">27</span><span class="ct">Null deviance·Residual deviance</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">GLM Deviance</p><p>설명변수 없는 모형과 설명변수를 넣은 모형의 맞지 않는 정도.</p><p>Residual deviance가 Null deviance보다 충분히 감소하면 설명변수 투입으로 적합이 개선되었음을 시사한다.</p><div class="z-memory">deviance는 클수록 무조건 좋은 성능이라는 설명은 반대다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-21"><h3><span class="no">28</span><span class="ct">NA·is.na()·na.omit()</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Missing-value markers and functions</p><p>NA는 비어 있는 값, is.na()는 찾기, na.omit()은 결측 행 제거의 대표 표현.</p><p>함수의 상세 문법보다 결측값 확인과 제거의 역할을 구분한다.</p><div class="z-memory">결측값을 제거하면 항상 편향이 사라진다고 단정하지 않는다.</div><a class="z-more" href="./note-03-01-01.html">R 자료구조와 출력 읽기 →</a></div>
+</article>
+<article class="card" id="c-p2-22"><h3><span class="no">29</span><span class="ct">데이터 마트</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Data Mart, DM</p><p>회사 전체 창고에서 특정 부서가 쓸 물건만 모아 둔 작은 창고.</p><p>데이터 웨어하우스와 사용자 사이에서 특정 주제·부서 중심으로 구성한 소규모 저장소다.</p><div class="z-memory">DM이 전사 전체 범위를 포괄하고 DW가 특정 부서용이라는 설명은 반대다.</div><a class="z-more" href="./note-03-01-02.html">데이터 마트·결측값·이상값 →</a></div>
+</article>
+<article class="card" id="c-p2-23"><h3><span class="no">30</span><span class="ct">요약변수</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Summary Variable</p><p>여러 기록을 합쳐 ‘최근 3개월 구매액’처럼 압축한 변수.</p><p>수집된 정보를 분석 목적에 맞게 종합한 재활용성 높은 변수다.</p><div class="z-memory">특정 분석가의 주관적 규칙으로 새 의미를 만든 파생변수와 구분한다.</div><a class="z-more" href="./note-03-01-02.html">데이터 마트·결측값·이상값 →</a></div>
+</article>
+<article class="card" id="c-p2-24"><h3><span class="no">31</span><span class="ct">파생변수</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Derived Variable</p><p>기존 값으로 새 의미를 계산해 만든 변수.</p><p>분석가가 조건·함수를 적용해 생성하며 논리적 타당성을 확보해야 한다.</p><div class="z-memory">원천 시스템에서 그대로 수집된 변수라는 설명은 틀리다.</div><a class="z-more" href="./note-03-01-02.html">데이터 마트·결측값·이상값 →</a></div>
+</article>
+<article class="card" id="c-p2-25"><h3><span class="no">32</span><span class="ct">EDA</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Exploratory Data Analysis: 탐색적 데이터 분석</p><p>본격 분석 전에 데이터를 이리저리 살펴보는 건강검진.</p><p>그래프와 요약통계로 분포·관계·결측·이상값·패턴을 탐색하는 과정이다.</p><div class="z-memory">EDA의 목적을 모형의 최종 성능 확정으로 설명하면 틀리다.</div><a class="z-more" href="./note-03-01-03.html">EDA와 기술통계 →</a></div>
+</article>
+<article class="card" id="c-p2-26"><h3><span class="no">33</span><span class="ct">결측값</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Missing Value</p><p>관측되어야 할 값이 비어 있는 상태.</p><p>삭제, 단순대치, 모형기반 대치 등을 자료의 결측 메커니즘과 규모에 맞게 선택한다.</p><div class="z-memory">모든 결측값을 0으로 바꾸면 편향이 생길 수 있다.</div><a class="z-more" href="./note-03-01-02.html">데이터 마트·결측값·이상값 →</a></div>
+</article>
+<article class="card" id="c-p2-27"><h3><span class="no">34</span><span class="ct">MCAR·MAR·MNAR</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Missing Completely At Random / At Random / Not At Random</p><p>값이 왜 비었는지를 세 가지 방식으로 구분한 것.</p><p>MCAR은 관측·비관측 값과 무관, MAR은 관측된 다른 변수로 설명, MNAR은 결측될 값 자체와 관련된다.</p><div class="z-memory">MAR이 아무 변수와도 무관한 완전무작위 결측이라는 설명은 MCAR과 뒤바뀐 것이다.</div><a class="z-more" href="./note-03-01-02.html">데이터 마트·결측값·이상값 →</a></div>
+</article>
+<article class="card" id="c-p2-28"><h3><span class="no">35</span><span class="ct">이상값</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Outlier</p><p>다른 값들과 유난히 멀리 떨어진 관측값.</p><p>입력 오류일 수도 있고 중요한 희귀 현상일 수도 있으므로 원인을 확인한 뒤 처리한다.</p><div class="z-memory">이상값은 발견 즉시 무조건 삭제한다는 설명은 위험하다.</div><a class="z-more" href="./note-03-01-02.html">데이터 마트·결측값·이상값 →</a></div>
+</article>
+<article class="card" id="c-p2-29"><h3><span class="no">36</span><span class="ct">IQR</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Interquartile Range: 사분위수 범위</p><p>가운데 50% 데이터가 퍼진 폭.</p><p>IQR=Q3−Q1이며 흔히 Q1−1.5×IQR 미만 또는 Q3+1.5×IQR 초과를 이상값 후보로 본다.</p><div class="z-memory">Box plot의 수염 끝은 항상 실제 최솟값·최댓값이라는 설명은 틀릴 수 있다.</div><a class="z-more" href="./note-03-01-02.html">데이터 마트·결측값·이상값 →</a></div>
+</article>
+<article class="card" id="c-p2-30"><h3><span class="no">37</span><span class="ct">표준화</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Standardization</p><p>서로 다른 단위를 평균 0, 표준편차 1 기준으로 맞추는 것.</p><p>보통 z=(x−평균)/표준편차로 변환해 척도 영향을 줄인다.</p><div class="z-memory">0과 1 사이로 바꾸는 최소-최대 정규화와 구분한다.</div><a class="z-more" href="./note-03-01-03.html">EDA와 기술통계 →</a></div>
+</article>
+<article class="card" id="c-p2-31"><h3><span class="no">38</span><span class="ct">모집단</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Population</p><p>알고 싶은 전체 대상.</p><p>통계적 관심의 모든 개체·관측값의 집합이다.</p><div class="z-memory">실제로 조사한 일부 대상인 표본과 바꾸지 않는다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-32"><h3><span class="no">39</span><span class="ct">표본</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Sample</p><p>전체를 대신해 뽑아 조사한 일부.</p><p>모집단 특성을 추론하기 위해 선택한 부분집합이다.</p><div class="z-memory">표본이 크면 모든 편향이 자동으로 사라지는 것은 아니다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-33"><h3><span class="no">40</span><span class="ct">모수</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Parameter</p><p>모집단의 진짜 평균·분산 같은 값.</p><p>모집단 특성을 나타내는 고정되어 있으나 보통 알 수 없는 값이다.</p><div class="z-memory">표본에서 계산한 값은 통계량이다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-34"><h3><span class="no">41</span><span class="ct">통계량</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Statistic</p><p>표본으로 계산한 평균·분산 같은 값.</p><p>표본의 함수이며 모수를 추정하거나 검정하는 데 사용한다.</p><div class="z-memory">모집단 평균 μ는 통계량이 아니라 모수다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-35"><h3><span class="no">42</span><span class="ct">명목척도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Nominal Scale</p><p>이름만 다른 범주.</p><p>동일·상이만 구분하며 순서가 없다. 예: 혈액형, 지역.</p><div class="z-memory">범주 코드 1·2·3에 산술적 크기 의미를 부여하지 않는다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-36"><h3><span class="no">43</span><span class="ct">서열척도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Ordinal Scale</p><p>순서는 있지만 간격은 정확히 모르는 등급.</p><p>대소 관계는 있으나 등급 간 간격이 동일하다고 볼 수 없다.</p><div class="z-memory">만족도 1~5점의 간격이 반드시 동일하다고 단정하지 않는다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-37"><h3><span class="no">44</span><span class="ct">등간척도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Interval Scale</p><p>간격은 같지만 0이 ‘없음’을 뜻하지 않는 척도.</p><p>차이는 의미 있으나 절대적 0이 없어 비율 비교는 부적절하다. 예: 섭씨온도.</p><div class="z-memory">20℃가 10℃의 두 배로 덥다고 말할 수 없다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-38"><h3><span class="no">45</span><span class="ct">비율척도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Ratio Scale</p><p>간격도 같고 ‘진짜 0’도 있는 척도.</p><p>절대적 0이 존재해 차이와 비율 모두 의미가 있다. 예: 무게, 길이, 매출액.</p><div class="z-memory">네 척도 중 정보량이 가장 적다는 설명은 반대다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-39"><h3><span class="no">46</span><span class="ct">단순무작위추출</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Simple Random Sampling</p><p>모든 대상이 같은 확률로 뽑히게 추첨.</p><p>모집단 각 원소에 동일한 선택 기회를 부여한다.</p><div class="z-memory">번호를 정한 뒤 일정 간격으로 뽑는 것은 계통추출이다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-40"><h3><span class="no">47</span><span class="ct">계통추출</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Systematic Sampling</p><p>첫 대상을 무작위로 정하고 일정 간격마다 뽑는 방법.</p><p>1~k 사이 시작점을 무작위 선택한 뒤 k 간격으로 추출한다.</p><div class="z-memory">모집단을 층으로 나눈 뒤 각 층에서 뽑는 층화추출과 구분한다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-41"><h3><span class="no">48</span><span class="ct">층화추출</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Stratified Sampling</p><p>서로 다른 층을 나누고 각 층에서 골고루 뽑는 방법.</p><p>층 내부는 동질적, 층 간은 이질적으로 구성하고 각 층에서 표본을 추출한다.</p><div class="z-memory">집락추출은 집락 내부가 이질적이고 선택한 집락을 조사한다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-42"><h3><span class="no">49</span><span class="ct">집락추출</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Cluster Sampling</p><p>여러 미니 모집단 중 몇 묶음을 통째로 뽑는 방법.</p><p>모집단을 집락으로 나누고 일부 집락을 선택해 전수 또는 표본 조사한다.</p><div class="z-memory">각 층에서 반드시 표본을 뽑는 층화추출과 다르다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-43"><h3><span class="no">50</span><span class="ct">평균·중앙값·최빈값</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Mean / Median / Mode</p><p>자료의 중심을 서로 다른 방식으로 나타내는 대표값.</p><p>평균은 모든 값의 영향을 받고, 중앙값은 순서의 가운데, 최빈값은 가장 자주 나온 값이다.</p><div class="z-memory">이상값이 많을 때 평균이 항상 가장 견고한 대표값은 아니다.</div><a class="z-more" href="./note-03-01-03.html">EDA와 기술통계 →</a></div>
+</article>
+<article class="card" id="c-p2-44"><h3><span class="no">51</span><span class="ct">분산·표준편차</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Variance / Standard Deviation</p><p>값들이 평균에서 얼마나 퍼졌는지 나타내는 정도.</p><p>분산은 편차 제곱의 평균, 표준편차는 분산의 제곱근으로 원자료와 같은 단위를 가진다.</p><div class="z-memory">표준편차는 음수가 될 수 없다.</div><a class="z-more" href="./note-03-01-03.html">EDA와 기술통계 →</a></div>
+</article>
+<article class="card" id="c-p2-45"><h3><span class="no">52</span><span class="ct">왜도·첨도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Skewness / Kurtosis</p><p>분포의 기울어짐과 꼬리·봉우리 모양을 나타내는 값.</p><p>왜도는 비대칭 방향, 첨도는 꼬리 두께와 뾰족함 정도를 본다.</p><div class="z-memory">양의 왜도는 긴 꼬리가 오른쪽에 있다.</div><a class="z-more" href="./note-03-01-03.html">EDA와 기술통계 →</a></div>
+</article>
+<article class="card" id="c-p2-46"><h3><span class="no">53</span><span class="ct">공분산</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Covariance</p><p>두 변수가 함께 증가·감소하는 방향을 보는 값.</p><p>부호는 관계 방향을 나타내지만 단위와 크기에 영향을 받아 직접 비교가 어렵다.</p><div class="z-memory">공분산 0이 모든 종류의 독립을 항상 보장하지는 않는다.</div><a class="z-more" href="./note-03-02-03.html">분산분석과 상관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-47"><h3><span class="no">54</span><span class="ct">확률</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Probability</p><p>사건이 일어날 가능성을 0~1로 표현한 값.</p><p>표본공간의 사건에 부여되며 0≤P(A)≤1, 전체 사건의 확률은 1이다.</p><div class="z-memory">확률은 음수가 될 수 없다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-48"><h3><span class="no">55</span><span class="ct">조건부확률</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Conditional Probability</p><p>B가 일어났다는 조건 아래 A가 일어날 확률.</p><p>P(A|B)=P(A∩B)/P(B), 단 P(B)&gt;0이다.</p><div class="z-memory">P(A|B)와 P(B|A)는 일반적으로 같지 않다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-49"><h3><span class="no">56</span><span class="ct">독립사건</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Independent Events</p><p>한 사건의 발생이 다른 사건 확률을 바꾸지 않는 관계.</p><p>P(A∩B)=P(A)P(B) 또는 P(A|B)=P(A)이다.</p><div class="z-memory">독립과 배반은 다르며, 확률이 양수인 두 배반사건은 독립이 아니다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-50"><h3><span class="no">57</span><span class="ct">배반사건</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Mutually Exclusive Events</p><p>동시에 일어날 수 없는 두 사건.</p><p>A∩B=∅이므로 P(A∩B)=0이다.</p><div class="z-memory">배반이면 반드시 독립이라는 설명은 틀리다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-51"><h3><span class="no">58</span><span class="ct">베이즈 정리</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Bayes&#x27; Theorem</p><p>새 증거가 들어왔을 때 기존 믿음을 업데이트하는 공식.</p><p>사전확률과 우도를 결합해 사후확률을 계산한다.</p><div class="z-memory">조건부확률의 방향을 뒤집을 때 단순히 분자·분모만 바꾸는 것이 아니다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-52"><h3><span class="no">59</span><span class="ct">기대값</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Expected Value</p><p>확률을 가중치로 둔 장기 평균.</p><p>이산형에서는 각 값×확률의 합으로 계산한다.</p><div class="z-memory">가능한 결과 중 가장 자주 나오는 값과 항상 같지 않다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-53"><h3><span class="no">60</span><span class="ct">이항분포</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Binomial Distribution</p><p>같은 성공확률의 성공·실패 실험을 n번 했을 때 성공 횟수 분포.</p><p>독립 베르누이 시행, 고정된 n과 p를 전제로 한다.</p><div class="z-memory">시간·공간에서 사건 발생 횟수를 다루는 포아송분포와 구분한다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-54"><h3><span class="no">61</span><span class="ct">정규분포</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Normal Distribution</p><p>평균을 중심으로 좌우가 대칭인 종 모양 분포.</p><p>평균 μ와 분산 σ²로 결정되며 평균·중앙값·최빈값이 같다.</p><div class="z-memory">모든 현실 데이터가 정규분포를 따른다는 설명은 틀리다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-55"><h3><span class="no">62</span><span class="ct">표준정규분포</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Standard Normal Distribution</p><p>평균 0, 표준편차 1로 맞춘 정규분포.</p><p>z-점수로 다른 정규분포 값을 공통 기준에서 비교한다.</p><div class="z-memory">평균 1, 분산 0인 분포가 아니다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-56"><h3><span class="no">63</span><span class="ct">t분포</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Student&#x27;s t Distribution</p><p>표본이 작고 모집단 표준편차를 모를 때 평균을 다루는 분포.</p><p>자유도에 따라 모양이 달라지고 자유도가 커지면 정규분포에 가까워진다.</p><div class="z-memory">두 집단 분산 비교의 기본 분포는 F분포다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-57"><h3><span class="no">64</span><span class="ct">카이제곱분포</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Chi-square Distribution</p><p>빈도 차이와 분산 검정에서 자주 쓰는 오른쪽으로 긴 분포.</p><p>범주형 자료의 적합도·독립성·동질성 검정과 모분산 검정에 사용한다.</p><div class="z-memory">두 평균의 차이를 직접 검정하는 분포로 설명하면 틀리다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-58"><h3><span class="no">65</span><span class="ct">F분포</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">F Distribution</p><p>두 분산의 비율을 보는 분포.</p><p>분산 비교와 분산분석(ANOVA), 회귀모형 전체 유의성 검정에 사용한다.</p><div class="z-memory">회귀계수 하나의 유의성은 보통 t-검정을 본다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-59"><h3><span class="no">66</span><span class="ct">중심극한정리</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Central Limit Theorem</p><p>표본을 많이 뽑아 평균을 모으면 원자료 모양과 달라도 종 모양에 가까워지는 현상.</p><p>일정 조건에서 표본평균의 분포가 표본크기 증가에 따라 정규분포에 근사한다.</p><div class="z-memory">원래 모집단 자체가 정규분포로 바뀐다는 뜻은 아니다.</div><a class="z-more" href="./note-03-01-04.html">표본추출과 확률분포 →</a></div>
+</article>
+<article class="card" id="c-p2-60"><h3><span class="no">67</span><span class="ct">점추정</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Point Estimation</p><p>모수를 하나의 숫자로 찍어 추정.</p><p>표본통계량 하나로 모수의 값을 추정한다.</p><div class="z-memory">추정의 불확실성 범위를 함께 제시하는 것은 구간추정이다.</div><a class="z-more" href="./note-03-02-01.html">추정과 가설검정 →</a></div>
+</article>
+<article class="card" id="c-p2-61"><h3><span class="no">68</span><span class="ct">구간추정</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Interval Estimation</p><p>모수가 있을 법한 범위를 제시.</p><p>신뢰수준을 정하고 모수가 포함될 것으로 기대되는 구간을 계산한다.</p><div class="z-memory">95% 신뢰구간을 계산한 뒤 고정된 모수가 그 구간 안에 있을 확률이 95%라고 단순 해석하는 것은 엄밀히 부정확하다.</div><a class="z-more" href="./note-03-02-01.html">추정과 가설검정 →</a></div>
+</article>
+<article class="card" id="c-p2-62"><h3><span class="no">69</span><span class="ct">신뢰수준·신뢰구간</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Confidence Level / Confidence Interval</p><p>같은 방법을 반복했을 때 구간이 참값을 잡아내는 장기 성공률과 그 범위.</p><p>신뢰수준이 높아지면 다른 조건이 같을 때 구간은 넓어진다.</p><div class="z-memory">표본크기가 커지면 신뢰구간은 보통 좁아진다.</div><a class="z-more" href="./note-03-02-01.html">추정과 가설검정 →</a></div>
+</article>
+<article class="card" id="c-p2-63"><h3><span class="no">70</span><span class="ct">귀무가설</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Null Hypothesis, H₀</p><p>일단 차이·효과가 없다고 놓는 기본 가설.</p><p>검정의 출발점이며 표본 증거가 충분할 때 기각한다.</p><div class="z-memory">검정 결과가 유의하지 않다고 귀무가설이 참임을 증명한 것은 아니다.</div><a class="z-more" href="./note-03-02-01.html">추정과 가설검정 →</a></div>
+</article>
+<article class="card" id="c-p2-64"><h3><span class="no">71</span><span class="ct">대립가설</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Alternative Hypothesis, H₁</p><p>차이·효과가 있다고 주장하는 가설.</p><p>귀무가설과 대립하며 단측 또는 양측으로 설정할 수 있다.</p><div class="z-memory">표본을 본 뒤 유리한 방향으로 임의 변경하면 검정 오류가 커진다.</div><a class="z-more" href="./note-03-02-01.html">추정과 가설검정 →</a></div>
+</article>
+<article class="card" id="c-p2-65"><h3><span class="no">72</span><span class="ct">유의수준</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Significance Level, α</p><p>귀무가설을 잘못 기각할 위험을 어디까지 허용할지 정한 기준선.</p><p>제1종 오류를 허용하는 최대 확률로 흔히 0.05를 사용한다.</p><div class="z-memory">p-value가 유의수준보다 작을 때 귀무가설을 기각한다.</div><a class="z-more" href="./note-03-02-01.html">추정과 가설검정 →</a></div>
+</article>
+<article class="card" id="c-p2-66"><h3><span class="no">73</span><span class="ct">p-value</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Probability Value</p><p>귀무가설이 맞다고 할 때 지금처럼 극단적인 결과가 나올 가능성.</p><p>p-value≤α이면 통계적으로 유의하다고 보고 H₀를 기각한다.</p><div class="z-memory">p-value는 귀무가설이 참일 확률이 아니다.</div><a class="z-more" href="./note-03-02-01.html">추정과 가설검정 →</a></div>
+</article>
+<article class="card" id="c-p2-67"><h3><span class="no">74</span><span class="ct">제1종 오류</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Type I Error</p><p>실제로 차이가 없는데 있다고 오판하는 오류.</p><p>H₀가 참인데 기각하는 오류이며 확률은 α와 관련된다.</p><div class="z-memory">H₀가 거짓인데 기각하지 않는 오류는 제2종 오류다.</div><a class="z-more" href="./note-03-02-01.html">추정과 가설검정 →</a></div>
+</article>
+<article class="card" id="c-p2-68"><h3><span class="no">75</span><span class="ct">제2종 오류</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Type II Error</p><p>실제로 차이가 있는데 없다고 놓치는 오류.</p><p>H₀가 거짓인데 기각하지 못하는 오류이며 확률을 β로 표시한다.</p><div class="z-memory">유의수준을 무작정 낮추면 β가 커질 수 있다.</div><a class="z-more" href="./note-03-02-01.html">추정과 가설검정 →</a></div>
+</article>
+<article class="card" id="c-p2-69"><h3><span class="no">76</span><span class="ct">검정력</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Statistical Power</p><p>실제 효과가 있을 때 그것을 제대로 발견할 능력.</p><p>검정력=1−β이며 표본크기·효과크기 증가 등으로 높아질 수 있다.</p><div class="z-memory">검정력은 1−α가 아니다.</div><a class="z-more" href="./note-03-02-01.html">추정과 가설검정 →</a></div>
+</article>
+<article class="card" id="c-p2-70"><h3><span class="no">77</span><span class="ct">모수검정</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Parametric Test</p><p>분포와 모수에 대한 가정을 두고 하는 검정.</p><p>정규성 등 모집단 분포 가정 아래 평균·분산 같은 모수를 활용한다.</p><div class="z-memory">자료가 순서뿐이고 표본이 매우 작을 때는 비모수 검정을 고려한다.</div><a class="z-more" href="./note-03-02-02.html">t검정·카이제곱·비모수검정 →</a></div>
+</article>
+<article class="card" id="c-p2-71"><h3><span class="no">78</span><span class="ct">비모수검정</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Nonparametric Test</p><p>분포 가정을 덜 하고 순위·부호를 이용하는 검정.</p><p>서열자료, 소표본, 정규성 위반 시 활용하며 윌콕슨·만-휘트니·런 검정 등이 있다.</p><div class="z-memory">비모수 검정은 데이터가 전혀 필요 없다는 뜻이 아니다.</div><a class="z-more" href="./note-03-02-02.html">t검정·카이제곱·비모수검정 →</a></div>
+</article>
+<article class="card" id="c-p2-72"><h3><span class="no">79</span><span class="ct">독립표본 t-검정</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Independent Samples t-test</p><p>서로 다른 두 집단의 평균을 비교.</p><p>두 독립 집단의 평균 차이를 검정한다.</p><div class="z-memory">같은 사람의 전후 점수는 대응표본 t-검정이 적절하다.</div><a class="z-more" href="./note-03-02-02.html">t검정·카이제곱·비모수검정 →</a></div>
+</article>
+<article class="card" id="c-p2-73"><h3><span class="no">80</span><span class="ct">대응표본 t-검정</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Paired t-test</p><p>같은 대상의 전후 변화 평균을 비교.</p><p>짝지어진 관측값의 차이 평균이 0인지 검정한다.</p><div class="z-memory">전후 자료를 독립표본으로 처리하면 짝 정보가 사라진다.</div><a class="z-more" href="./note-03-02-02.html">t검정·카이제곱·비모수검정 →</a></div>
+</article>
+<article class="card" id="c-p2-74"><h3><span class="no">81</span><span class="ct">카이제곱검정</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Chi-square Test</p><p>범주별 실제 빈도와 기대 빈도의 차이를 확인.</p><p>적합도·독립성·동질성 검정에 사용한다.</p><div class="z-memory">연속형 변수 두 개의 선형관계를 측정하는 검정이 아니다.</div><a class="z-more" href="./note-03-02-02.html">t검정·카이제곱·비모수검정 →</a></div>
+</article>
+<article class="card" id="c-p2-75"><h3><span class="no">82</span><span class="ct">분산분석</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">ANOVA: Analysis of Variance</p><p>세 집단 이상 평균이 모두 같은지 한 번에 비교.</p><p>집단 간 변동과 집단 내 변동의 비율인 F통계량으로 평균 차이를 검정한다.</p><div class="z-memory">유의하다고 어느 집단끼리 다른지 바로 알 수 없어 사후검정이 필요할 수 있다.</div><a class="z-more" href="./note-03-02-03.html">분산분석과 상관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-76"><h3><span class="no">83</span><span class="ct">사후검정</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Post-hoc Test</p><p>ANOVA 뒤에 어떤 집단끼리 차이 나는지 찾는 추가 비교.</p><p>다중비교 오류를 통제하며 Tukey 등 방법을 사용한다.</p><div class="z-memory">ANOVA가 유의하지 않은데 무조건 사후검정을 수행하는 것이 원칙은 아니다.</div><a class="z-more" href="./note-03-02-03.html">분산분석과 상관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-77"><h3><span class="no">84</span><span class="ct">피어슨 상관</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Pearson Correlation</p><p>두 연속형 변수가 직선처럼 함께 움직이는 정도.</p><p>등간척도 이상, 선형관계, 정규성 가정에서 상관계수 r을 사용한다.</p><div class="z-memory">상관이 높다고 인과관계가 증명되는 것은 아니다.</div><a class="z-more" href="./note-03-02-03.html">분산분석과 상관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-78"><h3><span class="no">85</span><span class="ct">스피어만 상관</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Spearman Rank Correlation</p><p>값의 순위를 이용해 함께 오르내리는 정도를 측정.</p><p>서열척도 또는 비정규·단조 관계에 쓰는 비모수적 순위상관이다.</p><div class="z-memory">반드시 선형관계만 측정하는 방법은 아니다.</div><a class="z-more" href="./note-03-02-03.html">분산분석과 상관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-79"><h3><span class="no">86</span><span class="ct">회귀분석</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Regression Analysis</p><p>입력값이 변할 때 결과값이 얼마나 달라지는지 식으로 설명·예측.</p><p>하나 이상의 독립변수가 연속형 종속변수에 미치는 영향을 추정한다.</p><div class="z-memory">종속변수가 범주형이면 일반 선형회귀보다 로지스틱 회귀 등을 고려한다.</div><a class="z-more" href="./note-03-04.html">회귀분석 →</a></div>
+</article>
+<article class="card" id="c-p2-80"><h3><span class="no">87</span><span class="ct">회귀계수</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Regression Coefficient</p><p>다른 조건이 같을 때 x가 1 증가하면 y가 얼마나 변하는지 나타내는 값.</p><p>계수의 부호는 방향, 절댓값은 단위 변화량을 나타내며 t-검정으로 유의성을 본다.</p><div class="z-memory">단위가 다른 변수의 계수 크기를 그대로 비교하면 부적절할 수 있다.</div><a class="z-more" href="./note-03-04.html">회귀분석 →</a></div>
+</article>
+<article class="card" id="c-p2-81"><h3><span class="no">88</span><span class="ct">잔차</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Residual</p><p>실제값에서 모델 예측값을 뺀 남은 오차.</p><p>잔차를 이용해 선형성·정규성·등분산성·독립성 등을 진단한다.</p><div class="z-memory">잔차와 오차항은 계산 가능 여부에서 엄밀히 구분된다.</div><a class="z-more" href="./note-03-04.html">회귀분석 →</a></div>
+</article>
+<article class="card" id="c-p2-82"><h3><span class="no">89</span><span class="ct">결정계수</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">R²: Coefficient of Determination</p><p>전체 변동 중 모델이 설명한 비율.</p><p>0~1 범위에서 모형 설명력을 나타내며 단순회귀에서는 상관계수 제곱과 같다.</p><div class="z-memory">독립변수를 늘리면 R²가 감소하지 않으므로 변수 수가 다른 모형 비교에는 수정 R²가 유용하다.</div><a class="z-more" href="./note-03-04.html">회귀분석 →</a></div>
+</article>
+<article class="card" id="c-p2-83"><h3><span class="no">90</span><span class="ct">수정 결정계수</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Adjusted R²</p><p>쓸모없는 변수를 넣은 대가를 반영한 설명력.</p><p>표본크기와 독립변수 수를 고려해 R²를 보정한다.</p><div class="z-memory">변수를 추가하면 항상 증가하는 값은 아니다.</div><a class="z-more" href="./note-03-04.html">회귀분석 →</a></div>
+</article>
+<article class="card" id="c-p2-84"><h3><span class="no">91</span><span class="ct">다중공선성</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Multicollinearity</p><p>설명변수끼리 너무 비슷해 각자의 영향 분리가 어려운 상태.</p><p>회귀계수 추정의 불안정성과 표준오차 증가를 유발하며 VIF로 진단한다.</p><div class="z-memory">종속변수와 독립변수의 높은 상관 자체를 다중공선성이라 하지 않는다.</div><a class="z-more" href="./note-03-04.html">회귀분석 →</a></div>
+</article>
+<article class="card" id="c-p2-85"><h3><span class="no">92</span><span class="ct">VIF</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Variance Inflation Factor: 분산팽창요인</p><p>한 설명변수가 다른 설명변수와 얼마나 겹치는지 보여 주는 경고등.</p><p>일반적으로 값이 클수록 다중공선성 우려가 크며 10 이상을 심각 기준으로 자주 제시한다.</p><div class="z-memory">VIF가 작을수록 다중공선성이 심하다는 설명은 반대다.</div><a class="z-more" href="./note-03-04.html">회귀분석 →</a></div>
+</article>
+<article class="card" id="c-p2-86"><h3><span class="no">93</span><span class="ct">주성분분석</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">PCA: Principal Component Analysis</p><p>서로 겹치는 여러 변수를 정보 손실을 줄이며 몇 개 축으로 압축.</p><p>상관된 변수의 선형결합으로 서로 직교하는 주성분을 만들고 분산을 최대화한다.</p><div class="z-memory">지도학습으로 목표변수 예측을 최우선하는 기법이라고 단정하면 틀리다.</div><a class="z-more" href="./note-03-02-05.html">다변량분석 →</a></div>
+</article>
+<article class="card" id="c-p2-87"><h3><span class="no">94</span><span class="ct">요인분석</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Factor Analysis</p><p>여러 관측변수 뒤에 숨어 있는 공통 원인을 찾는 방법.</p><p>변수 간 상관을 설명하는 잠재요인을 추출한다.</p><div class="z-memory">개체를 묶는 군집분석과 변수의 잠재구조를 찾는 요인분석을 혼동하지 않는다.</div><a class="z-more" href="./note-03-02-05.html">다변량분석 →</a></div>
+</article>
+<article class="card" id="c-p2-88"><h3><span class="no">95</span><span class="ct">다차원척도법</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">MDS: Multidimensional Scaling</p><p>개체 사이 거리 정보를 2차원 지도에 배치.</p><p>유사성·비유사성 행렬을 저차원 공간에 표현하며 STRESS로 적합도를 본다.</p><div class="z-memory">변수 자체를 주성분으로 축약하는 PCA와 목적이 다르다.</div><a class="z-more" href="./note-03-02-05.html">다변량분석 →</a></div>
+</article>
+<article class="card" id="c-p2-89"><h3><span class="no">96</span><span class="ct">시계열</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Time Series</p><p>시간 순서대로 기록된 데이터.</p><p>추세·계절·순환·불규칙 요인을 파악하고 미래를 예측한다.</p><div class="z-memory">시간 순서를 섞어도 동일한 분석이라는 설명은 틀리다.</div><a class="z-more" href="./note-03-02-06.html">시계열분석 →</a></div>
+</article>
+<article class="card" id="c-p2-90"><h3><span class="no">97</span><span class="ct">정상성</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Stationarity</p><p>시간이 지나도 평균·흔들림·관계가 크게 바뀌지 않는 상태.</p><p>평균과 분산이 일정하고 공분산이 시점 자체가 아니라 시차에 의존하는 성질이다.</p><div class="z-memory">추세가 뚜렷한 원시 시계열은 대개 비정상이다.</div><a class="z-more" href="./note-03-02-06.html">시계열분석 →</a></div>
+</article>
+<article class="card" id="c-p2-91"><h3><span class="no">98</span><span class="ct">차분</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Differencing</p><p>현재값에서 이전값을 빼 추세를 줄이는 방법.</p><p>평균이 일정하지 않은 시계열을 정상화하는 대표 방법이다.</p><div class="z-memory">분산이 일정하지 않을 때는 로그 등 변환을 우선 고려할 수 있다.</div><a class="z-more" href="./note-03-02-06.html">시계열분석 →</a></div>
+</article>
+<article class="card" id="c-p2-92"><h3><span class="no">99</span><span class="ct">ACF</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Autocorrelation Function: 자기상관함수</p><p>현재값과 과거값이 시차별로 얼마나 닮았는지 보는 그래프.</p><p>MA(q)는 ACF가 q시차 후 절단되고 PACF가 점진적으로 감소하는 전형적 패턴을 보인다.</p><div class="z-memory">AR와 MA의 절단 패턴을 뒤집지 않는다.</div><a class="z-more" href="./note-03-02-06.html">시계열분석 →</a></div>
+</article>
+<article class="card" id="c-p2-93"><h3><span class="no">100</span><span class="ct">PACF</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Partial Autocorrelation Function: 편자기상관함수</p><p>중간 시차 영향을 제거하고 특정 시차와 직접 관계만 보는 값.</p><p>AR(p)는 PACF가 p시차 후 절단되고 ACF가 점진적으로 감소하는 전형적 패턴을 보인다.</p><div class="z-memory">PACF가 q에서 절단되면 무조건 MA(q)라는 설명은 반대다.</div><a class="z-more" href="./note-03-02-06.html">시계열분석 →</a></div>
+</article>
+<article class="card" id="c-p2-94"><h3><span class="no">101</span><span class="ct">AR·MA·ARIMA</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Autoregressive / Moving Average / Integrated ARMA</p><p>과거 값, 과거 충격, 차분을 조합해 미래를 예측하는 모형.</p><p>ARIMA(p,d,q)에서 p는 AR 차수, d는 차분 횟수, q는 MA 차수다.</p><div class="z-memory">d는 이동평균 차수를 뜻하지 않는다.</div><a class="z-more" href="./note-03-02-06.html">시계열분석 →</a></div>
+</article>
+<article class="card" id="c-p2-95"><h3><span class="no">102</span><span class="ct">데이터 마이닝</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Data Mining</p><p>큰 데이터에서 숨은 패턴과 규칙을 찾아 쓰는 과정.</p><p>분류·예측·군집·연관 등 알고리즘으로 유용한 지식을 추출한다.</p><div class="z-memory">가설 검증만을 목적으로 하는 전통 통계분석과 완전히 동일하다고 보지 않는다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-96"><h3><span class="no">103</span><span class="ct">지도학습</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Supervised Learning</p><p>정답이 붙은 예시로 배우는 학습.</p><p>목표변수 라벨을 이용하며 분류와 회귀가 대표적이다.</p><div class="z-memory">군집분석과 연관분석은 일반적으로 비지도학습이다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-97"><h3><span class="no">104</span><span class="ct">비지도학습</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Unsupervised Learning</p><p>정답 없이 데이터 구조를 스스로 찾는 학습.</p><p>군집·연관·차원축소 등이 대표적이다.</p><div class="z-memory">목표변수의 정확한 값을 예측하는 분류를 비지도학습으로 설명하면 틀리다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-98"><h3><span class="no">105</span><span class="ct">분류·예측</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Classification / Prediction</p><p>분류는 범주, 예측은 연속값을 맞히는 문제.</p><p>분류 목표는 등급·여부 같은 범주형, 수치예측 목표는 매출·가격 같은 연속형이다.</p><div class="z-memory">아파트 가격 예측을 범주 분류로 설명하면 보통 틀리다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-99"><h3><span class="no">106</span><span class="ct">학습·검증·시험 데이터</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Train / Validation / Test Data</p><p>공부용·튜닝용·최종시험용 데이터.</p><p>학습은 모형 적합, 검증은 모형·하이퍼파라미터 선택, 시험은 최종 일반화 성능 평가에 사용한다.</p><div class="z-memory">시험 데이터를 반복 튜닝에 쓰면 성능이 낙관적으로 편향된다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-100"><h3><span class="no">107</span><span class="ct">과대적합</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Overfitting</p><p>연습문제 답까지 외워 새 문제에 약한 상태.</p><p>학습 성능은 높지만 새로운 데이터 성능이 낮으며 가지치기·규제·교차검증 등으로 완화한다.</p><div class="z-memory">모형이 너무 단순해 패턴을 못 잡는 것은 과소적합이다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-101"><h3><span class="no">108</span><span class="ct">과소적합</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Underfitting</p><p>모형이 너무 단순해 학습 데이터조차 잘 설명하지 못하는 상태.</p><p>편향이 크며 모형 복잡도나 유용한 변수를 늘리는 방안을 검토한다.</p><div class="z-memory">학습 오차가 매우 낮고 검증 오차가 높은 전형적 상태는 과대적합이다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-102"><h3><span class="no">109</span><span class="ct">교차검증</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Cross Validation</p><p>데이터를 여러 번 나눠 훈련과 검증 역할을 바꿔 보는 방법.</p><p>표본이 제한될 때 일반화 성능을 안정적으로 추정하고 모형을 선택한다.</p><div class="z-memory">최종 시험 데이터까지 교차검증에 반복 사용하지 않는다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-103"><h3><span class="no">110</span><span class="ct">오분류표</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Confusion Matrix</p><p>실제 정답과 모델 예측을 네 칸으로 정리한 표.</p><p>TP·TN·FP·FN으로 정확도·정밀도·재현율·특이도 등을 계산한다.</p><div class="z-memory">Positive가 항상 좋은 결과라는 뜻은 아니며 문제에서 양성 정의를 확인한다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-104"><h3><span class="no">111</span><span class="ct">정확도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Accuracy</p><p>전체 중 맞힌 비율.</p><p>(TP+TN)/(TP+TN+FP+FN)이다.</p><div class="z-memory">불균형 데이터에서는 높은 정확도만으로 좋은 모형이라 판단하기 어렵다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-105"><h3><span class="no">112</span><span class="ct">정밀도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Precision</p><p>양성이라고 예측한 것 중 진짜 양성 비율.</p><p>TP/(TP+FP)이며 거짓 양성 비용이 클 때 중요하다.</p><div class="z-memory">실제 양성 중 잡아낸 비율은 재현율이다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-106"><h3><span class="no">113</span><span class="ct">재현율·민감도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Recall / Sensitivity</p><p>실제 양성 중 모델이 찾아낸 비율.</p><p>TP/(TP+FN)이며 놓침 비용이 클 때 중요하다.</p><div class="z-memory">TP/(TP+FP)와 뒤바꾸지 않는다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-107"><h3><span class="no">114</span><span class="ct">특이도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Specificity</p><p>실제 음성 중 모델이 음성으로 잘 걸러낸 비율.</p><p>TN/(TN+FP)이다.</p><div class="z-memory">ROC의 가로축은 보통 1−특이도인 FPR이다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-108"><h3><span class="no">115</span><span class="ct">F1 점수</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">F1 Score</p><p>정밀도와 재현율을 균형 있게 합친 점수.</p><p>2×(Precision×Recall)/(Precision+Recall)의 조화평균이다.</p><div class="z-memory">단순 산술평균이 아니다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-109"><h3><span class="no">116</span><span class="ct">ROC·AUC</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Receiver Operating Characteristic / Area Under Curve</p><p>분류 기준값을 바꿀 때 민감도와 거짓 양성률의 균형을 보는 곡선과 면적.</p><p>ROC는 TPR 대 FPR, AUC가 클수록 전반적 구분 능력이 좋다.</p><div class="z-memory">AUC는 특정 한 임계값에서의 정확도와 동일하지 않다.</div><a class="z-more" href="./note-03-03-01.html">데이터 마이닝과 모형 평가 →</a></div>
+</article>
+<article class="card" id="c-p2-110"><h3><span class="no">117</span><span class="ct">로지스틱 회귀</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Logistic Regression</p><p>사건이 일어날 확률을 0~1 사이로 예측해 범주를 나누는 모형.</p><p>범주형 종속변수에 대해 로짓을 선형결합으로 모델링하고 임계값으로 분류한다.</p><div class="z-memory">이름에 회귀가 있어도 대표적 분류모형으로 사용된다.</div><a class="z-more" href="./note-03-03-02.html">로지스틱 회귀와 의사결정나무 →</a></div>
+</article>
+<article class="card" id="c-p2-111"><h3><span class="no">118</span><span class="ct">오즈·오즈비</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Odds / Odds Ratio</p><p>성공확률을 실패확률과 비교한 비와 두 조건의 오즈 비교.</p><p>Odds=p/(1−p), exp(β)는 다른 조건이 같을 때 설명변수 1단위 증가에 따른 오즈 배수다.</p><div class="z-memory">오즈와 확률 p를 같은 값으로 해석하지 않는다.</div><a class="z-more" href="./note-03-03-02.html">로지스틱 회귀와 의사결정나무 →</a></div>
+</article>
+<article class="card" id="c-p2-112"><h3><span class="no">119</span><span class="ct">로짓</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Logit</p><p>0~1 확률을 음의 무한대~양의 무한대 값으로 바꾸는 변환.</p><p>log[p/(1−p)]이며 로지스틱 회귀의 선형 예측식과 연결된다.</p><div class="z-memory">log(p)만을 로짓이라 하지 않는다.</div><a class="z-more" href="./note-03-03-02.html">로지스틱 회귀와 의사결정나무 →</a></div>
+</article>
+<article class="card" id="c-p2-113"><h3><span class="no">120</span><span class="ct">의사결정나무</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Decision Tree</p><p>예·아니오 질문을 이어 붙여 결과를 정하는 나무형 모형.</p><p>분할 규칙이 해석하기 쉽고 분류·회귀에 모두 사용되지만 과대적합에 주의한다.</p><div class="z-memory">항상 선형관계만 표현하는 모형이 아니다.</div><a class="z-more" href="./note-03-03-02.html">로지스틱 회귀와 의사결정나무 →</a></div>
+</article>
+<article class="card" id="c-p2-114"><h3><span class="no">121</span><span class="ct">가지치기</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Pruning</p><p>너무 복잡하게 자란 나무의 불필요한 가지를 잘라내는 것.</p><p>복잡도를 줄여 과대적합을 완화하고 일반화 성능을 높인다.</p><div class="z-memory">나무를 더 깊게 만들어 학습 오차만 줄이는 과정이 아니다.</div><a class="z-more" href="./note-03-03-02.html">로지스틱 회귀와 의사결정나무 →</a></div>
+</article>
+<article class="card" id="c-p2-115"><h3><span class="no">122</span><span class="ct">지니지수·엔트로피</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Gini Index / Entropy</p><p>노드 안에 범주가 얼마나 섞였는지 나타내는 불순도.</p><p>값이 작을수록 더 순수한 노드이며 CART는 주로 지니, C4.5·C5.0은 엔트로피 계열을 사용한다.</p><div class="z-memory">불순도 값이 클수록 노드가 순수하다는 설명은 반대다.</div><a class="z-more" href="./note-03-03-02.html">로지스틱 회귀와 의사결정나무 →</a></div>
+</article>
+<article class="card" id="c-p2-116"><h3><span class="no">123</span><span class="ct">배깅</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Bagging: Bootstrap Aggregating</p><p>복원추출한 여러 학습세트로 모델을 만들고 결과를 평균·투표.</p><p>분산을 줄이고 불안정한 모형의 예측을 안정화한다.</p><div class="z-memory">이전 모델의 오답에 가중치를 더 주는 방식은 부스팅이다.</div><a class="z-more" href="./note-03-03-03.html">앙상블과 신경망 →</a></div>
+</article>
+<article class="card" id="c-p2-117"><h3><span class="no">124</span><span class="ct">부스팅</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Boosting</p><p>앞 모델이 틀린 문제에 더 집중하며 약한 모델을 순차 결합.</p><p>약한 학습기를 단계적으로 결합해 강한 예측기를 만든다.</p><div class="z-memory">각 모델을 완전히 독립·병렬로 만들고 단순 평균하는 배깅과 구분한다.</div><a class="z-more" href="./note-03-03-03.html">앙상블과 신경망 →</a></div>
+</article>
+<article class="card" id="c-p2-118"><h3><span class="no">125</span><span class="ct">랜덤 포레스트</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Random Forest</p><p>데이터와 변수를 무작위로 뽑아 만든 여러 나무의 숲.</p><p>배깅에 변수 무작위 선택을 결합해 나무 간 상관을 줄이고 예측력을 높인다.</p><div class="z-memory">단일 나무보다 해석이 항상 더 쉽다는 설명은 틀리다.</div><a class="z-more" href="./note-03-03-03.html">앙상블과 신경망 →</a></div>
+</article>
+<article class="card" id="c-p2-119"><h3><span class="no">126</span><span class="ct">인공신경망</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Artificial Neural Network</p><p>입력 신호에 가중치를 주고 여러 층을 거쳐 패턴을 학습하는 모형.</p><p>입력층·은닉층·출력층과 활성화함수, 가중치 학습으로 비선형 관계를 모델링한다.</p><div class="z-memory">은닉층과 노드가 많을수록 무조건 좋은 것은 아니며 과대적합 위험이 있다.</div><a class="z-more" href="./note-03-03-03.html">앙상블과 신경망 →</a></div>
+</article>
+<article class="card" id="c-p2-120"><h3><span class="no">127</span><span class="ct">역전파</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Backpropagation</p><p>출력 오차를 뒤에서 앞으로 전달해 가중치를 고치는 학습법.</p><p>손실함수의 기울기를 이용해 각 연결 가중치를 반복 갱신한다.</p><div class="z-memory">데이터를 군집 중심으로 재할당하는 K-means 절차와 다르다.</div><a class="z-more" href="./note-03-03-03.html">앙상블과 신경망 →</a></div>
+</article>
+<article class="card" id="c-p2-121"><h3><span class="no">128</span><span class="ct">나이브 베이즈</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Naive Bayes</p><p>특성들이 서로 독립이라고 단순 가정하고 베이즈 정리로 분류.</p><p>조건부 독립 가정 아래 사후확률이 가장 큰 클래스를 선택한다.</p><div class="z-memory">특성 간 상관이 현실에 존재하면 알고리즘을 사용할 수 없다는 뜻은 아니다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-122"><h3><span class="no">129</span><span class="ct">KNN</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">K-Nearest Neighbors</p><p>새 데이터 주변의 가장 가까운 k개 이웃을 보고 정답을 결정.</p><p>거리 기반 비모수 지도학습이며 척도 표준화와 k 선택이 중요하다.</p><div class="z-memory">k가 지나치게 작으면 과대적합, 지나치게 크면 과소적합 가능성이 있다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-123"><h3><span class="no">130</span><span class="ct">SVM</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Support Vector Machine</p><p>두 집단 사이에 가장 넓은 안전거리를 가진 경계선을 찾는 모형.</p><p>마진을 최대화하고 경계에 가까운 서포트 벡터가 결정경계에 핵심 역할을 한다.</p><div class="z-memory">커널은 비선형 문제를 고차원 공간에서 선형 분리 가능하게 돕는다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-124"><h3><span class="no">131</span><span class="ct">군집분석</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Clustering</p><p>정답 없이 비슷한 대상끼리 묶는 분석.</p><p>군집 내 유사성은 높이고 군집 간 차이는 크게 만드는 비지도학습이다.</p><div class="z-memory">사전에 정해진 집단 라벨을 맞히는 판별·분류와 구분한다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-125"><h3><span class="no">132</span><span class="ct">계층적 군집</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Hierarchical Clustering</p><p>가까운 대상부터 차례로 합치거나 큰 집단을 나누며 나무를 만드는 방법.</p><p>덴드로그램으로 구조를 표현하고 단일·완전·평균·Ward 연결법을 사용한다.</p><div class="z-memory">초기에 군집 수 k를 반드시 지정하는 K-means와 다르다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-126"><h3><span class="no">133</span><span class="ct">K-means</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">K-means Clustering</p><p>k개 중심을 두고 가까운 중심에 배정한 뒤 중심을 반복 갱신.</p><p>비계층적 군집이며 초기 중심과 이상값, 변수 척도에 민감하다.</p><div class="z-memory">범주형 변수에 거리 정의 없이 그대로 적용하는 것은 부적절할 수 있다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-127"><h3><span class="no">134</span><span class="ct">실루엣</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Silhouette Coefficient</p><p>내 군집에는 가깝고 다른 군집에는 먼지를 점수화.</p><p>−1~1 범위로 1에 가까울수록 응집도와 분리도가 좋다.</p><div class="z-memory">값이 작을수록 군집 품질이 좋다는 설명은 반대다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-128"><h3><span class="no">135</span><span class="ct">연관분석</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Association Analysis</p><p>‘A를 산 사람은 B도 사는가’를 찾는 장바구니 분석.</p><p>목적변수 없이 거래 항목 간 if-then 규칙을 발견한다.</p><div class="z-memory">두 연속형 변수의 선형관계를 보는 상관분석과 다르다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-129"><h3><span class="no">136</span><span class="ct">지지도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Support</p><p>전체 거래 중 A와 B가 함께 나온 비율.</p><p>Support(A→B)=P(A∩B)이다.</p><div class="z-memory">A 구매자 중 B도 산 비율은 신뢰도다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-130"><h3><span class="no">137</span><span class="ct">신뢰도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Confidence</p><p>A가 나온 거래 중 B도 나온 비율.</p><p>Confidence(A→B)=P(B|A)=P(A∩B)/P(A)이다.</p><div class="z-memory">규칙 방향을 바꾸면 신뢰도 값이 달라질 수 있다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-131"><h3><span class="no">138</span><span class="ct">향상도</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Lift</p><p>A가 있을 때 B 구매가 평소보다 몇 배 늘어나는지.</p><p>Lift=P(B|A)/P(B)이며 1이면 독립, 1보다 크면 양의 연관을 시사한다.</p><div class="z-memory">지지도와 신뢰도가 높아도 향상도가 1에 가깝다면 특별한 연관이 아닐 수 있다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+<article class="card" id="c-p2-132"><h3><span class="no">139</span><span class="ct">Apriori</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-code">Apriori Algorithm</p><p>자주 나오는 작은 묶음부터 확장하며 후보를 줄이는 연관규칙 알고리즘.</p><p>빈발 항목집합의 모든 부분집합도 빈발한다는 반단조성으로 탐색 공간을 줄인다.</p><div class="z-memory">비빈발 항목집합의 상위집합이 빈발할 수 있다는 설명은 Apriori 원리에 어긋난다.</div><a class="z-more" href="./note-03-03-04.html">분류·군집·연관분석 →</a></div>
+</article>
+</section>
+<section id="tab3" class="pane" hidden><div class="lesson-heading"><div class="eyebrow">전체 지도와 용어사전 <span>/</span> 제3절</div><h2>핵심 구분</h2></div>
+<article class="card" id="c-p3-1"><h3><span class="no">140</span><span class="ct">01 R 출력은 ‘부호 → p-value → 모형 전체’ 순서로 읽기</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">방향·확실성·전체 성능</span><ul><li>계수의 +/−는 관계의 방향, p-value는 해당 효과를 우연으로 보기 어려운지 나타냅니다.</li><li>그다음 R²·F검정·Deviance 같은 전체 모형 지표를 확인합니다.</li><li>유의한 계수 하나만으로 인과관계나 좋은 예측모형을 선언하지 않습니다.</li></ul></div><div class="z-table-wrap"><div class="table-wrap"><table><thead><tr><th scope="col">출력 항목</th><th scope="col">무엇을 읽나</th><th scope="col">단정하면 안 되는 것</th></tr></thead><tbody><tr><td><strong>Estimate</strong></td><td>효과의 방향과 단위당 변화</td><td>크기만으로 유의성 판단</td></tr><tr><td><strong>Pr(&gt;|t|) / Pr(&gt;|z|)</strong></td><td>개별 계수가 0과 다른지</td><td>인과관계·독립성 증명</td></tr><tr><td><strong>R² / Adjusted R²</strong></td><td>변동 설명력</td><td>회귀 가정·예측력 자동 보장</td></tr><tr><td><strong>F-statistic</strong></td><td>회귀모형 전체 유의성</td><td>개별 변수 모두 유의</td></tr><tr><td><strong>Deviance</strong></td><td>GLM 적합 개선 정도</td><td>값이 클수록 좋은 모형</td></tr></tbody></table></div></div></div></div></div>
+</article>
+<article class="card" id="c-p3-2"><h3><span class="no">141</span><span class="ct">02 척도는 ‘순서·간격·절대 0’으로 판별</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">무엇을 계산해도 되는지 정함</span><ul><li>명목은 이름만, 서열은 순서까지, 등간은 같은 간격까지, 비율은 의미 있는 0과 배수 비교까지 가능합니다.</li><li>온도 20℃는 10℃의 두 배가 아니지만 몸무게 20kg은 10kg의 두 배입니다.</li><li>척도는 가능한 요약통계·그래프·검정법을 제한합니다.</li></ul></div><div class="z-table-wrap"><div class="table-wrap"><table><thead><tr><th scope="col">척도</th><th scope="col">순서</th><th scope="col">동일 간격</th><th scope="col">절대 0</th><th scope="col">대표 예</th></tr></thead><tbody><tr><td><strong>명목</strong></td><td>×</td><td>×</td><td>×</td><td>혈액형, 지역</td></tr><tr><td><strong>서열</strong></td><td>○</td><td>×</td><td>×</td><td>등급, 만족도</td></tr><tr><td><strong>등간</strong></td><td>○</td><td>○</td><td>×</td><td>섭씨온도</td></tr><tr><td><strong>비율</strong></td><td>○</td><td>○</td><td>○</td><td>키, 무게, 매출액</td></tr></tbody></table></div></div></div></div></div>
+</article>
+<article class="card" id="c-p3-3"><h3><span class="no">142</span><span class="ct">03 분석 목적을 먼저 보면 기법이 좁혀진다</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">차이·관계·예측·묶기</span><ul><li>집단 차이는 t검정·ANOVA·χ², 수치 관계는 상관·회귀를 먼저 떠올립니다.</li><li>정답 라벨을 맞히면 분류, 숫자를 맞히면 회귀, 라벨 없이 묶으면 군집입니다.</li><li>시간 순서가 핵심이면 시계열, 함께 구매되는 항목이면 연관규칙입니다.</li></ul></div><div class="z-table-wrap"><div class="table-wrap"><table><thead><tr><th scope="col">목적</th><th scope="col">목표변수</th><th scope="col">대표 기법</th><th scope="col">함정</th></tr></thead><tbody><tr><td><strong>연속값 예측</strong></td><td>있음·연속형</td><td>선형회귀, 시계열</td><td>가격·매출액을 분류로 뒤집기</td></tr><tr><td><strong>범주 예측</strong></td><td>있음·범주형</td><td>로지스틱, 트리, KNN, SVM</td><td>로지스틱의 이름 때문에 회귀만으로 오해</td></tr><tr><td><strong>객체 묶기</strong></td><td>없음</td><td>계층적 군집, K-means</td><td>사전 라벨이 있다고 설명</td></tr><tr><td><strong>항목 규칙</strong></td><td>없음</td><td>연관분석, Apriori</td><td>상관분석과 혼동</td></tr></tbody></table></div></div></div></div></div>
+</article>
+<article class="card" id="c-p3-4"><h3><span class="no">143</span><span class="ct">04 검정법 선택: 자료 형태와 표본 관계</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">결과변수와 짝 여부 먼저</span><ul><li>수치형 평균은 t·ANOVA, 범주형 빈도는 χ² 계열을 봅니다.</li><li>같은 사람 전후면 대응표본, 서로 다른 집단이면 독립표본입니다.</li><li>정규성·등분산성·표본 크기가 맞지 않으면 Welch 또는 비모수 대안을 검토합니다.</li></ul></div><div class="z-table-wrap"><div class="table-wrap"><table><thead><tr><th scope="col">질문</th><th scope="col">조건</th><th scope="col">대표 검정</th></tr></thead><tbody><tr><td>한 집단 평균이 기준과 다른가?</td><td>연속형·1표본</td><td>일표본 t-검정</td></tr><tr><td>서로 다른 두 집단 평균이 다른가?</td><td>독립 2집단</td><td>독립표본 t-검정</td></tr><tr><td>같은 대상 전후 평균이 다른가?</td><td>짝지어진 2집단</td><td>대응표본 t-검정</td></tr><tr><td>세 집단 이상 평균이 다른가?</td><td>독립 3집단 이상</td><td>분산분석(ANOVA)</td></tr><tr><td>두 범주형 변수가 관련 있는가?</td><td>빈도표</td><td>카이제곱 독립성 검정</td></tr><tr><td>순위 기반 두 변수 관계는?</td><td>서열·비모수</td><td>스피어만 상관</td></tr></tbody></table></div></div></div></div></div>
+</article>
+<article class="card" id="c-p3-5"><h3><span class="no">144</span><span class="ct">05 분류지표는 ‘분모’를 먼저 확인</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">같은 분자도 질문이 다름</span><ul><li><b>Precision</b>은 양성이라 예측한 것 중 정답, <b>Recall</b>은 실제 양성 중 찾아낸 비율입니다.</li><li>Specificity는 실제 음성 중 음성을 맞힌 비율, Accuracy는 전체 정답 비율입니다.</li><li>불균형 자료에서는 Accuracy 하나보다 오류 비용에 맞는 지표를 고릅니다.</li></ul></div><div class="z-table-wrap"><div class="table-wrap"><table><thead><tr><th scope="col">지표</th><th scope="col">분모가 뜻하는 집합</th><th scope="col">공식</th><th scope="col">언제 중요?</th></tr></thead><tbody><tr><td><strong>정확도</strong></td><td>전체</td><td>(TP+TN)/전체</td><td>클래스 균형이 비교적 좋을 때</td></tr><tr><td><strong>정밀도</strong></td><td>양성 예측</td><td>TP/(TP+FP)</td><td>거짓 양성 비용이 클 때</td></tr><tr><td><strong>재현율</strong></td><td>실제 양성</td><td>TP/(TP+FN)</td><td>놓침 비용이 클 때</td></tr><tr><td><strong>특이도</strong></td><td>실제 음성</td><td>TN/(TN+FP)</td><td>음성을 정확히 배제할 때</td></tr></tbody></table></div></div><div class="z-note"><strong>암기:</strong> 정밀도는 ‘예측한 양성 중’, 재현율은 ‘실제 양성 중’입니다.</div></div></div></div>
+</article>
+<article class="card" id="c-p3-6"><h3><span class="no">145</span><span class="ct">06 AR·MA는 ACF와 PACF의 ‘절단 위치’로 구분</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">어느 상관그림이 갑자기 끝나는가</span><ul><li>AR(p)는 보통 PACF가 p 뒤 절단되고 ACF가 서서히 줄어듭니다.</li><li>MA(q)는 보통 ACF가 q 뒤 절단되고 PACF가 서서히 줄어듭니다.</li><li>실제 표본에서는 완벽하지 않으므로 AIC·BIC와 잔차 진단을 함께 봅니다.</li></ul></div><div class="z-table-wrap"><div class="table-wrap"><table><thead><tr><th scope="col">모형</th><th scope="col">ACF</th><th scope="col">PACF</th></tr></thead><tbody><tr><td><strong>AR(p)</strong></td><td>점진 감소</td><td>p 이후 절단</td></tr><tr><td><strong>MA(q)</strong></td><td>q 이후 절단</td><td>점진 감소</td></tr><tr><td><strong>ARMA</strong></td><td>점진 감소</td><td>점진 감소</td></tr></tbody></table></div></div><div class="z-note z-danger"><strong>함정:</strong> ARIMA(p,d,q)의 d는 차분 횟수입니다.</div></div></div></div>
+</article>
+<article class="card" id="c-p3-7"><h3><span class="no">146</span><span class="ct">07 연관규칙은 ‘전체·A 조건·평소 대비’로 구분</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">Support·Confidence·Lift</span><ul><li>Support는 전체 거래 중 A와 B가 함께 나온 비율입니다.</li><li>Confidence는 A가 나온 거래 중 B도 나온 비율, Lift는 그 비율을 B의 평소 빈도로 나눈 값입니다.</li><li>Lift가 1보다 크면 우연한 동시구매보다 강한 양의 연관입니다.</li></ul></div><div class="z-table-wrap"><div class="table-wrap"><table><thead><tr><th scope="col">측도</th><th scope="col">질문</th><th scope="col">핵심</th></tr></thead><tbody><tr><td><strong>지지도</strong></td><td>전체 거래 중 A와 B가 함께 나온 비율?</td><td>P(A∩B)</td></tr><tr><td><strong>신뢰도</strong></td><td>A 거래 중 B도 나온 비율?</td><td>P(B|A)</td></tr><tr><td><strong>향상도</strong></td><td>A가 있을 때 B가 평소보다 몇 배?</td><td>P(B|A)/P(B)</td></tr></tbody></table></div></div><div class="z-note"><strong>암기:</strong> 향상도 1=독립, 1 초과=양의 연관, 1 미만=음의 연관을 시사합니다.</div></div></div></div>
+</article>
+</section>
+  <section id="tab4" class="pane" hidden><div class="practice"></div>
+<article class="q-card" id="q-5-final-q1" data-answer="1" data-concept="c-p2-1"><div class="q-meta"><span class="q-num">Q01</span></div><h3 class="q-text">2026년 하반기 ADsP 대비에서 R 학습의 중심으로 가장 적절한 것은?</h3><div class="q-options"><button class="q-option">① 반복문과 사용자 정의 함수 작성</button><button class="q-option">② 자료구조·함수 역할·분석 출력 판독</button><button class="q-option">③ 패키지 설치 오류 해결</button><button class="q-option">④ 긴 데이터 전처리 코드 완성</button></div><div class="explain">ADsP는 실기 코딩 시험이 아니므로 R은 직접 작성보다 데이터 형태와 짧은 호출문·출력표를 읽는 수준이 중심이다.<br>공식 목차에 R기초가 있다는 이유로 일반 R 프로그래밍 과정을 모두 포함하지 않는다.</div></article>
+<article class="q-card" id="q-5-final-q2" data-answer="3" data-concept="c-p2-7"><div class="q-meta"><span class="q-num">Q02</span></div><h3 class="q-text">열마다 숫자·문자·요인 등 서로 다른 자료형을 보존하는 표 형태에 가장 적합한 R 자료구조는?</h3><div class="q-options"><button class="q-option">① 벡터</button><button class="q-option">② 행렬</button><button class="q-option">③ 배열</button><button class="q-option">④ 데이터프레임</button></div><div class="explain">데이터프레임은 열마다 자료형이 다를 수 있고 각 열의 길이는 같아야 한다.<br>행렬은 전체 원소가 동일한 자료형인 2차원 구조다.</div></article>
+<article class="q-card" id="q-5-final-q3" data-answer="0" data-concept="c-p3-1"><div class="q-meta"><span class="q-num">Q03</span></div><h3 class="q-text">회귀 출력에서 x1의 Estimate가 0.8이고 p-value가 0.001일 때 가장 적절한 해석은?</h3><div class="q-options"><button class="q-option">① 다른 변수를 고정하면 x1이 1 증가할 때 종속변수의 평균이 약 0.8 증가하며 통계적으로 유의하다</button><button class="q-option">② x1이 종속변수의 원인임이 증명되었다</button><button class="q-option">③ 모형의 결정계수가 0.8이다</button><button class="q-option">④ x1과 종속변수는 서로 독립이다</button></div><div class="explain">계수의 부호·크기와 p-value를 함께 읽으면 조건부 평균 변화와 유의성을 판단할 수 있다.<br>출력표만으로 인과관계나 독립성을 단정할 수 없다.</div></article>
+<article class="q-card" id="q-5-final-q4" data-answer="2" data-concept="c-p2-12"><div class="q-meta"><span class="q-num">Q04</span></div><h3 class="q-text">glm(y ~ x, family=binomial) 호출문이 가장 직접적으로 나타내는 분석은?</h3><div class="q-options"><button class="q-option">① 연속형 y의 평균 비교</button><button class="q-option">② 목표변수 없는 군집화</button><button class="q-option">③ 이진 결과 y의 확률을 추정하는 로지스틱 회귀</button><button class="q-option">④ 시계열의 자기상관 분석</button></div><div class="explain">binomial family를 사용하는 glm은 대표적으로 이진 로지스틱 회귀를 뜻한다.<br>glm의 이름에 회귀가 있어도 범주형 결과의 분류에 활용된다.</div></article>
+<article class="q-card" id="q-5-final-q5" data-answer="3" data-concept="c-p2-29"><div class="q-meta"><span class="q-num">Q05</span></div><h3 class="q-text">Q1=4, Q3=12일 때 1.5×IQR 기준의 이상값 상한은?</h3><div class="q-options"><button class="q-option">① 16</button><button class="q-option">② 20</button><button class="q-option">③ 22</button><button class="q-option">④ 24</button></div><div class="explain">IQR=12−4=8, 상한=12+1.5×8=24다.<br>Q3+IQR 또는 Q3+2×IQR로 계산하지 않는다.</div></article>
+<article class="q-card" id="q-5-final-q6" data-answer="0" data-concept="c-p3-2"><div class="q-meta"><span class="q-num">Q06</span></div><h3 class="q-text">절대적 0이 존재하여 두 값의 비율 비교가 가능한 척도는?</h3><div class="q-options"><button class="q-option">① 비율척도</button><button class="q-option">② 등간척도</button><button class="q-option">③ 서열척도</button><button class="q-option">④ 명목척도</button></div><div class="explain">비율척도는 순서·등간성·절대적 0을 모두 가진다.<br>등간척도는 간격은 같지만 0이 임의적이다.</div></article>
+<article class="q-card" id="q-5-final-q7" data-answer="2" data-concept="c-p2-67"><div class="q-meta"><span class="q-num">Q07</span></div><h3 class="q-text">귀무가설이 거짓인데도 이를 기각하지 못한 오류는?</h3><div class="q-options"><button class="q-option">① 표본오류</button><button class="q-option">② 제1종 오류</button><button class="q-option">③ 제2종 오류</button><button class="q-option">④ 비표본오류</button></div><div class="explain">제2종 오류는 거짓인 귀무가설을 기각하지 못하는 오류다.<br>참인 귀무가설을 잘못 기각하는 것은 제1종 오류다.</div></article>
+<article class="q-card" id="q-5-final-q8" data-answer="1" data-concept="c-p2-72"><div class="q-meta"><span class="q-num">Q08</span></div><h3 class="q-text">같은 사람의 교육 전후 점수 평균 차이를 검정할 때 가장 적절한 것은?</h3><div class="q-options"><button class="q-option">① 독립표본 t-검정</button><button class="q-option">② 대응표본 t-검정</button><button class="q-option">③ 카이제곱 독립성 검정</button><button class="q-option">④ 일원분산분석</button></div><div class="explain">같은 대상의 전후 측정값은 서로 짝지어져 있으므로 대응표본 t-검정을 사용한다.<br>두 시점이라는 이유만으로 독립표본 검정을 선택하지 않는다.</div></article>
+<article class="q-card" id="q-5-final-q9" data-answer="0" data-concept="c-p2-98"><div class="q-meta"><span class="q-num">Q09</span></div><h3 class="q-text">면적과 위치로 아파트 가격이라는 연속형 값을 예측하는 목적에 가장 가까운 분석은?</h3><div class="q-options"><button class="q-option">① 회귀분석</button><button class="q-option">② 군집분석</button><button class="q-option">③ 연관분석</button><button class="q-option">④ 범주 분류</button></div><div class="explain">연속형 수치값 예측의 대표 방법은 회귀분석이다.<br>가격을 사전에 범주로 나눈 경우에만 분류 문제가 될 수 있다.</div></article>
+<article class="q-card" id="q-5-final-q10" data-answer="3" data-concept="c-p2-86"><div class="q-meta"><span class="q-num">Q10</span></div><h3 class="q-text">주성분분석(PCA)의 주된 목적은?</h3><div class="q-options"><button class="q-option">① 범주 빈도의 독립성 검정</button><button class="q-option">② 시간 순서의 계절성 제거</button><button class="q-option">③ 거래 항목의 규칙 생성</button><button class="q-option">④ 상관된 여러 변수를 소수의 직교 성분으로 축약</button></div><div class="explain">PCA는 분산을 최대한 보존하는 서로 직교한 주성분으로 차원을 축소한다.<br>잠재요인 해석을 중심으로 하는 요인분석과 목적을 완전히 같게 보지 않는다.</div></article>
+<article class="q-card" id="q-5-final-q11" data-answer="1" data-concept="c-p2-105"><div class="q-meta"><span class="q-num">Q11</span></div><h3 class="q-text">정밀도(Precision)의 식은?</h3><div class="q-options"><button class="q-option">① TP/(TP+FN)</button><button class="q-option">② TP/(TP+FP)</button><button class="q-option">③ TN/(TN+FP)</button><button class="q-option">④ (TP+TN)/전체</button></div><div class="explain">정밀도는 양성으로 예측한 것 중 실제 양성의 비율이다.<br>TP/(TP+FN)은 재현율이다.</div></article>
+<article class="q-card" id="q-5-final-q12" data-answer="2" data-concept="c-p2-93"><div class="q-meta"><span class="q-num">Q12</span></div><h3 class="q-text">AR(p) 모형의 전형적 ACF·PACF 패턴으로 옳은 것은?</h3><div class="q-options"><button class="q-option">① ACF는 q시차 후 절단, PACF는 점진 감소</button><button class="q-option">② ACF와 PACF 모두 항상 0</button><button class="q-option">③ ACF는 점진 감소, PACF는 p시차 후 절단</button><button class="q-option">④ ACF와 PACF 모두 1시차 후 절단</button></div><div class="explain">AR(p)는 ACF가 서서히 감소하고 PACF가 p시차에서 절단되는 패턴이 대표적이다.<br>MA(q)의 전형적 패턴과 뒤집지 않는다.</div></article>
+<article class="q-card" id="q-5-final-q13" data-answer="2" data-concept="c-p2-111"><div class="q-meta"><span class="q-num">Q13</span></div><h3 class="q-text">로지스틱 회귀에서 exp(β)=1.5의 일반적 해석은?</h3><div class="q-options"><button class="q-option">① 확률이 항상 1.5 증가한다</button><button class="q-option">② 결정계수가 1.5다</button><button class="q-option">③ 다른 조건이 같을 때 설명변수 1단위 증가 시 오즈가 1.5배가 된다</button><button class="q-option">④ 오분류율이 1.5%다</button></div><div class="explain">로지스틱 회귀계수를 지수화하면 설명변수 1단위 변화에 따른 오즈비로 해석한다.<br>오즈비와 확률 차이를 같은 값으로 해석하지 않는다.</div></article>
+<article class="q-card" id="q-5-final-q14" data-answer="1" data-concept="c-p2-126"><div class="q-meta"><span class="q-num">Q14</span></div><h3 class="q-text">K-means 군집분석의 특징으로 옳은 것은?</h3><div class="q-options"><button class="q-option">① 목표변수 라벨이 반드시 필요하다</button><button class="q-option">② 사전에 k를 정하고 중심 배정과 갱신을 반복한다</button><button class="q-option">③ 초기 중심과 이상값의 영향을 받지 않는다</button><button class="q-option">④ 범주형 자료에 언제나 그대로 적용한다</button></div><div class="explain">K-means는 k개 중심을 정한 뒤 가까운 중심으로 배정하고 중심을 반복 갱신한다.<br>초기값·척도·이상값에 민감할 수 있다.</div></article>
+<article class="q-card" id="q-5-final-q15" data-answer="3" data-concept="c-p2-131"><div class="q-meta"><span class="q-num">Q15</span></div><h3 class="q-text">연관규칙 A→B의 향상도가 1이라는 의미는?</h3><div class="q-options"><button class="q-option">① A가 발생하면 B가 반드시 발생한다</button><button class="q-option">② 지지도가 100%다</button><button class="q-option">③ 규칙 방향을 바꿔도 신뢰도가 같다</button><button class="q-option">④ A와 B가 독립에 가깝다</button></div><div class="explain">향상도 1은 A가 있을 때와 없을 때 B의 확률이 같아 독립을 뜻한다.<br>신뢰도가 높아도 B 자체의 빈도가 높으면 향상도는 1에 가까울 수 있다.</div></article>
+<article class="q-card" id="q-5-final-q16" data-answer="0" data-concept="c-p2-114"><div class="q-meta"><span class="q-num">Q16</span></div><h3 class="q-text">의사결정나무에서 가지치기를 수행하는 주된 목적은?</h3><div class="q-options"><button class="q-option">① 복잡도를 줄여 과대적합을 완화</button><button class="q-option">② 노드를 늘려 학습오차를 반드시 0으로 만들기</button><button class="q-option">③ 범주형 변수를 연속형으로 변환</button><button class="q-option">④ 거리 계산을 제거</button></div><div class="explain">불필요한 가지를 제거하면 모형이 단순해지고 일반화 성능이 좋아질 수 있다.<br>깊은 나무가 항상 더 좋은 것은 아니다.</div></article>
+</section>
+  <section class="pane collection-pane" id="tab5" hidden></section>
+  <section class="pane collection-pane" id="tab6" hidden></section>
+  <div class="adjacent"><a href="./note-02-00-02.html">← 최종 압축과 함정 노트</a><a href="./note-03-01-01.html">R 자료구조와 출력 읽기 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a></div><footer><a href="./index.html">전체 목차</a><a href="#top">맨 위로 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a></footer>
+ </main>
+</div>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="d-head"><h2 id="modalTitle"></h2><button class="icon" id="close" autofocus aria-label="닫기"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+ <div id="d-body"></div>
+</dialog>
+<div class="sr" role="status" id="live"></div>
+<script type="application/json" id="config">{"key":"exam-kit.v1.cert-adsp.note.s03-00-01.r1","namespace":"exam-kit.v1.cert-adsp","course":"ADsP 학습실","title":"전체 지도와 용어사전","names":["장 요약","전체 지도","용어 사전","핵심 구분","진단 문제","오답 노트","북마크"],"lessons":[1,2,3],"sets":[4],"subjectNo":3}</script>
+<script>
+(() => {
+'use strict';
+const $=(id)=>document.getElementById(id), all=(s,e=document)=>Array.from(e.querySelectorAll(s));
+const icon=k=>'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-'+k+'"/></svg>';
+const cfg=JSON.parse($('config').textContent);
+const key=cfg.key, ns=cfg.namespace, root=document.documentElement, sys=matchMedia('(prefers-color-scheme:dark)');
+function storage(k,value) {
+ try {
+  if(value===undefined)return localStorage.getItem(k);
+  if(value===null)localStorage.removeItem(k);else localStorage.setItem(k,value);
+ } catch { $('unsaved').hidden=false; }
+}
+function readState(id){
+ try{const s=JSON.parse(storage(id)||'{}');return s&&typeof s==='object'&&!Array.isArray(s)?s:{}}catch{return {}}
+}
+let state=readState(key);
+function save(){
+ state.updated=Date.now();
+ storage(key,JSON.stringify(state));
+}
+function announce(t){$('live').textContent=t}
+function color(){
+ const dark=root.dataset.theme?root.dataset.theme==='dark':sys.matches;
+ root.style.colorScheme=dark?'dark':'light';
+ root.classList.toggle('night',dark);
+ const b=$('theme'); b.innerHTML=icon(dark?'sun':'moon');
+ b.title=(dark?'라이트':'다크')+' 모드로 전환'; b.setAttribute('aria-label',b.title);
+}
+color();sys.addEventListener('change',color);
+$('theme').onclick=()=>{
+ const dark=!root.classList.contains('night');
+ if(dark===sys.matches)delete root.dataset.theme;else root.dataset.theme=dark?'dark':'light';
+ storage(ns+'.theme',root.dataset.theme||null);color();
+};
+function size(){
+ $('size').setAttribute('aria-pressed',root.classList.contains('large'));
+ $('size').title=root.classList.contains('large')?'본문 글자 기본 크기':'본문 글자 크게';
+}
+size();
+$('size').onclick=()=>{
+ storage(ns+'.large',root.classList.toggle('large')?'1':'0');size();window.dispatchEvent(new Event('resize'));
+};
+const number=n=>String(n).padStart(2,'0'), button=(text,cls,cmd)=>'<button class="'+cls+'" data-action="'+cmd+'">'+text+'</button>';
+function esc(t){const s=document.createElement('span');s.textContent=t;return s.innerHTML}
+const modal=$('modal'),body=$('d-body');
+function dialog(title,html,drawer=false){
+ $('modalTitle').textContent=title;modal.classList.toggle('drawer',drawer);body.innerHTML=html;
+ if(!modal.open)modal.showModal();modal.scrollTop=0;
+}
+$('close').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{
+ if(e.target!==modal)return;const r=modal.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+});
+
+// Numbered panes follow the order declared in the source file.
+const names=cfg.names.map(esc), panes=names.map((_,n)=>$('tab'+n));
+const lessons=cfg.lessons,sets=cfg.sets,wrongTab=names.length-2,savedTab=names.length-1;
+for(const k of ['answers','saved','done','retry','pos']){
+ if(!state[k]||typeof state[k]!=='object'||Array.isArray(state[k]))state[k]={};
+}
+const questions=[],items=new Map(),bySet={},concepts=all('article.card');
+const panelOf=el=>Number(el.closest('.pane').id.slice(3));
+let current=0,anchor='',timer,reviewing=false;
+function mark(el,title){
+ const b=document.createElement('button');
+ b.type='button';b.className='mark';b.dataset.mark=el.id;b.innerHTML=icon('mark');
+ b.setAttribute('aria-label',title+' 북마크');
+ b.setAttribute('aria-pressed',!!state.saved[el.id]);b.title=state.saved[el.id]?'북마크 해제':'북마크 추가';
+ return b;
+}
+concepts.forEach((card,i)=>{
+ const h=card.querySelector('h3'),title=h.querySelector('.ct').textContent;
+ items.set(card.id,{el:card,title,desc:'개념 '+number(i+1)+' · '+cfg.names[panelOf(card)]});
+ h.append(mark(card,title));
+});
+lessons.forEach(n=>{
+ const el=panes[n];el.insertAdjacentHTML('beforeend','<div class="end">'+button('학습 완료','outline','finish')+
+ (n<lessons.length?'<a class="primary" href="#tab'+(n+1)+'">다음 절'+icon('right')+'</a>':sets.length?'<a class="primary" href="#tab'+sets[0]+'">문제 풀기'+icon('right')+'</a>':'<a class="primary" href="#tab0">장 요약'+icon('right')+'</a>')+'</div>');
+});
+const tables=all('.table-wrap');
+tables.forEach((wrap,i)=>{
+ const t=wrap.querySelector('table'), cols=t.rows[0].cells.length;
+ const name=Array.from(t.rows[0].cells).map(el=>el.textContent.trim()).join(', ');
+ wrap.setAttribute('aria-label','표 '+(i+1)+' · '+name);
+ t.style.minWidth=cols===2?'0':(cols*9.6)+'em';
+ const hint=document.createElement('p');hint.className='hint';hint.hidden=true;
+ hint.innerHTML=icon('swap')+'표를 좌우로 밀어 보세요';wrap.before(hint);
+});
+function measure(){
+ for(const wrap of tables){
+  if(!wrap.offsetWidth)continue;
+  const wide=wrap.scrollWidth>wrap.clientWidth+1;
+  wrap.classList.toggle('wide',wide);wrap.previousElementSibling.hidden=!wide;
+  if(wide){wrap.tabIndex=0;wrap.setAttribute('role','region')}
+  else{wrap.removeAttribute('tabindex');wrap.removeAttribute('role')}
+ }
+ root.style.setProperty('--offset',document.querySelector('header').offsetHeight+'px');
+}
+window.addEventListener('resize',measure);
+const answered=q=>Number.isInteger(state.answers[q.id])&&!!q.opts[state.answers[q.id]];
+const correct=q=>state.answers[q.id]===q.answer;
+const wrong=()=>questions.filter(q=>answered(q)&&!correct(q));
+const pending=()=>wrong().filter(q=>state.retry[q.id]!==q.answer);
+const marks=()=>Object.keys(state.saved).filter(id=>items.has(id)&&state.saved[id]);
+const score=n=>{
+ const group=bySet[n],count=group.filter(answered).length,ok=group.filter(correct).length;
+ return {count,ok,miss:count-ok,total:group.length,remaining:group.length-count}
+};
+const progress=(label,n,total)=>'<div class="progress-label"><strong>'+label+'</strong><span><b>'+n+'</b> / '+total+'</span></div><progress value="'+n+'" max="'+total+'" aria-label="'+label+'"></progress>';
+function paint(q,el=q.el,choice=state.answers[q.id]){
+ const opts=all('.q-option',el),done=Number.isInteger(choice)&&!!opts[choice],ok=choice===q.answer;
+ opts.forEach((b,i)=>{
+  b.disabled=done;b.classList.toggle('correct',done&&i===q.answer);b.classList.toggle('wrong',done&&!ok&&choice===i);
+  if(done&&(i===choice||i===q.answer)){
+   b.setAttribute('aria-label',b.textContent+(i===choice?' · 선택함':'')+(i===q.answer?' · 정답':' · 오답'));
+  }else b.removeAttribute('aria-label');
+ });
+ el.querySelector('.explain').classList.toggle('visible',done);
+ const links=el.querySelector('.detail-links');if(links)links.hidden=!done;
+}
+function announceChoice(q,el,choice,event){
+ if(event.detail===0)el.querySelector('.explain').focus();
+ announce(q.desc+' · '+(choice===q.answer?'정답':'오답, 정답은 '+'①②③④⑤⑥⑦⑧⑨⑩'[q.answer]));
+}
+sets.forEach(n=>{
+ const pane=panes[n];
+ const group=bySet[n]=all('.q-card',pane).map((el,i)=>{
+
+  const meta=el.querySelector('.q-meta'),num='Q'+number(i+1),title=el.querySelector('.q-text').textContent.trim();
+  const q={el,n,id:el.id,num,title,desc:cfg.names[n]+' · '+num,opts:all('.q-option',el),answer:Number(el.dataset.answer)};
+  items.set(q.id,q);questions.push(q);meta.append(mark(el,q.desc));
+  if(!answered(q))delete state.answers[q.id];
+  el.querySelector('.explain').tabIndex=-1;
+  const ref=el.dataset.concept;
+  if(ref&&items.has(ref)){
+   const links=document.createElement('div');links.className='detail-links';
+   const a=document.createElement('a');a.href='#'+ref;a.textContent=items.get(ref).title+' 복습하기 →';links.append(a);
+   el.querySelector('.explain').after(links);
+  }
+  q.opts.forEach((b,j)=>{
+   if(j===q.answer)b.setAttribute('data-answer-key','');
+   b.addEventListener('click',e=>{
+    if(answered(q))return;
+    state.answers[q.id]=j;paint(q);updateScore(n);updateNav();state.practice=n;state.last=n;remember();save();
+    announceChoice(q,el,j,e);
+   });
+  });
+  paint(q);return q
+ });
+ const heading=pane.querySelector('.practice');
+ heading.innerHTML='<div class="eyebrow">'+esc(cfg.title)+' <span>/</span> 문제 풀이</div><h2>'+names[n]+'</h2><p>보기를 선택하면 바로 채점하고 해설을 보여 드립니다.</p><div class="totals"></div>';
+ heading.insertAdjacentHTML('afterend','<div class="actions">'+button(icon('grid')+'문제 번호','outline','numbers')+button('미풀이 이동','outline','nextOpen')+button(icon('retry')+'다시 풀기','quiet','reset')+'</div>');
+ pane.insertAdjacentHTML('beforeend','<div class="end">'+button('채점 요약','outline','score')+'<a class="primary" href="#tab'+(n+1)+'">'+(n===sets.at(-1)?'오답 복습하기':names[n+1]+' 풀기')+icon('right')+'</a></div>');
+ updateScore(n);
+});
+function updateScore(n){
+ const {count,ok,miss,total,remaining}=score(n),pane=panes[n];
+ pane.querySelector('.totals').innerHTML=progress('풀이 진도',count,total)+'<div class="progress-label"><span>정답 '+ok+'　오답 '+miss+'　남음 '+remaining+'</span><span>정답률 '+(count?Math.round(ok/count*100)+'%':'—')+'</span></div>';
+ pane.querySelector('[data-action=nextOpen]').hidden=!remaining;
+ pane.querySelector('[data-action=reset]').disabled=!count;
+}
+function sideMenu(){
+ const done=lessons.filter(n=>state.done[n]).length;
+ const navItem=(n,pre,post='')=>'<a href="#tab'+n+'" class="menu-item"'+(current===n?' aria-current="page"':'')+'>'+pre+names[n]+post+'</a>';
+ return '<div class="progress-box">'+progress('학습 진도',done,lessons.length)+'</div>'+navItem(0,icon('grid'))+
+ '<div class="side-heading">개념 학습<button data-action="search" aria-label="개념 찾기">'+icon('search')+'</button></div>'+
+ lessons.map(n=>navItem(n,'<span class="ordinal">'+number(n)+'</span>',state.done[n]?'<span class="finished" aria-label="완료">✓</span>':'')).join('')+
+  (sets.length?'<div class="side-heading">문제 풀이<span>'+questions.filter(answered).length+' / '+questions.length+'</span></div>':'')+
+ sets.map(n=>navItem(n,icon('pencil'),'<small>'+score(n).count+' / '+bySet[n].length+'</small>')).join('');
+}
+function updateNav(){
+ $('side').innerHTML=sideMenu();
+ const active=current===savedTab?3:current===wrongTab?2:sets.includes(current)?1:0;
+ all('.modes a').forEach(a=>{const i=Number(a.id.slice(3));
+  if(i===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  if(i>=2){const count=i===2?pending().length:marks().length;a.lastElementChild.textContent=count;a.lastElementChild.hidden=!count}
+ });
+ if($('nav1'))$('nav1').href='#tab'+(sets.includes(state.practice)?state.practice:sets[0]);
+ const done=lessons.filter(n=>state.done[n]).length;
+ $('mobileProgress').innerHTML='<div class="progress-box">'+progress('학습 진도',done,lessons.length)+'</div>';
+ $('compact').innerHTML=current>0&&current<wrongTab?button(icon('list')+(lessons.includes(current)?'제'+current+'절 · '+names[current]:names[current])+'<span>목차 보기</span>','quick','menu'):'';
+ if(lessons.includes(current)){
+  const b=panes[current].querySelector('[data-action=finish]');
+  b.setAttribute('aria-pressed',!!state.done[current]);b.innerHTML=icon('check')+(state.done[current]?'학습 완료됨':'학습 완료');
+ }
+ let last=state.last;
+ if(!panes[last]||last>=wrongTab||last<1)last=0;
+ const next=lessons.find(n=>!state.done[n])||sets[0]||1;
+ const target=last&&lessons.includes(last)&&state.done[last]?next:last||next;
+ $('start').href='#tab'+target;
+ $('start').innerHTML=(last||done?names[target]+' 이어보기':'학습 시작하기')+icon('right');
+}
+
+function entry(it,removable=false){
+ return '<div class="entry"><a href="#'+it.el.id+'"><small>'+esc(it.desc)+'</small><strong>'+esc(it.title)+'</strong></a>'+
+ (removable?mark(it.el,it.desc).outerHTML:icon('chev'))+'</div>';
+}
+function empty(label,n,text,go){
+ return '<div class="empty">'+icon(sets.includes(n)?'retry':'mark')+'<h3>'+label+'</h3><p>'+text+'</p><a class="primary" href="#tab'+n+'">'+go+icon('right')+'</a></div>'
+}
+function collection(n){
+ const box=panes[n],top='<div class="collection"><div class="eyebrow">'+esc(cfg.title)+'</div><h2>'+names[n]+'</h2>';
+ if(n===savedTab){
+  const ids=marks();
+  box.innerHTML=top+'<p>저장한 개념과 문제 '+ids.length+'개</p></div>'+(ids.length?ids.reverse().map(id=>entry(items.get(id),true)).join(''):empty('아직 저장한 항목이 없습니다',1,'개념이나 문제 오른쪽의 북마크를 눌러 저장하세요.','개념 보러 가기'));
+  return;
+ }
+ const errors=wrong(),open=pending(),completed=errors.filter(q=>!open.includes(q));
+ box.innerHTML=top+'<p>처음 틀린 문제 '+errors.length+'개 · 복습 완료 '+completed.length+'개 · 남은 문제 '+open.length+'개</p></div>';
+ if(!errors.length){box.insertAdjacentHTML('beforeend',empty('복습할 오답이 없습니다',sets[0]||1,'문제를 풀고 나면 틀린 문항이 이곳에 모입니다.','문제 풀기'));return}
+ if(reviewing){
+  box.insertAdjacentHTML('beforeend','<div class="actions">'+button('목록으로','outline','backReview')+'<span class="small">첫 풀이 점수는 유지됩니다.</span></div>');
+  for(const q of open){
+   const copy=q.el.cloneNode(true);copy.removeAttribute('id');
+   copy.querySelector('.q-meta').insertAdjacentHTML('afterbegin','<span class="tag">'+names[q.n]+'</span>');paint(q,copy,null);
+   all('.q-option',copy).forEach((b,i)=>b.onclick=e=>{
+    if(b.disabled)return;
+    state.retry[q.id]=i;paint(q,copy,i);save();updateNav();
+    announceChoice(q,copy,i,e);
+    box.querySelector('.collection p').textContent='처음 틀린 문제 '+errors.length+'개 · 복습 완료 '+(errors.length-pending().length)+'개 · 남은 문제 '+pending().length+'개';
+    $('reviewEnd').textContent=pending().length?'남은 오답 다시 풀기':'복습 결과 보기';
+   });
+   box.append(copy);
+  }
+  box.insertAdjacentHTML('beforeend','<div class="end"><button id="reviewEnd" class="primary" data-action="retry">남은 오답 다시 풀기</button></div>');return
+ }
+ if(open.length)box.insertAdjacentHTML('beforeend','<div class="actions">'+button(icon('retry')+'오답 '+open.length+'개 다시 풀기','primary','retry')+'</div>'+open.map(q=>entry(q)).join(''));
+ if(completed.length)box.insertAdjacentHTML('beforeend','<h3 class="revised">복습 완료</h3>'+completed.map(q=>entry(q)).join(''));
+}
+function search(){
+ dialog('개념 찾기','<input type="search" id="find" aria-label="개념과 본문 검색" placeholder="검색어를 입력하세요"><div id="matches"></div>');
+ const input=$('find');input.focus();
+ const run=()=>{const clean=t=>t.toLowerCase().replace(/\s+/g,'');
+ const found=concepts.filter(c=>clean(c.textContent).includes(clean(input.value)));
+ $('matches').innerHTML='<p class="small" role="status">개념 '+found.length+'개</p>'+found.map(c=>entry(items.get(c.id))).join('')};
+ input.oninput=run;run();
+}
+$('menu').onclick=()=>dialog(cfg.title+' 목차',sideMenu(),true);
+$('search').onclick=search;
+function numbers(){
+ const n=current;
+ dialog(cfg.names[n]+' · 문제 번호','<p class="small">번호를 누르면 해당 문항으로 이동합니다.</p><div class="pager">'+bySet[n].map((q,i)=>{
+ const tag=answered(q)?(correct(q)?'정답':'오답'):'미풀이';
+ return '<a href="#'+q.id+'" class="'+(!answered(q)?'':correct(q)?'ok':'bad')+'">'+number(i+1)+'<small>'+tag+'</small></a>';
+ }).join('')+'</div>');
+}
+function act(cmd){
+ const n=current;
+ if(cmd==='menu')$('menu').click();
+ if(cmd==='search')search();
+ if(cmd==='finish'){
+  state.done[n]=!state.done[n];save();updateNav();announce(state.done[n]?'학습 완료로 표시했습니다.':'학습 완료 표시를 해제했습니다.');
+ }
+ if(cmd==='numbers')numbers();
+ if(cmd==='nextOpen'){const q=bySet[n].find(q=>!answered(q));if(q)go(q.id)}
+ if(cmd==='reset'){
+  dialog('다시 풀기','<p>'+names[n]+'의 풀이 기록과 오답 복습 기록을 초기화할까요? 북마크와 다른 문제 세트는 유지됩니다.</p><div class="actions">'+button('취소','outline','cancel')+button('초기화','primary','clear')+'</div>');
+ }
+ if(cmd==='cancel')modal.close();
+ if(cmd==='clear'){
+  bySet[n].forEach(q=>{delete state.answers[q.id];delete state.retry[q.id];paint(q)});
+  modal.close();updateScore(n);state.pos[n]=0;save();go('tab'+n,true);announce('이 세트의 풀이 기록을 초기화했습니다.');
+ }
+ if(cmd==='score'){
+  const {ok,miss,total,remaining}=score(n);
+  dialog(cfg.names[n]+' 채점 요약',progress('정답 수',ok,total)+'<p class="revised">전체 기준 '+Math.round(ok/total*100)+'점 · 오답 '+miss+'개 · 미풀이 '+remaining+'개</p><div class="actions">'+button('닫기','outline','cancel')+'<a class="primary" href="#tab'+wrongTab+'">오답 노트</a></div>');
+ }
+ if(cmd==='retry'||cmd==='backReview'){
+  reviewing=cmd==='retry'&&pending().length>0;collection(wrongTab);window.scrollTo(0,0);$('content').focus({preventScroll:true});
+ }
+}
+function remember(){
+ if(current>0&&current<wrongTab){state.pos[current]=Math.max(0,Math.round(window.scrollY));save()}
+}
+function resolve(id){
+ return items.has(id)?panelOf(items.get(id).el):panes.some(p=>p.id===id)?Number(id.slice(3)):null;
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function show(id,restore=false,initial=false){
+ const n=resolve(id)??0;
+ clearTimeout(timer);current=n;anchor=id;reviewing=false;
+ if(n>0&&n<wrongTab)state.last=n;
+ if(sets.includes(n))state.practice=n;
+ state.view=n;
+ if(n>=wrongTab)collection(n);
+ panes.forEach((el,i)=>el.hidden=n!==i);
+ updateNav();measure();
+ document.title=cfg.title+' · '+cfg.names[n]+' | '+cfg.course;
+ const target=items.get(id)?.el;
+ const destination=target||$('content');
+ if(!initial){destination.tabIndex=-1;destination.focus({preventScroll:true})}
+ if(restore&&Number.isFinite(state.pos[n]))window.scrollTo(0,state.pos[n]);
+ else if(target)target.scrollIntoView({block:'start'});
+ else window.scrollTo(0,0);
+ save();
+}
+function go(id,top=false){
+ if(resolve(id)===null)return;
+ if(modal.open)modal.close();
+ if(!top)remember();
+ const resume=!top&&current===0&&id===$('start').hash.slice(1)&&resolve(id)===state.last;
+ if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ show(id,resume);remember();
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]');
+ if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+  const id=link.hash.slice(1);
+  e.preventDefault();
+  if(id==='top'||id==='content'){window.scrollTo(0,0);$('content').focus({preventScroll:true});return}
+  go(id);return;
+ }
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.action)act(b.dataset.action);
+ if(b.dataset.mark){
+  const id=b.dataset.mark;
+  if(state.saved[id])delete state.saved[id];else state.saved[id]=true;
+  all('[data-mark="'+id+'"]').forEach(other=>{other.setAttribute('aria-pressed',!!state.saved[id]);other.title=state.saved[id]?'북마크 해제':'북마크 추가'});
+  announce(state.saved[id]?'북마크에 저장했습니다.':'북마크에서 삭제했습니다.');
+  if(current===savedTab){collection(savedTab);$('content').focus({preventScroll:true})}
+  updateNav();save();
+ }
+});
+function historyView(){
+ const id=location.hash.slice(1)||'tab0';
+ if(id!==anchor){remember();show(id,!items.has(id))}
+}
+window.addEventListener('popstate',historyView);
+window.addEventListener('hashchange',historyView);
+window.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(remember,160)},{passive:true});
+window.addEventListener('pagehide',remember);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remember()});
+const initialId=location.hash.slice(1);
+const first=initialId||'tab'+(Number.isInteger(state.view)&&panes[state.view]?state.view:0);
+const reload=performance.getEntriesByType('navigation')[0]?.type==='reload';
+show(first,!initialId||reload,true);
+
+storage(ns+'.course',String(cfg.subjectNo));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<!-- exam-study-kit v1 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>마스터플랜과 우선순위 | ADsP 학습실</title>
+<script>
+try {
+ const t=localStorage.getItem('exam-kit.v1.cert-adsp.theme');
+ if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
+ if(localStorage.getItem('exam-kit.v1.cert-adsp.large')==='1')document.documentElement.classList.add('large');
+} catch {}
+</script>
+<style>:root{
+ color-scheme:light;--bg:#f7f8fc;--ink:#1b2135;--sub:#565e75;--faint:#697289;--paper:white;--line:#e1e5ef;--soft:#f5f6fb;
+ --accent:#6240d5;--tint:#eeeaff;--edge:#d8ceff;--ok:#087855;--good:#e9faf4;--bad:#be3844;--wrong:#fff1f1;--gold:#a35a03;--warm:#fff7e8;
+ --bar:69px;--body:.96rem;--shade:0 2px 5px #24265204;--muted:var(--sub);
+ font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif
+}
+:root.large{--body:1.1rem}
+:root[data-theme=dark]{color-scheme:dark;--bg:#131522;--ink:#f5f4ff;--sub:#c0c5dc;--faint:#a2aac5;--paper:#1d2131;--line:#333a50;--soft:#272c40;--accent:#bba9ff;--tint:#342d56;--edge:#504479;--ok:#75e1bb;--good:#123b36;--bad:#ff9aa4;--wrong:#45272f;--gold:#ffc370;--warm:#382f26}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#131522;--ink:#f5f4ff;--sub:#c0c5dc;--faint:#a2aac5;--paper:#1d2131;--line:#333a50;--soft:#272c40;--accent:#bba9ff;--tint:#342d56;--edge:#504479;--ok:#75e1bb;--good:#123b36;--bad:#ff9aa4;--wrong:#45272f;--gold:#ffc370;--warm:#382f26}}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 16px);accent-color:var(--accent);-webkit-text-size-adjust:100%}
+body,h1,h2,h3,h4,p,ul{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);line-height:1.6;letter-spacing:-.022em;word-break:keep-all;overflow-wrap:break-word}
+a,button{cursor:pointer;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;letter-spacing:inherit}
+button{background:none;padding:0;border:none}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main:focus,.pane:focus,.q-card:focus,article:focus{outline:none}
+[hidden]{display:none!important}
+.ic{height:19px;width:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.skip,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{clip-path:none;top:8px;left:8px;width:auto;height:auto;padding:10px;background:var(--paper);z-index:20}
+.bounds{width:min(1216px,94%);margin-inline:auto}
+header{height:var(--bar);position:sticky;inset-block-start:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.head,.brand,.modes,.modes a,.tools,.compare,.icon,.primary,.quiet,.outline,.to-next,.end,.quick,.mark,.d-head,.actions,footer,footer a,.q-meta,.pager,.progress-label,.summary-heading,.summary h3,.side-heading,.menu-item,.eyebrow,.hero p,.switcher{display:flex;align-items:center}
+.head{height:100%;justify-content:space-between;gap:15px}
+.brand{font-size:1.1rem;font-weight:800;gap:10px;letter-spacing:-.05em}
+.brand b{font-weight:700;color:var(--accent)}
+.modes{height:100%;gap:clamp(20px,3vw,44px)}
+.modes a{height:100%;gap:7px;font-size:.96rem;font-weight:600;color:var(--sub);position:relative}
+.modes a[aria-current]{color:var(--accent);font-weight:750}
+.modes a[aria-current]::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--accent);border-radius:3px}
+.modes small{padding:0 5px;background:var(--tint);color:var(--accent);font-size:.72rem;border-radius:5px}
+.tools,.compare{gap:5px;color:var(--sub)}
+.compare{font-size:.84rem;font-weight:600;min-height:44px;gap:6px;margin-right:6px}
+.compare .ic,.quiet .ic,footer .ic{width:16px;height:16px}
+.tools::before{content:"";order:1;height:20px;border-left:1px solid var(--line);margin-right:3px}
+.tools button{order:2}
+.icon,.mark{min-height:44px;min-width:44px;justify-content:center;border-radius:10px}
+#size{font-size:1.06rem;font-weight:700}
+#size span{font-size:.78rem;transform:translate(1px,-3px)}
+#size[aria-pressed=true],.mark[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+.mark[aria-pressed=true] .ic{fill:currentColor}
+#menu,.mobile{display:none}
+.layout{display:grid;grid-template-columns:231px minmax(0,1fr);gap:clamp(28px,3vw,48px);align-items:start;padding-top:30px}
+aside{position:sticky;top:calc(var(--bar) + 24px);max-height:calc(100vh - var(--bar) - 36px);max-height:calc(100dvh - var(--bar) - 36px);overflow-y:auto;scrollbar-width:thin}
+#side{padding:0 5px 8px 1px}
+.progress-box{padding:1px 11px 22px}
+.progress-label{justify-content:space-between;gap:8px;font-size:.87rem;color:var(--sub);font-weight:650}
+.progress-label strong{color:var(--ink);font-size:1rem}
+.progress-label b{font-variant-numeric:tabular-nums;color:var(--accent)}
+progress{display:block;appearance:none;width:100%;height:7px;border:0;border-radius:8px;overflow:hidden;background:var(--line);margin:11px 0 0}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent);border-radius:8px}
+progress::-moz-progress-bar{background:var(--accent)}
+.menu-item{min-height:44px;color:var(--sub);gap:11px;padding:8px 12px;border-radius:9px;font-weight:550;font-size:.925rem;margin:1px 0}
+.menu-item .ordinal,.menu-item .ic{width:23px;text-align:center;color:var(--faint);font-size:.81rem;font-variant-numeric:tabular-nums;letter-spacing:0;font-weight:650}
+.menu-item small{margin-left:auto;letter-spacing:0;color:var(--faint);font-size:.77rem}
+.menu-item .finished{color:var(--ok);margin-left:auto;width:17px}
+.menu-item[aria-current],.menu-item[aria-current] :is(.ordinal,small,.ic){color:var(--accent);font-weight:750}
+.menu-item[aria-current]{background:var(--tint)}
+.side-heading{margin:20px 10px 6px;border-top:1px solid var(--line);padding-top:19px;font-size:.81rem;letter-spacing:.01em;color:var(--faint);font-weight:700;justify-content:space-between}
+.side-heading button{height:44px;width:44px;display:grid;place-items:center;margin:-14px -10px}
+.side-heading .ic{width:16px}
+main,.pane,.grid>*,.summary,.card,.q-card,.formula,.equation{min-width:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:21px;min-height:232px;background:linear-gradient(109deg,#efecff 3%,#eae5ff 46%,#dcd4ff 100%);padding:30px 4.2%;display:flex;align-items:center;color:#211a48;border:1px solid #dfd9ff}
+.night .hero{background:linear-gradient(110deg,#2b2651,#43376e);color:#faf9ff;border-color:var(--edge)}
+.art{position:absolute;right:2%;height:100%;width:45%;z-index:-1;pointer-events:none}
+.eyebrow{color:var(--accent);gap:10px;font-weight:700;font-size:.84rem}
+.eyebrow span{opacity:.46;font-size:.78rem}
+h1{font-size:clamp(2.2rem,3vw,2.7rem);letter-spacing:-.06em;line-height:1.3;margin:5px 0 7px;font-weight:800}
+.hero p{font-size:.93rem;color:#565172;font-weight:500;gap:10px}
+.night .hero p{color:#e1dcff}
+.hero i{height:3px;width:3px;border-radius:50%;background:currentColor;opacity:.5}
+.primary,.outline,.quiet,.to-next,.quick{min-height:44px;line-height:1.35;justify-content:center;font-size:.895rem;gap:8px;font-weight:650;border-radius:10px;padding:10px 16px}
+.primary{background:#6642dc;color:#fff;box-shadow:0 3px 7px #6544c322}
+.hero .primary{display:inline-flex;gap:15px;margin-top:23px;padding:12px 19px}
+.outline,.quick{border:1px solid var(--line);background:var(--paper);color:var(--sub)}
+.quiet{color:var(--sub);padding:7px 10px;font-size:.85rem}
+h2{font-size:1.36rem;line-height:1.45;letter-spacing:-.045em}
+.summary-heading{justify-content:space-between;margin:23px 0 10px}
+.summary-heading button{margin-right:-8px}
+.summary-grid,.grid{display:grid;gap:15px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.summary-grid{margin-bottom:28px}
+.summary,.card,.practice,.q-card,.entry,.empty{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shade);overflow-wrap:anywhere}
+.summary{padding:20px clamp(16px,1.5vw,23px) 22px;transition:box-shadow .16s,border-color .16s}
+.summary h3{font-size:1.05rem;gap:10px;letter-spacing:-.035em}
+.tile{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;flex:none}
+.tile .ic{height:21px;width:21px;stroke-width:2}
+.color0{background:#eee8ff;color:#6942d5}.color1{background:#e4f0ff;color:#246bce}.color2{background:#dff6ed;color:#058463}.color3{background:#fff0db;color:#c66a09}.color4{background:#ffe8ed;color:#ce486c}.color5{background:#e5edff;color:#4c5cda}
+.summary h3>.ic{margin-left:auto;width:16px;color:var(--faint)}
+.summary p{color:var(--sub);font-size:calc(var(--body) - .055rem);margin-top:14px;line-height:1.85;letter-spacing:-.024em}
+.summary b{color:var(--ink)}
+.card{padding:clamp(18px,2vw,28px);font-size:var(--body);line-height:1.78}
+.card+.card,.card+.grid,.grid+.card{margin-top:18px}
+.card h2{font-size:1.16rem;margin-bottom:13px}
+.to-next{margin:20px 0 0 auto;color:var(--accent);width:fit-content;background:var(--tint)}
+footer{justify-content:space-between;gap:12px;margin:35px 0 0;border-top:1px solid var(--line);padding:20px 0 38px;color:var(--faint);font-size:.8rem}
+footer a{gap:5px;min-height:44px}
+.lesson-heading{margin:0 0 21px;display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px}
+.lesson-heading .eyebrow{width:100%}
+.lesson-heading h2,.practice h2,.collection h2{font-size:1.68rem}
+.pct,.q-ref,.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);background:var(--tint);padding:3px 9px;border-radius:7px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card h3{font-size:1.18em;display:flex;align-items:center;gap:10px;line-height:1.45;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.no,.q-num{font-weight:750;color:var(--accent);flex:none;letter-spacing:0}
+.stars{font-size:.8rem;letter-spacing:.03em;flex:none;color:#ec9e15}
+.card h4{font-size:1.02em;color:var(--accent);margin:22px 0 7px}
+.card .mark,.q-meta .mark{margin:-5px -6px -5px auto;color:var(--faint);flex:none}
+.concept-list{list-style:none;padding-left:18px}
+.concept-list li{margin:6px 0;position:relative}
+.concept-list>li::before{content:"";width:5px;height:5px;background:var(--accent);border-radius:50%;position:absolute;left:-16px;top:.76em}
+.sub{list-style:disc;padding-left:18px;color:var(--sub)}
+.table-wrap{max-width:100%;overflow:auto;border-radius:10px;border:1px solid var(--line);margin:10px 0 14px}
+table{width:100%;border-collapse:separate;border-spacing:0;line-height:1.62;font-size:.94em}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;background:var(--paper)}
+th[scope=col]{background:var(--tint);color:var(--accent);font-weight:700}
+th[scope=row]{font-weight:600;min-width:7em}
+tr:nth-child(even) :is(td,th[scope=row]){background:var(--soft)}
+tbody tr:last-child>*{border-bottom:none}
+.table-wrap.wide{max-height:65vh}
+.wide thead th{position:sticky;top:0;z-index:2}
+.wide tr>:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 var(--line)}
+.wide thead th:first-child{z-index:3}
+.hint{color:var(--faint);font-size:.79rem;display:flex;align-items:center;gap:6px}
+.hint .ic{width:16px}
+.formula,.tip,.caution,.tree{padding:15px 18px;background:var(--tint);border-radius:11px;margin-top:14px}
+.formula{display:grid;gap:18px;color:var(--accent);border:1px solid var(--edge)}
+.equation{display:flex;flex-wrap:wrap;align-items:center;gap:7px;line-height:1.45}
+.eq-name{font-weight:700;margin-right:5px}
+.eq-line-break{flex-basis:100%}
+.frac{display:inline-grid;text-align:center;min-width:4.5em;line-height:1.3;vertical-align:middle}
+.num{border-bottom:1.6px solid;padding:0 5px 4px}.den{padding:4px 5px 0}
+sup,sub{font-size:.73em;line-height:0}
+.tip{background:var(--warm);font-size:.94em}
+.tip-label,.caution-label{display:block;color:var(--gold);font-weight:700}
+.caution{color:var(--bad);background:var(--wrong)}
+.caution-label{color:inherit}
+.tree{background:var(--soft);font-size:.94em}
+.tree ul{list-style:none;border-left:2px solid var(--edge);padding-left:16px}
+.tree>ul{padding-left:0;border-left:none}
+.tree li{margin:5px 0}
+.root,.branch,.badge-node{border-radius:5px;font-weight:650;background:var(--tint);color:var(--accent);display:inline-block;padding:3px 8px}
+.root{background:#6745db;color:white}.badge-node{font-size:.87em;margin-left:5px}
+.end{justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.end [aria-pressed=true]{color:var(--ok);background:var(--good)}
+.practice,.entry,.empty{padding:22px 24px}
+.actions,.q-meta,.pager,.d-head,.quick{gap:9px;flex-wrap:wrap}
+.actions{margin:10px 0 14px}.actions .quiet{margin-left:auto}
+.practice .progress-label,.practice p,.collection p{margin-top:10px;font-size:.92rem}
+.practice .progress-label,.small{flex-wrap:wrap}
+.small,.entry small,.collection p,.practice p,.empty p{color:var(--sub);font-size:.91rem}
+.q-card{padding:clamp(16px,2vw,25px);margin-bottom:16px;font-size:var(--body)}
+.q-meta{font-size:.89em;color:var(--sub);margin-bottom:15px}
+.q-meta .mark{margin-block:-7px}
+.q-num{font-size:1.1em}
+.q-text{font-weight:650;line-height:1.78;margin-bottom:15px}
+.q-options{display:grid;gap:8px}
+.q-option{min-height:48px;background:var(--soft);border:1px solid var(--line);border-radius:10px;text-align:left;padding:11px 15px;line-height:1.65;font-size:.97em}
+.q-option.correct,.ok{color:var(--ok);background:var(--good);border-color:var(--ok)}
+.q-option.wrong,.bad{color:var(--bad);background:var(--wrong);border-color:var(--bad)}
+.q-option.correct{font-weight:650}
+@media(forced-colors:active),(prefers-contrast:more){
+ .q-option.correct{outline:2px solid currentColor}
+ .q-option.wrong{outline:2px dashed currentColor}
+}
+.explain:not(.visible){display:none}
+.explain{margin-top:13px;line-height:1.76;font-size:.96em;padding:12px 15px;background:var(--tint);border-inline-start:3px solid var(--accent);border-radius:10px}
+.detail-links{display:flex;gap:15px;flex-wrap:wrap;margin-top:10px}
+.detail-links a{font-size:.9em;color:var(--accent);padding:10px 0;font-weight:650}
+.collection{margin:8px 0 24px}
+.collection .eyebrow{margin-bottom:8px}
+.empty{text-align:center;padding:48px 20px}
+.empty h3{margin:12px 0 6px}
+.empty>a{margin:22px auto 0;width:fit-content}
+.empty>.ic{width:32px;height:32px;color:var(--accent)}
+.entry{display:flex;align-items:center;gap:12px;margin:9px 0}
+.entry a{flex:1;min-width:0}
+.entry strong{display:block;font-size:var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entry small{color:var(--accent);font-size:.8rem}
+#unsaved{color:var(--bad);padding:12px;margin-bottom:10px;background:var(--wrong)}
+dialog{border:1px solid var(--line);color:var(--ink);background:var(--paper);padding:0;border-radius:19px;width:min(480px,93vw);max-height:86vh;max-height:86dvh;box-shadow:0 28px 90px #0906263d;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(16,18,39,.43)}
+dialog::backdrop{overscroll-behavior:contain;overflow:hidden}
+.d-head{justify-content:space-between;position:sticky;top:0;z-index:2;padding:12px 15px 10px 22px;background:var(--paper);border-bottom:1px solid var(--line)}
+.d-head h2{font-size:1.15rem}
+#d-body{padding:18px 22px 24px}
+#d-body .actions{justify-content:flex-end;margin-bottom:0}
+#d-body input{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:1rem;margin-bottom:12px;color:var(--ink)}
+#d-body .entry{padding:10px 12px}
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:7px;margin-top:16px}
+.pager a{min-height:44px;display:grid;place-items:center;align-content:center;border:1px solid var(--line);font-size:.9rem;border-radius:9px;font-weight:650}
+.pager small{font-size:.68rem}
+#modal.drawer{margin:0;width:min(360px,94vw);height:100vh;height:100dvh;max-height:100dvh;border-radius:0 18px 18px 0}
+.quick{justify-content:space-between;margin:0 0 16px;width:100%;font-size:.88rem}
+.quick .ic{width:17px}
+@media(hover:hover){
+ .icon:hover,.mark:hover,.quiet:hover,.menu-item:hover,.outline:hover,.pager a:hover,.entry:hover{background:var(--tint);color:var(--accent)}
+ .summary:hover,.q-option:hover:not(:disabled){border-color:var(--accent);box-shadow:0 4px 14px #5942af12}
+ .primary:hover{background:#5130bd}.compare:hover,.modes a:hover,footer a:hover{color:var(--accent)}
+}
+@media(max-width:1180px){
+ .layout{grid-template-columns:206px minmax(0,1fr);gap:24px}
+ .summary-grid{gap:12px}.summary{padding:17px 15px}.summary h3{gap:7px;font-size:.98rem}
+ .summary p{font-size:calc(var(--body) - .095rem)}
+}
+@media(max-width:1060px){
+ .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .brand{font-size:1rem}.modes{gap:19px}.modes a{font-size:.9rem}.tools{gap:1px}
+ .summary p{font-size:var(--body)}.grid{grid-template-columns:1fr}
+}
+@media(max-width:930px){
+ aside,.tools::before,.long{display:none}
+ .mobile:not(:empty){display:block}
+ #menu{display:flex;margin-left:-10px}
+ .layout{display:block;padding-top:20px}
+ .head{gap:5px}
+ .modes a>.ic{display:none}
+ .brand svg{width:29px}
+ .brand{gap:7px}.compare{margin:0 4px}
+ #mobileProgress{margin:16px 4px 0}
+ #mobileProgress .progress-box{padding:0}
+ .summary-heading{margin-top:17px}
+}
+@media(max-width:790px){
+ :root{--bar:102px}
+ .head{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:55px 46px;gap:0 5px}
+ .modes{grid-row:2;grid-column:1/-1;justify-content:space-around;gap:0}
+ .modes a{justify-content:center;flex:1;height:100%;font-size:.92rem;gap:5px}
+ .modes a>.ic{display:block;width:17px}
+ .tools{margin-right:-7px}
+ .brand{width:fit-content}
+ .hero{min-height:210px;padding:24px 27px}
+ .art{right:0}
+ .hero .primary{margin-top:17px}
+ .summary{padding:18px}
+ .summary p{font-size:calc(var(--body) - .04rem)}
+ .formula{padding:14px}
+ .eq-name{flex-basis:100%}
+ .equation{gap:5px}
+}
+@media(max-width:600px){
+ .bounds{width:calc(100% - 32px)}
+ .head{width:calc(100% - 28px)}
+ .brand svg,.modes a>.ic{display:none}
+ .modes a{font-size:.865rem;white-space:nowrap;gap:3px}
+ .modes small{font-size:.66rem;padding:0 4px}
+ .hero{padding:20px;min-height:190px;border-radius:17px}
+ h1{font-size:2rem;margin:2px 0 6px}
+ .hero p{font-size:.805rem;letter-spacing:-.04em;gap:6px}
+ .hero .primary{padding:10px 14px;font-size:.85rem;gap:10px;margin-top:15px}
+ .art{width:50%;top:9%;right:-5%;height:82%}
+ .layout{padding-top:14px}
+ .summary-grid{grid-template-columns:1fr;margin-bottom:18px}
+ .summary{padding:17px 19px}.summary h3{font-size:1.02rem;gap:10px}
+ .summary p{margin-top:9px;line-height:1.75}
+ .tile{height:32px;width:32px;border-radius:9px}
+ .lesson-heading h2,.practice h2,.collection h2{font-size:1.34rem}
+ .lesson-heading{margin-bottom:15px}
+ .card,.practice,.entry,.q-card{padding:16px}
+ .card h3{font-size:1.05em;gap:6px;flex-wrap:wrap}
+ .card h3 .no{align-self:flex-start}
+ .card h3 .ct{flex:1;min-width:4em}
+ .card h3 .stars{font-size:.68rem}
+ .q-meta{gap:6px;font-size:.79em}
+ .q-option{padding:10px 12px}
+ .q-text{line-height:1.68}
+ .actions,.end{gap:6px}
+ .actions :is(button,a),.end :is(button,a){font-size:.81rem;padding:8px 10px;gap:5px}
+ .progress-label{font-size:.82rem}.progress-label strong{font-size:.9rem}
+ .outline .ic,.actions .ic,.end .ic{width:15px}
+ .tip,.tree,.caution{padding:12px}
+ .tree ul{padding-left:10px}.tree>ul{padding-left:0}
+ th,td{padding:9px}
+ .wide tr>:first-child{min-width:0;width:5.7em;max-width:6.1em}
+ .table-wrap{margin-bottom:14px}
+ footer{font-size:.74rem}
+}
+@media(max-width:460px){
+ .hero p{flex-wrap:wrap;max-width:166px;row-gap:0}
+ .hero p i:last-child{display:none}
+ .art{width:54%;top:8%;right:-6%}
+ .hero .primary{margin-top:12px}
+ .hero{padding:17px}
+ .modes small{display:none}
+}
+@media(max-width:370px){
+ .brand{font-size:.89rem}.compare .ic{display:none}
+ .hero{padding:14px}.art{width:48%;right:-4%;top:4%}
+ .modes a{font-size:.815rem}
+ .actions .ic,.end .ic{display:none}
+ .actions :is(button,a){font-size:.78rem;padding-inline:8px}
+ .tools button{min-width:42px}
+ .card,.q-card{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ :root,html[data-theme],:root:not([data-theme]){color-scheme:light;--paper:white;--ink:black;--sub:#333;--accent:#333;--soft:white;--tint:white;--line:#999;--bg:white;--body:10pt}
+ .bounds,.layout{width:100%;display:block;padding:0;margin:0}
+ header,aside,footer,.art,.mobile,.hero a,.to-next,.mark,.end,.actions,.hint,.summary-heading button,.detail-links,.collection-pane,dialog,#unsaved,.practice p,.practice progress,.practice .progress-label{display:none!important}
+ main>.pane:not(.collection-pane),.pane .q-card[hidden],.explain:not(.visible){display:block!important}
+ .pane+.pane{break-before:page}
+ .card,.q-card,.summary,.practice,.hero{padding:10px;box-shadow:none;display:block;background:white!important;color:black!important}
+ .hero{min-height:auto}.hero p{color:#333!important}
+ .grid{display:block}.summary-grid{grid-template-columns:1fr 1fr}.summary p{font-size:10pt}
+ .table-wrap,.table-wrap.wide{overflow:visible;max-height:none}
+ table{min-width:0!important;table-layout:auto!important}
+ th,td,.wide tr>:first-child{position:static!important;min-width:0;box-shadow:none}
+ .q-card,.summary,.formula,tr{break-inside:avoid}
+ h2,h3,h4{break-after:avoid}
+ .q-option{min-height:0;padding:4px 8px;border:1px solid #bbb;color:black!important;background:white!important}
+ .q-option[data-answer-key]{border-color:#333;font-weight:bold}
+ .explain{padding:5px}
+}
+
+.revised{margin-top:20px}
+.actions button:disabled{opacity:.56}
+@media screen and (max-width:460px){.hero p{display:block;max-width:166px}.hero p i{display:inline-block;vertical-align:middle;margin:0 6px}.hero p i:last-child{display:block;opacity:0;height:0}}
+@media print{.night .hero,.night .hero p{color:black!important}.pane.collection-pane{display:none!important}}
+/* Course catalogue and mock exam */
+h1,h2,h3,.menu-item,.hero-copy,.brand span,.modes a{overflow-wrap:anywhere}
+.brand{min-width:0}
+.brand span{max-width:14rem;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.brand svg{flex:none}
+.hero-copy{max-width:59%}
+.summary-grid:empty{display:none}
+.resources{margin-top:24px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.resources h2{font-size:1rem;margin-bottom:7px}
+.resources p,.resources a{font-size:.9rem;color:var(--sub);overflow-wrap:anywhere}
+.resources a{text-decoration:underline}
+.card .formula p{overflow-wrap:anywhere;color:var(--sub);font-size:.9em}
+.card .equation{overflow-wrap:anywhere}
+.catalog,.exam{max-width:1020px;margin:28px auto 0;width:min(92%,1020px)}
+.catalog section,.exam section{margin:22px auto 0}
+.catalog h2{margin-bottom:14px}
+.catalog .hero{min-height:214px}
+.catalog .hero-copy{max-width:62%}
+.catalog .hero p{display:block;max-width:100%}
+.catalog .summary p{line-height:1.6}
+.catalog .summary h3{align-items:flex-start}
+.catalog .tag{margin-bottom:14px}
+.catalog .small{margin:10px 0}
+.catalog .summary .meta{font-size:.825rem;color:var(--faint);margin-top:14px}
+.catalog .summary-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}
+#last{font-weight:700}
+.exam{max-width:820px}
+.exam h1{font-size:clamp(1.55rem,4vw,2rem)}
+.exam .practice{margin-bottom:16px}
+.exam .q-meta{justify-content:space-between}
+.exam .pager{grid-template-columns:repeat(auto-fit,minmax(49px,1fr));padding:10px 2px}
+.exam .pager a[aria-current]{border:2px solid var(--accent);font-weight:800}
+.exam .pager a.flag{color:var(--gold);background:var(--warm)}
+.exam .pager a.picked{background:var(--tint);color:var(--accent)}
+.exam .answers{margin-block:16px}
+.exam details>summary{min-height:44px;cursor:pointer;font-size:.94rem;font-weight:650;padding:9px 0}
+.exam .q-option{display:flex;align-items:baseline;gap:10px;cursor:pointer;overflow-wrap:anywhere}
+.exam .q-option:has(input:checked){background:var(--tint);border-color:var(--accent);font-weight:650}
+.exam input{flex:none;transform:scale(1.2)}
+.exam fieldset{border:none;min-width:0;padding:0;margin:0}
+.exam legend{max-width:100%;padding:0}
+.exam .switcher{justify-content:space-between;gap:8px;flex-wrap:wrap}
+.exam .switcher button[aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:var(--edge)}
+.exam .switcher button:disabled{opacity:.45}
+.exam .clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.exam .report{display:grid;gap:10px}
+.exam .q-option:disabled{opacity:1}
+.exam .q-card .explain{display:block}
+.exam .q-card .q-options div{cursor:default}
+.exam .review-link{display:block;color:var(--accent);margin-top:14px;width:fit-content;font-weight:650}
+.exam h2:focus{outline:none}
+.empty .actions{justify-content:center}
+.exam legend{width:100%}
+.exam .q-card .q-options div{display:block}
+.exam .q-card .q-options div.correct{font-weight:650}
+.table-wrap caption{text-align:left;font-weight:650;padding:10px 13px}
+.summary h3,.summary p,.lesson-heading h2,.entry strong,.q-text,.q-option,.formula,.progress-label{overflow-wrap:anywhere}
+.modes a{white-space:nowrap}
+.summary .tile{flex-shrink:0}
+@media(max-width:790px){
+ .head:not(:has(#menu)) .brand{grid-column:1/3;grid-row:1}
+ .head .tools{grid-column:3;grid-row:1}
+}
+@media(max-width:1050px){.brand span{max-width:10rem}}
+@media(max-width:790px){.brand span{max-width:42vw}.catalog,.exam{margin-top:15px}.hero p{display:block;max-width:100%}.hero .primary{max-width:100%}.hero h1{font-size:1.85rem}.hero-copy{max-width:62%}.hero .art{width:46%}}
+@media(max-width:480px){.hero-copy,.catalog .hero-copy{max-width:70%}.hero h1{font-size:1.6rem}.hero .art{width:42%;right:-5%}.exam .switcher{gap:5px}.exam .switcher button{font-size:.81rem;padding-inline:10px}}
+@media print{.catalog,.exam{width:100%;margin-top:0}.exam .switcher,.exam details{display:none}}
+
+
+:root{--shade:0 3px 9px #28224a04;--body:1rem}
+:root.large{--body:1.14rem}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.025em}
+.brand span{letter-spacing:-.04em}
+.brand svg{display:block}
+body:not(.note-body) .head{max-width:1060px}
+body:not(.note-body) .head .modes{gap:clamp(20px,3.1vw,44px)}
+body:not(.note-body) .head .modes a{font-size:.93rem}
+.catalog,.exam{max-width:1060px;width:min(92%,1060px);margin:32px auto 0}
+.hero{background:linear-gradient(107deg,#f1efff,#e7e2ff 52%,#e0d9ff);border-color:#ded7fd}
+.hero .art{right:2%;width:44%;height:100%;top:0}
+.hero-copy{max-width:58%}
+.hero h1{letter-spacing:-.055em}
+.hero p{line-height:1.65;font-size:calc(var(--body) - .04rem)}
+.catalog .hero{min-height:262px;padding:34px 4.4%}
+.catalog .hero h1{font-size:clamp(2rem,4vw,2.78rem);margin:6px 0 10px;letter-spacing:-.052em}
+.catalog .hero .primary{margin-top:22px}
+.hero .eyebrow{font-weight:750}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.catalog .shelf section{width:100%;min-width:0;margin-top:30px}
+.catalog h2,.imagelist h2{display:flex;align-items:center;gap:11px;font-size:1.22rem}
+.unit{display:flex;height:calc(100% - 50px);flex-direction:column;justify-content:space-between;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:0 4px 14px #25215c04;overflow:hidden}
+.unit-link{padding:25px 26px;display:flex;flex:1;flex-direction:column;align-items:stretch}
+.unit-link:focus-visible,.shortcuts a:focus-visible{outline-offset:-4px}
+.unit-link .tag{align-self:flex-start;margin-bottom:10px}
+.unit-link h3{font-size:1.45rem;display:flex;align-items:center;justify-content:space-between;letter-spacing:-.04em;line-height:1.4}
+.unit-link h3 svg{width:23px;height:23px;color:var(--accent)}
+.unit-link p,.info p,.imagelist p,.modebottom p,#d-body p{font-size:calc(var(--body) - .08rem);color:var(--sub);line-height:1.75;margin-top:7px}
+.unit-link p{margin-bottom:27px}
+.unit-link .progress-label{margin-top:auto;font-weight:500}
+.unit-link .progress-label b{font-size:.88rem}
+#mocks .unit{--accent:var(--ok);--tint:var(--good)}
+.shortcuts{display:flex;align-items:center;border-top:1px solid var(--line);color:var(--sub)}
+.shortcuts a{display:flex;gap:8px;align-items:center;justify-content:center;min-height:54px;font-weight:600;font-size:.88rem;flex:1}
+.shortcuts a .ic{height:17px;width:17px}
+.shortcuts:before{content:"";height:18px;border-right:1px solid var(--line);order:1}
+.shortcuts a:last-child{order:2}
+.unit-link:hover h3,.shortcuts a:hover{color:var(--accent)}
+.shortcuts a:hover{background:var(--tint)}
+.unit:has(.unit-link:hover){border-color:var(--edge);box-shadow:0 5px 18px #3520760a}
+.catalog footer{margin-top:28px;padding-top:14px}
+.catalog footer .quiet{white-space:nowrap;padding:0 2px}
+.summary p{line-height:1.68}
+.summary h3{font-size:1.01rem}
+.note-body .summary h3{gap:7px}
+.note-body .summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.note-body .hero{min-height:222px}
+.note-body .hero-copy p{max-width:none}
+.note-body .hero-copy a{max-width:100%}
+.card>p+p,.card>p+.concept-list,.card>.formula+p,.card>.rbar+p,.card>.rpanel+p{margin-top:14px}
+.bridge{display:flex;align-items:center;gap:14px;padding:16px 19px;background:var(--tint);color:var(--accent);font-weight:700;font-size:.96rem;border-radius:14px}
+.bridge .ic:last-child{margin-left:auto}
+.bridge small{font-size:.82rem;margin-inline-start:10px;white-space:nowrap}
+.bridge:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.resources{background:transparent;border:0;padding:0 3px}
+.resources h2{font-size:.88rem}
+.resources p{font-size:.82rem}
+.rpanel,.experiment,.plots figure{padding:18px;margin:16px 0 0;background:var(--soft);border-radius:14px}
+.experiment figcaption{display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:8px;flex-wrap:wrap}
+.experiment figcaption span{color:var(--sub);font-size:.82rem;font-weight:500}
+.experiment svg{display:block;width:min(100%,500px);margin:10px auto 16px}
+.experiment label{display:flex;align-items:center;gap:8px;font-size:.9em;font-weight:650}
+.experiment input{min-width:0;height:44px;flex:1;cursor:pointer}
+.experiment output{display:block;font-weight:700;font-size:.92em;color:var(--accent);text-align:center;padding:10px 5px;border-radius:9px;background:var(--paper)}
+.rpanel pre{font-size:.88em;white-space:pre-wrap;overflow-wrap:anywhere;background:#20223d;color:#edeaff;padding:12px;border-radius:9px;margin:0 auto 14px}
+.rpanel table{font-variant-numeric:tabular-nums;min-width:35em!important}
+.rpanel :is(td,th){white-space:nowrap;text-align:right;vertical-align:middle;padding:7px 11px}
+.rpanel th:first-child{text-align:left;width:7em;max-width:none}
+.rpanel th[scope=row]{padding:0 4px}
+.rpanel button{padding:5px 7px;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--accent);font-weight:700}
+.rpanel tr.selected :is(th,td){background:var(--tint);color:var(--accent);font-weight:700}
+#meaning{font-size:.94em;padding:13px;border-left:3px solid var(--accent);background:var(--paper);border-radius:9px;line-height:1.7}
+.stats{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:.83em;margin-top:12px;color:var(--sub)}
+.rbar{display:flex;margin:18px 0 4px;border-radius:8px;overflow:hidden;color:white;font-size:.83em;font-weight:700}
+.rbar span{text-align:center;padding:10px 0;background:#6440ce;width:83.69%}
+.rbar span+span{background:#525679;width:16.31%}
+.plots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.plots figure{margin:0;text-align:center;padding:12px}
+.plots figcaption{font-size:.87em;color:var(--sub);font-weight:650}
+.plots svg{width:100%;max-width:240px}
+.exam:not(:has(.playgrid)){max-width:850px}
+.exam .hero{min-height:198px;padding:26px 4.6%}
+.exam .hero h1{line-height:1.26;font-size:2rem}
+.exam .hero .art{width:42%}
+.exam section{margin:18px auto 0}
+.welcome,.info,.imagelist{padding:23px 26px}
+.modepair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.modepair button{font-size:1em;display:grid;text-align:left;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px 19px}
+.modepair button .ic{grid-row:1/3;width:24px;height:24px}
+.modepair small{color:var(--sub);font-size:.84em}
+.modepair [aria-pressed=true],.filters [aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.modebottom{display:flex;align-items:center;gap:16px;justify-content:space-between}
+.modebottom p{margin:0;font-size:.86em}
+.modebottom button{white-space:nowrap}
+.subjectlist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.subjectlist>div{display:flex;flex-direction:column;align-items:flex-start;background:var(--soft);border-radius:12px;padding:14px 18px;gap:2px}
+.subjectlist :is(small,span),.credit{font-size:.84em;color:var(--sub)}
+.subjectlist small{color:var(--accent);font-weight:700}
+.subjectlist span{border-radius:6px}
+.subjectlist span:is(.ok,.bad){padding:2px 7px}
+.subjectlist .bad{color:var(--bad)}.subjectlist .ok{color:var(--ok)}
+.imagelist h2{margin-bottom:0}
+.imagelist .ic,.keytip svg{color:var(--accent)}
+.credit{margin-top:22px;text-align:center}
+.imgnums{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:9px;margin-top:14px}
+.imgnums button{padding-inline:6px}
+.playgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.board{padding:18px;position:sticky;top:calc(var(--bar) + 12px);max-height:calc(100dvh - var(--bar) - 20px);overflow:auto}
+.exam .board .progress-label{margin-top:0}
+.exam .pager{grid-template-columns:repeat(5,minmax(0,1fr));padding:0;gap:6px;margin-top:12px}
+.exam .pager button{border-radius:9px;color:var(--sub);font-size:.85rem;display:grid;align-content:center;justify-items:center;min-height:44px;border:1px solid var(--line);line-height:1.35;font-weight:700}
+.exam .pager button small{font-weight:500;font-size:.65rem}
+.pager button.flag{background:var(--warm);color:var(--gold)}
+.pager button.picked{background:var(--tint);color:var(--accent)}
+.pager button.ok{color:var(--ok)}.pager button.bad{color:var(--bad)}
+.pager button[aria-current],.pager button:hover{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.crumb,.numbers-head,.keytip,.exam .review-link{display:flex;align-items:center;gap:8px;font-size:.89rem;font-weight:600}
+.crumb,.numbers-head{justify-content:space-between;color:var(--sub)}
+.crumb{margin-bottom:8px}
+.crumb button{margin-left:-8px}
+.numbers-head{margin-top:15px}
+.numbers-head span{font-size:.75rem}
+.shortcuts2{margin:13px 0 8px}
+.shortcuts2 button{flex:1;font-size:.8rem;min-height:44px;padding:7px}
+.finish{width:100%}
+.play .q-num span{font-size:.82em;color:var(--sub);letter-spacing:-.02em;margin-inline-start:8px}
+.flagbutton{font-size:.82em;padding:8px 11px}
+.play .q-text,.exam .q-text{margin:16px 0;font-size:1.08em;letter-spacing:-.02em}
+.exam .answers{margin-block:0}
+.given{background:var(--soft);border:1px solid var(--line);padding:13px 16px;margin-bottom:16px;font-size:.97em;border-radius:9px;line-height:1.75}
+.stepbar{margin-top:20px}.stepbar button:first-child,.stepbar button:last-child{min-width:84px}
+.picture{width:100%;display:block;position:relative;background:white;margin:0 0 16px;border-radius:12px;overflow:hidden;border:1px solid var(--line);padding:10px;cursor:zoom-in}
+.picture img{max-width:100%;max-height:400px;height:auto;object-fit:contain;display:block;margin:auto}
+.picture span{display:flex;margin:4px 0 0 auto;font-size:.8rem;gap:5px;width:fit-content;align-items:center;color:#5335b4;font-weight:700}
+.picture span svg{width:15px}
+.lightbox{width:min(94vw,1100px);max-width:96vw;max-height:94dvh}
+.lightbox #d-body{padding:0}
+#imgarea{background:white;overflow:auto;max-height:calc(94dvh - 160px);overscroll-behavior:contain}
+#imgarea img{display:block}
+.zoombar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px}
+.exam .explain p{margin-top:6px}
+.exam .explain{overflow-wrap:anywhere}
+.keytip{border-top:1px solid var(--edge);margin-top:12px;padding-top:12px}
+.exam .review-link{min-height:44px}
+.exam .q-option{min-width:0}
+.exam .q-option span{min-width:0}
+.exam .q-option>span:first-child{flex:none}
+.resultbox .switcher{margin-top:16px}
+.filters{margin:16px 0}
+.exam .q-num{font-size:1.12em}
+.running .exam{margin-top:10px}
+#report .q-card .q-meta{margin-bottom:6px}
+#question:focus{outline:none}
+@media(max-width:1140px){.note-body .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:950px){.playgrid{grid-template-columns:minmax(0,1fr) 286px}.board{padding:12px}.unit-link{padding:21px}.shelf{gap:16px}.unit-link h3{font-size:1.28rem}}
+
+
+@media(max-width:790px){
+ .catalog,.exam{margin-top:16px;width:calc(100% - 32px)}
+ body:not(.note-body) .head .modes{gap:0}
+ .shelf{grid-template-columns:1fr;gap:0}
+ .catalog .shelf section{margin-top:20px}
+ .unit-link{padding:18px}
+ .unit-link p{margin-bottom:16px}
+ .catalog .hero{min-height:210px;padding:23px}
+ .catalog h2{margin-bottom:9px;font-size:1.1rem}
+ .unit{height:auto}
+ .modebottom{display:block}
+ .modebottom button{margin-top:12px;width:100%}
+ .playgrid{grid-template-columns:1fr;gap:0}
+ .running .exam .board{position:static;max-height:none;overflow:visible;padding:16px}
+ .running .exam .board>.progress-label{margin:0;position:fixed;top:var(--bar);left:0;width:100%;background:var(--paper);border-bottom:1px solid var(--line);padding:6px 16px;z-index:5}
+ .running .exam .board>.progress-label strong{font-size:.86rem}
+ .running .board #bar{position:fixed;top:calc(var(--bar) + 33px);height:3px;z-index:6;left:0;margin:0}
+ .running .exam{margin-top:45px}
+ .running{scroll-padding-top:calc(var(--bar) + 45px)}
+ .numbers-head{margin:0}
+ .modepair button{padding:12px}
+ .subjectlist>div{padding:12px}
+ .modepair button .ic{width:20px}
+ .catalog .hero h1{font-size:1.85rem}
+ .catalog .hero .art{right:-1%}
+ .note-body .hero .art{right:-2%}
+ .hero-copy p,.catalog .hero-copy p,.note-body .hero-copy p{font-size:calc(var(--body) - .18rem)}
+}
+@media(max-width:600px){
+ .note-body .summary-grid{grid-template-columns:1fr;gap:10px}
+ .catalog .hero{padding:19px;min-height:190px}
+ .catalog .hero .art,.note-body .hero .art{width:46%;right:-4%;top:0}
+ .catalog .hero h1{font-size:1.62rem}
+ .hero .eyebrow{font-size:.72rem;gap:5px}
+ .hero-copy,.catalog .hero-copy{max-width:62%}
+ .hero-copy p,.catalog .hero-copy p,.note-body .hero-copy p{font-size:calc(var(--body) - .21rem);letter-spacing:-.045em}
+ .hero p br{display:none}
+ .hero-copy .primary{padding:10px 12px;font-size:.82rem;gap:6px}
+ .catalog .hero-copy .primary{margin-top:15px}
+ .catalog .hero-copy p{max-width:14em}
+ .note-body .hero{min-height:180px}
+ .note-body .hero-copy p{max-width:11em}
+ .hero .eyebrow{display:block}
+ .hero .eyebrow span{margin:0 2px}
+ .summary h3{font-size:1rem}
+ .bridge{gap:8px;font-size:.88rem;padding:12px}
+ .bridge small{display:block;margin:2px 0}
+ .unit-link h3{font-size:1.24rem}
+ .unit-link p,.unit-link .progress-label{font-size:calc(var(--body) - .15rem)}
+ .shortcuts a{font-size:.84rem;min-height:47px}
+ .catalog footer{font-size:.72rem;gap:6px;margin:20px 0 0}
+ .exam .hero h1{font-size:1.55rem}
+ .exam .hero{min-height:164px;padding:18px}
+ .exam .hero .art{right:-2%}
+ .exam .hero-copy{max-width:65%}
+ .exam .card{padding:16px}
+ .exam .card h2{font-size:1.02em}
+ .exam .card+.card{margin-top:12px}
+ .modepair{gap:8px}
+ .modepair button{display:flex;flex-direction:column;gap:4px;font-size:.95em;align-items:flex-start}
+ .modepair button small{line-height:1.5;font-size:.83em;letter-spacing:-.035em}
+ .subjectlist{gap:6px}
+ .subjectlist>div{padding:9px 8px;font-size:.8em}
+ .subjectlist span{font-size:.86em}
+ .imgnums{grid-template-columns:repeat(5,1fr)}
+ .rpanel,.experiment{padding:11px}
+ .rpanel table{font-size:.82em}
+ .rpanel :is(td,th){padding-inline:9px}
+ .rpanel .wide tr>:first-child{width:6em;max-width:none}
+ .plots{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .plots figure{padding:6px 2px}
+ .plots figcaption{font-size:.72em;letter-spacing:-.06em}
+ .rbar{font-size:.73em}
+ .rbar span+span{min-width:51px}
+ .play .q-num span{margin-left:4px;font-size:.73em}
+ .play .q-text,.exam .q-text{font-size:1em;margin:13px 0}
+ .exam .q-option{font-size:.95em}
+ .exam .q-card{padding:15px}
+ .exam .q-option{gap:7px}
+ .stepbar button:first-child,.stepbar button:last-child{min-width:64px}
+ .filters button{font-size:.75rem;padding-inline:8px}
+ .picture{padding:5px}
+ .lightbox .d-head{display:grid;grid-template-columns:1fr auto;padding:8px 9px 8px 14px}
+ .lightbox .d-head h2{font-size:.91em}
+}
+@media(max-width:370px){
+ .hero .art,.note-body .hero .art,.catalog .hero .art{width:43%;right:-5%}
+ .hero .eyebrow{font-size:.68rem}
+ .catalog .hero,.exam .hero{padding:14px}
+ .hero-copy .primary{font-size:.79rem}
+ .exam .hero h1{font-size:1.35rem}
+ .modepair button{padding:9px}
+ .exam .card,.exam .q-card{padding:12px}
+ .subjectlist>div{font-size:.74em}
+ .exam .pager{gap:4px}
+ .exam .board{padding:12px!important}
+ .exam .switcher{gap:4px}
+ .play .q-num span{font-size:.69em}
+ .exam .switcher .flagbutton{padding:7px 9px}
+ .brand{gap:4px}
+ body:not(.note-body) .head .modes a{font-size:.84rem}
+ .unit-link .progress-label{font-size:.78rem}
+ .rbar{font-size:.69em}
+}
+@media print{.bridge,.experiment input,.modepair,.modebottom,.imgnums,.filters,.board,.picture span,.crumb{display:none!important}.rpanel table{min-width:0!important}.playgrid{display:block}.rpanel,figure,.plots{break-inside:avoid}#report .q-card{break-inside:auto}.picture img{max-height:260px}.exam .q-option.correct{outline:2px solid black}}
+
+
+.exam .textImage{margin:-10px 0 10px;color:var(--sub)}
+.exam .textImage summary{font-size:.84em;min-height:44px;display:list-item;line-height:26px}
+.exam .textImage p{font-size:.91em;line-height:1.75;background:var(--soft);border-radius:10px;padding:12px}
+.exam .answers .q-option span:only-of-type{overflow-wrap:anywhere}
+@media (max-width:600px){.rpanel .wide tr>:first-child{max-width:7.6em;min-width:6em}.catalog .hero-copy p{word-break:keep-all}}
+
+
+
+.series .hero-copy p{margin-top:10px}
+.series section{margin:34px 0 40px}
+.seriesHead,.findNote,#courseTabs,.adjacent,.adjacent a{display:flex;align-items:center}
+.seriesHead,.adjacent{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.series .seriesHead{margin-bottom:16px}
+.seriesHead>span,.list-meta{color:var(--sub);font-size:.88rem}
+.seriesHead h2{margin:0}
+.findNote{padding:0 13px;gap:8px;color:var(--faint);background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.findNote:focus-within{outline:2px solid var(--accent)}
+.findNote input{font-size:.9rem;color:var(--ink);background:none;border:0;min-height:44px;width:190px;outline:none}
+.findNote .ic{width:17px}
+#courseTabs{gap:9px}
+#courseTabs button{background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:1.02rem;min-height:54px;flex:1;font-weight:700;line-height:1.36;padding:10px}
+#courseTabs small{font-size:.81rem;margin-right:10px;color:var(--sub)}
+#courseTabs [aria-pressed=true]{color:var(--accent);background:var(--tint);border-color:var(--edge);box-shadow:inset 0 0 0 1px var(--accent)}
+#courseTabs [aria-pressed=true] small{color:inherit}
+.list-meta,.series .list-meta{margin:17px 1px 12px}
+.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.series .unit{height:auto;display:flex;flex-direction:column}
+.series .unit-link{flex:1;padding:19px 19px 16px;display:flex;flex-direction:column}
+.series .unit-link h3{font-size:1.18rem;letter-spacing:-.045em;gap:6px}
+.series .unit-link h3 .ic{width:19px}
+.series .unit-link p{font-size:.9rem;line-height:1.52;margin:8px 0 17px}
+.series .progress-label{font-size:.84rem;gap:6px;margin-top:auto}
+.series .shortcuts a{font-size:.86rem;min-height:48px}
+.series .tag{align-self:flex-start;margin-bottom:9px}
+.series .unit-link progress{margin-top:9px}
+.series #mocks .unit-link{padding-top:21px}
+.note-body .hero-copy h1{font-size:clamp(1.7rem,2.65vw,2.47rem);line-height:1.32}
+.adjacent{margin:32px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.adjacent a,.reading a{font-weight:650;color:var(--accent)}
+.adjacent a{font-size:.92rem;gap:8px;min-height:44px}
+.reading{min-width:0;overflow-wrap:anywhere}
+.reading div,.reading a,.reading p,.reading span,.reading li{min-width:0}
+.reading :is(ul,ol){padding-left:1.45em}
+.reading :is(li,p)+:is(li,p),.reading .z-content>div+div{margin-top:7px}
+.reading h4{font-size:1.03em;margin:14px 0 5px}
+.reading h4:first-child{margin-top:0}
+.reading :is(.z-grid,.z-grid2,.z-grid3,.z-grid4,.z-two-path,.z-pair-cols,.z-compare,.z-three,.z-four,.z-five,.z-structure-grid,.z-model3,.z-goal-grid,.z-scope-grid,.z-function-grid,.z-method-grid,.z-role-grid,.z-official-grid,.z-callout-grid,.z-decision-grid,.z-deid-grid,.z-readiness-grid,.z-org-row,.z-can-grid,.z-v3,.z-feature4,.z-triad,.z-seci,.z-quad,.z-repeat-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-block:15px}
+.reading :is(.z-card,.z-chart,.z-mini,.z-metric-card,.z-feature,.z-term,.z-case,.z-readiness-item,.z-v3-card,.z-chart-card,.z-deid,.z-tile,.z-pair-box,.z-goal-card,.z-scope-card,.z-official-card,.z-structure-card,.z-function-card,.z-decision-card,.z-method,.z-org-card,.z-cell,.z-guide,.z-can-box,.z-role){padding:15px;background:var(--soft);border-radius:12px}
+.reading :is(.z-eli5-note,.z-eli5,.z-memory,.z-lead,.z-note,.z-tip,.z-callout,.z-keyline,.z-learning-layer,.z-formula,.z-expert-layer){padding:15px 17px;border-radius:12px;background:var(--tint);margin:14px 0}
+.reading .z-eli5-note,.reading .z-eli5,.reading .z-learning-layer{background:var(--soft)}
+.reading :is(.z-warn,.z-danger,.z-memory,.z-wrong){background:var(--warm);color:var(--gold);border-radius:10px;padding:12px 15px;margin-block:12px}
+.reading .z-memory,.reading .z-note,.reading .z-callout{font-size:.94em}
+.reading :is(.z-brand,.z-accent,.z-eli5-label,.z-term b,.z-mini>b,.z-rate,.z-kind,.z-no,.z-name,.z-verb,.z-pair-title,.z-step,.z-num,.z-rule,.z-label,.z-v3-letter,.z-stage,.z-ctrl){font-weight:700;color:var(--accent)}
+.reading .z-eli5-label,.reading .z-mini span,.reading .z-pair-box b,.reading .z-mcell small,.reading .z-matrix small,.reading .z-order-item span,.reading .z-more{display:block}
+.reading :is(.z-pill,.z-tag,.z-badge,.z-chip){display:inline-block;color:var(--accent);background:var(--tint);font-size:.85em;padding:2px 9px;margin:2px 5px 2px 0;border-radius:6px;font-weight:650}
+.reading .z-hint,.reading .z-more,.reading small,.reading .z-jump{font-size:.87em}
+.reading .z-hint,.reading small{color:var(--sub)}
+.reading :is(.z-trap,.z-trap-row,.z-block,.z-step,.z-pair,.z-shift,.z-order-item,.z-info-level,.z-metric-study,.z-path-step,.z-map-step,.z-read-step,.z-arrow-link,.z-reason,.z-pipe-step,.z-tier,.z-map-row,.z-output-card){padding:13px 4px;border-bottom:1px solid var(--line)}
+.reading :is(.z-order-item,.z-trap-row,.z-trap,.z-read-step,.z-map-step,.z-node,.z-step,.z-method,.z-info-level,.z-deid,.z-tier,.z-shift,.z-repeat,.z-pipe-step,.z-card,.z-cell,.z-feature,.z-tile,.z-block,.z-pair) :is(b,span,strong)+:is(span,b,strong){margin-left:.36em}
+.reading .z-node,.reading .z-flow-step{padding:10px 14px;background:var(--soft);border-radius:10px}
+.reading .z-arrow,.reading .z-arr{color:var(--accent);margin:2px 9px;font-weight:700}
+.reading .z-matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:16px 0;line-height:1.52}
+.reading .z-matrix>*{padding:12px;background:var(--soft);border-radius:8px;text-align:center}
+.reading .z-matrix :is(.z-h,.z-mhead,.z-focus-head){color:var(--accent);font-weight:650;background:var(--tint)}
+.reading .z-matrix :is(.z-pos,.z-good,.z-answer,.z-num-key){background:var(--good);color:var(--ok)}
+.reading .z-matrix :is(.z-neg,.z-bad){background:var(--wrong);color:var(--bad)}
+.reading .z-matrix .z-scope{background:var(--warm)}
+.reading :is(.z-code-box,pre,.z-output,.z-code){background:var(--soft);padding:12px 14px;white-space:pre-wrap;font: .9em/1.7 Consolas,monospace;overflow-wrap:anywhere;border-radius:9px;margin:10px 0}
+.reading .z-mini-chart,.reading .z-bars{display:flex;height:145px;gap:6px;align-items:end;justify-content:center;padding:14px}
+.z-mini-chart .z-bar{background:var(--edge);flex:1;max-width:52px;border-radius:4px 4px 0 0}
+.z-mini-chart .z-bar.z-accent{background:var(--accent)}
+.z-boxplot,.z-scatter{height:150px;position:relative;margin-top:14px}
+.z-boxplot>*{position:absolute}.z-boxplot .z-axis{top:74px;left:7%;width:86%;height:1px;background:var(--faint)}
+.z-boxplot .z-whisker{top:73px;left:24%;right:22%;height:3px;background:var(--accent)}
+.z-boxplot .z-box{top:48px;left:38%;width:32%;height:52px;background:var(--tint);border:3px solid var(--accent)}
+.z-boxplot .z-median{top:48px;left:55%;height:52px;width:3px;background:var(--accent)}
+.z-scatter{border-left:1px solid var(--faint);border-bottom:1px solid var(--faint)}
+.z-dot,.z-scatter i{position:absolute;width:8px;height:8px;background:var(--accent);border-radius:50%}
+.z-barwrap{height:100%;position:relative;flex:1}
+.z-zero{position:absolute;top:50%;height:2px;width:100%;background:var(--faint)}
+.z-stem{position:absolute;left:50%;width:5px;border-radius:3px;background:var(--accent)}
+.z-stem.z-pos{bottom:50%}.z-stem.z-neg{top:50%;background:var(--bad)}
+.z-lab{position:absolute;bottom:-15%;width:100%;text-align:center;font-size:13px}
+.exam .table-wrap{overflow:auto;max-width:100%;margin:12px auto}
+.exam .table-wrap table{width:100%;font-size:.91em;font-variant-numeric:tabular-nums}
+.exam .table-wrap th,.exam .table-wrap td{padding:9px;min-width:5em}
+.exam .table-wrap th{background:var(--tint);color:var(--accent)}
+@media(max-width:950px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}.series .unit-link h3{font-size:1.12rem}}
+@media(max-width:760px){
+ #courseTabs small{display:block;margin:0 0 3px;font-size:12px}#courseTabs button{font-size:.91rem;padding:9px 2px}
+ .series section{margin-block:26px}
+ .series .unit-link{padding:16px}.series .unit-link p{font-size:.86rem}
+ .note-body .hero-copy h1{font-size:1.6rem}
+ .reading .z-matrix>*{font-size:.84em;overflow-wrap:anywhere;padding:9px 4px}
+}
+@media(max-width:620px){
+ .units{grid-template-columns:1fr;gap:13px}
+ .findNote input{width:107px;font-size:13px}.findNote{gap:5px;padding-inline:9px}.series .seriesHead{gap:4px;margin-bottom:12px}
+ #courseTabs{gap:6px}#courseTabs button{font-size:clamp(12px,3.45vw,15px);letter-spacing:-.04em}
+ .series .unit-link h3{font-size:1.14rem}.series .unit-link .tag{font-size:.75rem}
+ .series .list-meta{font-size:.82rem}
+ .series .hero-copy p{font-size:.86rem}.series .hero-copy{max-width:64%}
+ .note-body .hero-copy h1{font-size:1.48rem;overflow-wrap:anywhere}
+ .note-body .hero-copy p{max-width:none}
+ .reading :is(.z-eli5-note,.z-eli5,.z-memory,.z-lead,.z-note,.z-tip,.z-callout,.z-keyline,.z-learning-layer,.z-formula,.z-expert-layer){padding:13px}
+ .reading .z-matrix{font-size:.91em}
+ .exam .table-wrap table{min-width:355px}
+ .adjacent{flex-direction:column;align-items:stretch;gap:3px}
+ .adjacent a:last-child{justify-content:flex-end}
+}
+@media print{.adjacent{display:none}.reading .z-matrix,.z-card,.z-tip{break-inside:avoid}}
+
+
+.reading :is(.z-seci,.z-quad,.z-pair-cols,.z-grid2,.z-feature4,.z-grid4){grid-template-columns:repeat(2,minmax(0,1fr))}
+.reading :is(.z-table-scroll,.z-tw,.z-table-wrap){max-width:100%;overflow:hidden}
+.reading :is(.z-signal,.z-name,.z-v3-key,.z-stage,.z-key,.z-no,.z-verb,.z-dir){display:block}
+.reading .z-eli5-note li+li{margin-top:4px}
+@media(max-width:670px){.reading :is(.z-seci,.z-quad,.z-pair-cols,.z-grid2,.z-feature4,.z-grid4){grid-template-columns:1fr}}
+@media(max-width:365px){.series .hero-copy p{font-size:13px}.series .hero .art{right:0}}
+
+</style>
+</head>
+<body class="note-body">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1zm0 0v14"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M17 4l3 3M10 17l-3 .7.6-3.4L18.2 3.6q1.6-1.6 3.1 0t-.1 3L10 17z"/></symbol><symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 1 9M12 7v5l3 2"/></symbol><symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M10 14L21 3m-8 0h8v8"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4 4-4-4 4-4"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="m2 9 10-6 10 6H2zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19v-6m6 6V9m6 10V5m5 14v-8" stroke-width="3.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4m5 5 1.5-1.5"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15q5-1 6-5t8-5m-5-1 5 1-1 5"/></symbol><symbol id="i-papers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.3M3 12h.3M3 18h.3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol></svg>
+
+<a class="skip" href="#content">본문 바로가기</a>
+<header>
+ <div class="head bounds">
+  <button id="menu" class="icon" aria-label="학습 목차 열기" aria-haspopup="dialog"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+  <a class="brand" href="./index.html" aria-label="ADsP 학습실 홈"><svg aria-hidden="true" viewBox="0 0 36 36" width="33" height="33"><rect width="36" height="36" rx="10" fill="#6846dd"/><path d="M6.5 9.5q5.5-1 10.5 2v15q-5-3-10.5-2z" fill="#fff"/><path d="M29.5 9.5q-5.5-1-10.5 2v15q5-3 10.5-2z" fill="#d8d1ff"/><path d="M19 11.5V24q3-3.5 7-4.2V6.5q-4.2 1-7 5" fill="#fff"/></svg><span>ADsP 학습실</span></a>
+  <nav class="modes" aria-label="학습 메뉴"><a id="nav0" href="#tab0"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg>개념 학습</a><a id="nav1" href="#tab6"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pencil"/></svg>문제 풀이</a><a id="nav2" href="#tab8"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-retry"/></svg>오답 노트<small hidden></small></a><a id="nav3" href="#tab9"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mark"/></svg>북마크<small hidden></small></a></nav>
+  <div class="tools">
+   <button class="icon" id="size" aria-label="본문 글자 크게" title="본문 글자 크게" aria-pressed="false">가<span>+</span></button>
+   <button class="icon" id="theme" aria-label="다크 모드"></button>
+  </div>
+ </div>
+</header>
+<div class="bounds" id="unsaved" hidden role="status">브라우저 저장소를 사용할 수 없어 이 화면을 닫으면 기록이 사라집니다.</div>
+<div class="bounds layout">
+ <aside><nav id="side" aria-label="학습 목차"></nav></aside>
+ <main id="content" tabindex="-1">
+  <div id="compact" class="mobile"></div>
+  <section class="pane" id="tab0">
+   <div class="hero">
+    <div class="hero-copy">
+     <div class="eyebrow">제2과목  ·  데이터분석 기획    /    02–02–01</div>
+     <h1>마스터플랜과 우선순위</h1>
+     <p>5개 절 · 핵심 개념 17개 · 연습문제 20개</p>
+     <a class="primary" id="start" href="#tab1">학습 시작하기 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+    </div>
+    <svg viewBox="0 0 440 250" class="art" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="cover" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ae92ff"/><stop offset=".54" stop-color="#8052f0"/><stop offset="1" stop-color="#5632ce"/></linearGradient>
+      <linearGradient id="lead" x1="0" y1="0" x2="1" y2=".1"><stop stop-color="#ec9035"/><stop offset=".46" stop-color="#ffce61"/><stop offset="1" stop-color="#ffac38"/></linearGradient>
+      <filter id="lift" x="-40%" y="-40%" width="200%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#412286" flood-opacity=".19"/></filter>
+      <pattern id="gridpaper" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#fff" stroke-opacity=".42" stroke-width="1.2" /></pattern>
+      <path id="spark" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13"/>
+    </defs>
+    <circle cx="226" cy="127" r="113" fill="#b097fa" opacity=".19"/>
+    <ellipse cx="224" cy="126" rx="206" ry="63" stroke="white" opacity=".74" stroke-width="1.4" transform="rotate(-15 224 126)"/>
+    <use href="#spark" x="66" y="70" fill="#9273ef"/><use href="#spark" x="366" y="175" fill="#a891f8"/><use href="#spark" x="316" y="26" fill="#fff"/>
+    <circle cx="77" cy="194" r="4" fill="#ffb342"/><circle cx="393" cy="92" r="5" fill="#fff"/>
+    <g filter="url(#lift)"><g transform="translate(112 44) rotate(-12 84 90)">
+     <rect x="0" y="10" width="162" height="184" rx="12" fill="#5031a9"/>
+     <rect x="6" y="5" width="154" height="185" rx="9" fill="#f8f5ff"/>
+     <path d="M13 186H154M15 182H155" stroke="#cbc2f5" stroke-width="1.5"/>
+     <rect width="162" height="179" rx="11" fill="url(#cover)" stroke="#ab95fd" stroke-width="1.2"/>
+     <rect x="23" width="139" height="179" rx="10" fill="url(#gridpaper)" opacity=".32"/>
+     <path d="M21 0V179" stroke="#5335b4" opacity=".6" stroke-width="2"/>
+     <path d="M23 0V179" stroke="#efeaff" opacity=".5"/>
+     <circle cx="12" cy="24" r="4.7" fill="#4529a0"/><rect x="-6" y="20.5" width="21" height="6" rx="3" fill="#eeeaff"/><circle cx="12" cy="56" r="4.7" fill="#4529a0"/><rect x="-6" y="52.5" width="21" height="6" rx="3" fill="#eeeaff"/><circle cx="12" cy="88" r="4.7" fill="#4529a0"/><rect x="-6" y="84.5" width="21" height="6" rx="3" fill="#eeeaff"/><circle cx="12" cy="120" r="4.7" fill="#4529a0"/><rect x="-6" y="116.5" width="21" height="6" rx="3" fill="#eeeaff"/><circle cx="12" cy="152" r="4.7" fill="#4529a0"/><rect x="-6" y="148.5" width="21" height="6" rx="3" fill="#eeeaff"/>
+     <text x="39" y="57" font-size="33" fill="#fff" font-family="Arial,sans-serif" font-weight="800" letter-spacing="-1.6">ADsP</text>
+     <path d="M42 72H99" stroke="#d4caff" stroke-width="4" stroke-linecap="round"/>
+     <path d="M48 147V131M66 147V116M84 147V124M102 147V100M120 147V88" stroke="#e5dcff" stroke-width="10" stroke-linecap="round"/>
+    </g></g>
+    <g filter="url(#lift)"><g transform="translate(231 68) rotate(10 80 65) scale(.91)">
+     <rect width="165" height="131" rx="14" y="3" fill="#c5b9ef"/><rect width="165" height="131" rx="14" fill="#fff"/>
+     <g transform="translate(8 9)">
+      <path d="M8 0V108H145 M8 27H145M8 54H145M8 81H145M42 0V108M76 0V108M110 0V108" stroke="#dbdbfc" stroke-width="1"/>
+      <path d="M11 97L144 10" stroke="#6845dd" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#9173ef"><circle cx="23" cy="97" r="3.8"/><circle cx="32" cy="74" r="3.8"/><circle cx="36" cy="87" r="3.8"/><circle cx="44" cy="70" r="3.8"/><circle cx="51" cy="81" r="3.8"/><circle cx="61" cy="55" r="3.8"/><circle cx="68" cy="72" r="3.8"/><circle cx="74" cy="61" r="3.8"/><circle cx="82" cy="45" r="3.8"/><circle cx="87" cy="54" r="3.8"/><circle cx="98" cy="33" r="3.8"/><circle cx="103" cy="43" r="3.8"/><circle cx="113" cy="36" r="3.8"/><circle cx="124" cy="15" r="3.8"/><circle cx="131" cy="25" r="3.8"/></g><circle cx="61" cy="55" r="4.5" fill="#ff9a53"/><circle cx="98" cy="33" r="4.5" fill="#ff9a53"/>
+      </g>
+    </g></g>
+    <g transform="translate(328 29) rotate(36)" filter="url(#lift)">
+     <path d="M0 10h17v105l-8.5 21L0 115Z" fill="url(#lead)"/><path d="M0 115h17l-8.5 21z" fill="#ffe8bf"/><path d="M5 128h7l-3.5 8z" fill="#393071"/>
+     <rect width="17" height="15" rx="4" fill="#fa809b"/><rect y="13" width="17" height="8" fill="#fff5ea"/><path d="M5 22v92" stroke="#ffe69d" stroke-width="3.5"/>
+    </g>
+    <g transform="translate(101 174)" filter="url(#lift)"><circle r="24" fill="#f8ffff"/><circle r="19" fill="#28b59e"/><path d="M-9 0l6 6 12-13" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
+   </div>
+   <div class="mobile" id="mobileProgress"></div>
+   <div class="summary-heading"><h2>핵심 요약</h2><button id="search" class="quiet"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg> 개념 찾기</button></div>
+   <div class="summary-grid"><a class="summary" href="#tab1"><h3><span class="tile color0"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg></span>학습 지도<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>과제 선정과 이행 계획의 관계</p></a>
+<a class="summary" href="#tab2"><h3><span class="tile color1"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-papers"/></svg></span>마스터 플랜<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>전사 관점에서 수립하는 중장기 계획</p></a>
+<a class="summary" href="#tab3"><h3><span class="tile color2"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chart"/></svg></span>우선순위 기준<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>비즈니스 가치와 데이터 확보 비용</p></a>
+<a class="summary" href="#tab4"><h3><span class="tile color3"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clock"/></svg></span>시급성 × 난이도<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>두 축으로 나누는 과제 수행 순서</p></a>
+<a class="summary" href="#tab5"><h3><span class="tile color4"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-trend"/></svg></span>로드맵<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev"/></svg></h3><p>단계별 추진 과제와 이행 방식</p></a></div>
+   <a class="bridge" href="./mock-49.html#practice-12"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-trend"/></svg><span>제49회 12번으로 연습하기 <small>모의고사 학습 모드</small></span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a><div class="resources"><h2>출처</h2><p>제2과목 학습노트 · M02-02-01 마스터플랜 우선순위 로드맵</p></div>
+  </section>
+  <section id="tab1" class="pane" hidden><div class="lesson-heading"><div class="eyebrow">마스터플랜과 우선순위 <span>/</span> 제1절</div><h2>학습 지도</h2></div>
+<article class="card" id="c-p1-1"><h3><span class="no">01</span><span class="ct">학습 지도 핵심 정리</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-lead">이 장은 <b>기준을 섞지 않는 것</b>이 핵심이다. “무엇을 먼저 할까?”와 “어디까지 적용할까?”를 구분하고, Q1~Q4를 번호가 아니라 조합으로 외운다.</p></div>
+</article>
+<article class="card" id="c-p1-2"><h3><span class="no">02</span><span class="ct">시험장에서 바로 쓰는 20초 지도</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>문제에서 가장 먼저 확인할 축과 순서를 압축한 지도입니다.</li><li><b>시험 초점</b>: 용어가 길어도 기준 축 하나를 잡으면 보기 대부분을 지울 수 있습니다.</li></ul></div>
+<div class="z-grid2">
+<div class="z-card"><span class="z-tag z-core">CORE</span><h4>과제 우선순위</h4><p><b>전략적 중요도 · ROI · 실행 용이성</b></p></div>
+<div class="z-card"><span class="z-tag z-core">CORE</span><h4>적용 범위·방식</h4><p><b>업무 내재화 · 데이터 적용 · 기술 적용 수준</b></p></div>
+<div class="z-card"><span class="z-tag z-core">CORE</span><h4>시급성</h4><p>전략적 중요도와 <b>Value / Return</b> 관점.</p></div>
+<div class="z-card"><span class="z-tag z-core">CORE</span><h4>난이도</h4><p>데이터·기술·비용과 <b>Investment</b> 관점.</p></div>
+</div>
+<div class="z-callout z-danger"><b>대표 함정:</b> Q1을 “1순위”라고 해석하지 않는다. 일반적으로 가장 먼저 보는 영역은 <b>Q3 = 현재 + Easy</b>다.</div>
+</div></div></div>
+</article>
+<article class="card" id="c-p1-3"><h3><span class="no">03</span><span class="ct">암기 한 줄</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>여러 단계와 기준을 시험장에서 꺼낼 수 있도록 짧은 말로 묶었습니다.</li><li><b>시험 초점</b>: 암기어를 먼저 쓰고 문제 문장을 그 틀에 대입합니다.</li></ul></div><div class="z-grid3">
+<div class="z-card"><span class="z-tag z-memory">우선순위</span><h4>전·R·실</h4><p>전략적 중요도 · ROI · 실행 용이성</p></div>
+<div class="z-card"><span class="z-tag z-memory">적용범위</span><h4>업·데·기</h4><p>업무 내재화 · 데이터 적용 · 기술 적용</p></div>
+<div class="z-card"><span class="z-tag z-memory">로드맵</span><h4>도·검·확</h4><p>도입 → 유효성 검증 → 확산·고도화</p></div>
+</div></div></div></div>
+</article>
+<article class="card" id="c-p1-4"><h3><span class="no">04</span><span class="ct">분석 마스터플랜 vs ISP</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>마스터플랜은 분석 과제 실행 로드맵, ISP는 정보시스템 전반의 중장기 전략 계획입니다.</li><li><b>시험 초점</b>: 분석 과제 중심인지 전사 정보전략 중심인지 봅니다.</li></ul></div><div class="z-table-wrap"><div class="table-wrap"><table class="z-compare"><thead><tr><th scope="col">구분</th><th scope="col">분석 마스터플랜</th><th scope="col">ISP</th></tr></thead><tbody><tr><td>초점</td><td>분석 과제와 적용 로드맵</td><td>정보기술·정보시스템의 중장기 전략</td></tr><tr><td>주요 활동</td><td>과제 우선순위·적용범위·로드맵</td><td>환경·요구 분석과 시스템 구축 우선순위</td></tr><tr><td>성과물</td><td>분석 실행 계획</td><td>전사 정보전략 계획</td></tr></tbody></table></div></div></div></div></div>
+</article>
+<article class="card" id="c-p1-5"><h3><span class="no">05</span><span class="ct">4V와 ROI</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>Value는 기대 효과, Volume·Variety·Velocity는 데이터 처리에 드는 투자 부담을 보여 줍니다.</li><li><b>시험 초점</b>: Return과 Investment를 같은 축으로 섞지 않습니다.</li></ul></div><div class="z-grid2"><div class="z-card"><h4>Return</h4><p><b>Value</b>: 분석으로 얻을 비즈니스 효과와 목표 가치.</p></div><div class="z-card"><h4>Investment</h4><p><b>Volume·Variety·Velocity</b>: 데이터 획득·저장·처리의 비용과 난이도.</p></div></div></div></div></div>
+</article>
+<article class="card" id="c-p1-6"><h3><span class="no">06</span><span class="ct">Analytics 반복 개선</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>분석 모델은 한 번 구축하고 끝내지 않고 결과를 보며 계속 정련합니다.</li><li><b>시험 초점</b>: 순차 구현과 Refine Analytics Model의 반복성을 구분합니다.</li></ul></div><div class="z-flow z-four"><div class="z-step"><b>모델 구축</b></div><div class="z-step"><b>검증</b></div><div class="z-step"><b>피드백</b></div><div class="z-step"><b>Refine</b></div></div><div class="z-callout z-good"><b>핵심:</b> Analytics 구현은 분석 결과를 보며 모델을 반복 정련한다.</div></div></div></div>
+</article>
+</section>
+<section id="tab2" class="pane" hidden><div class="lesson-heading"><div class="eyebrow">마스터플랜과 우선순위 <span>/</span> 제2절</div><h2>마스터 플랜</h2></div>
+<article class="card" id="c-p2-1"><h3><span class="no">07</span><span class="ct">마스터 플랜 핵심 정리</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-lead">분석 마스터 플랜은 개별 분석기법을 고르는 문서가 아니라 <b>분석 과제를 우선순위화하고, 적용 범위와 시점을 정해 단계적으로 실행하는 중장기 계획</b>이다.</p></div>
+</article>
+<article class="card" id="c-p2-2"><h3><span class="no">08</span><span class="ct">마스터 플랜의 기본 흐름</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>무엇부터 할지 고르고, 어디까지 적용할지 정하고, 실행 로드맵을 만듭니다.</li><li><b>시험 초점</b>: 과제 우선순위와 적용 우선순위를 같은 말로 보지 않습니다.</li></ul></div>
+<div class="z-flow z-three"><div class="z-step"><b>1. 분석 과제 우선순위</b><small>전략적 중요도 · ROI · 실행 용이성</small></div><div class="z-step"><b>2. 적용 우선순위 결정</b><small>업무 · 데이터 · 기술 적용 수준</small></div><div class="z-step"><b>3. 구현 로드맵</b><small>단계별 이행 계획</small></div></div>
+<div class="z-callout z-good"><b>구분 포인트:</b> &#x27;과제 우선순위&#x27;는 무엇부터 할지를 정하고, &#x27;적용 우선순위&#x27;는 선택한 과제를 어디까지·어떤 방식으로 적용할지 정한다.</div>
+</div></div></div>
+</article>
+<article class="card" id="c-p2-3"><h3><span class="no">09</span><span class="ct">과제 관리 프로세스</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>좋은 아이디어를 후보로 만들고 확정한 뒤 팀을 꾸려 실행·공유·개선합니다.</li><li><b>시험 초점</b>: 발굴 단계와 수행 단계를 순서대로 구분합니다.</li></ul></div><div class="z-grid2">
+<div class="z-card"><span class="z-tag z-brand">발굴</span><h4>과제 발굴</h4><p>아이디어 발굴 → 과제 후보 제안 → 과제 확정</p></div>
+<div class="z-card"><span class="z-tag z-accent">수행</span><h4>과제 수행</h4><p>팀 구성 → 분석 실행 → 진행 관리 → 결과 공유·개선</p></div>
+</div></div></div></div>
+</article>
+</section>
+<section id="tab3" class="pane" hidden><div class="lesson-heading"><div class="eyebrow">마스터플랜과 우선순위 <span>/</span> 제3절</div><h2>우선순위 기준</h2></div>
+<article class="card" id="c-p3-1"><h3><span class="no">10</span><span class="ct">우선순위 기준 핵심 정리</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-lead">우선순위 문제는 <b>시급성</b>과 <b>난이도</b>를 별도 축으로 판단한다.</p></div>
+</article>
+<article class="card" id="c-p3-2"><h3><span class="no">11</span><span class="ct">우선순위 평가 절차</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>과제를 모은 뒤 기준을 세우고 평가한 결과를 다시 정련합니다.</li><li><b>시험 초점</b>: 도출→기준→평가→정련 순서입니다.</li></ul></div>
+<div class="z-flow"><div class="z-step"><b>분석 과제 도출</b></div><div class="z-step"><b>기준 수립</b></div><div class="z-step"><b>우선순위 평가</b></div><div class="z-step"><b>우선순위 정련</b></div></div>
+<div class="z-keyline">도출 → 기준 → 평가 → 정련</div>
+</div></div></div>
+</article>
+<article class="card" id="c-p3-3"><h3><span class="no">12</span><span class="ct">시급성 vs 난이도</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>시급성은 지금 얼마나 중요한지, 난이도는 지금 얼마나 하기 어려운지입니다.</li><li><b>시험 초점</b>: Value는 시급성, Volume·Variety·Velocity는 투자 난이도와 연결합니다.</li></ul></div>
+<div class="z-table-wrap"><div class="table-wrap"><table class="z-compare"><thead><tr><th scope="col">구분</th><th scope="col">판단 포인트</th><th scope="col">ROI 관점</th><th scope="col">대표 함정</th></tr></thead><tbody>
+<tr><td><b>시급성</b></td><td>전략적 중요도, 목표 가치, 비즈니스 효과, 미해결 위험</td><td><b>Return / Value</b></td><td>기술 복잡도를 시급성에 넣기</td></tr>
+<tr><td><b>난이도</b></td><td>데이터 획득·저장·가공 비용, 분석 적용 비용, 기술 복잡도</td><td><b>Investment</b></td><td>중요도가 높으면 난이도도 높다고 단정</td></tr>
+</tbody></table></div></div>
+<div class="z-callout z-danger"><b>함정:</b> 시급성과 난이도는 독립 축이다. 중요한 과제도 쉬울 수 있고, 미래 과제도 기술적으로 어려울 수 있다.</div>
+</div></div></div>
+</article>
+</section>
+<section id="tab4" class="pane" hidden><div class="lesson-heading"><div class="eyebrow">마스터플랜과 우선순위 <span>/</span> 제4절</div><h2>시급성 × 난이도</h2></div>
+<article class="card" id="c-p4-1"><h3><span class="no">13</span><span class="ct">시급성 × 난이도 핵심 정리</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-lead">사분면은 번호를 외우기보다 <b>현재/미래 × Easy/Difficult</b> 조합을 그대로 외운다.</p></div>
+</article>
+<article class="card" id="c-p4-2"><h3><span class="no">14</span><span class="ct">Q1~Q4 매트릭스</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>현재·미래와 Easy·Difficult를 교차해 과제 위치를 정합니다.</li><li><b>시험 초점</b>: Q 번호가 우선순위 번호는 아니며 일반적 최우선은 Q3입니다.</li></ul></div>
+<div class="z-matrix">
+<div class="z-mcell z-mhead">시급성 ↓<br>난이도 →</div><div class="z-mcell z-mhead">Difficult</div><div class="z-mcell z-mhead">Easy</div>
+<div class="z-mcell z-mhead">현재<br>Current</div><div class="z-mcell z-q1"><b>Q1</b><small>현재 + Difficult</small></div><div class="z-mcell z-q3"><b>Q3</b><small>현재 + Easy</small><div class="z-keyline">일반적 최우선</div></div>
+<div class="z-mcell z-mhead">미래<br>Future</div><div class="z-mcell z-q2"><b>Q2</b><small>미래 + Difficult</small></div><div class="z-mcell z-q4"><b>Q4</b><small>미래 + Easy</small></div>
+</div>
+<div class="z-callout z-good"><b>기본 판별:</b> Q3는 지금 필요하고 실행도 쉬워 빠른 성과를 내기 좋아 일반적으로 먼저 수행한다.</div>
+<div class="z-callout z-danger"><b>절대화 금지:</b> 실제 우선순위는 조직의 전략과 자원에 따라 달라질 수 있다. 시험에서는 “일반적으로”라는 표현을 잡는다.</div>
+</div></div></div>
+</article>
+</section>
+<section id="tab5" class="pane" hidden><div class="lesson-heading"><div class="eyebrow">마스터플랜과 우선순위 <span>/</span> 제5절</div><h2>로드맵</h2></div>
+<article class="card" id="c-p5-1"><h3><span class="no">15</span><span class="ct">로드맵 핵심 정리</span><span class="stars"></span></h3>
+<div class="reading"><p class="z-lead">로드맵은 <b>도입 → 검증 → 확산·고도화</b>의 단계적 이행 구조로 잡는다.</p></div>
+</article>
+<article class="card" id="c-p5-2"><h3><span class="no">16</span><span class="ct">분석 로드맵 3단계</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>분석 체계를 도입하고 파일럿으로 검증한 뒤 전사로 확산·고도화합니다.</li><li><b>시험 초점</b>: 검증 전에 곧바로 전사 확산하지 않습니다.</li></ul></div>
+<div class="z-flow z-three">
+<div class="z-step"><b>1. 데이터 분석 체계 도입</b><small>목표 · 데이터 정리 · 인프라 · 팀/교육</small></div>
+<div class="z-step"><b>2. 유효성 검증</b><small>파일럿 · 성과 측정 · 피드백 · 개선</small></div>
+<div class="z-step"><b>3. 확산 및 고도화</b><small>확산 전략 · 고급 분석 · 지속 최적화</small></div>
+</div>
+<div class="z-callout"><b>Analytics 구현:</b> 분석은 한 번 만들고 끝내기보다 결과를 보고 분석 모델을 지속적으로 Refine(정련)하는 반복 개선이 중요하다.</div>
+</div></div></div>
+</article>
+<article class="card" id="c-p5-3"><h3><span class="no">17</span><span class="ct">함정 선지 모음</span><span class="stars"></span></h3>
+<div class="reading"><div class="z-section"><div class="z-content">
+<div class="z-eli5-note"><span class="z-eli5-label">쉽게 먼저 이해</span><ul><li>우선순위·적용범위·로드맵 단계가 뒤섞인 오답을 모았습니다.</li><li><b>시험 초점</b>: 무엇부터와 어디까지를 분리합니다.</li></ul></div><div class="z-grid2">
+<div class="z-card"><span class="z-tag z-trap">X</span><h4>검증 전에 전사 확산</h4><p>파일럿·성과 검증 후 확산한다.</p></div>
+<div class="z-card"><span class="z-tag z-trap">X</span><h4>Q1이 1순위</h4><p>Q 번호는 순위 번호가 아니다.</p></div>
+<div class="z-card"><span class="z-tag z-trap">X</span><h4>기술 적용 수준 = 과제 우선순위</h4><p>기술 적용 수준은 적용 범위·방식 기준.</p></div>
+<div class="z-card"><span class="z-tag z-trap">X</span><h4>시급성 = 데이터 비용</h4><p>비용·기술 복잡도는 난이도 쪽.</p></div>
+</div></div></div></div>
+</article>
+</section>
+  <section id="tab6" class="pane" hidden><div class="practice"></div>
+<article class="q-card" id="q-7-concept-q1" data-answer="0" data-concept="c-p2-2"><div class="q-meta"><span class="q-num">Q01</span></div><h3 class="q-text">분석 마스터 플랜 수립 시 분석 과제의 우선순위를 고려하는 요소로 가장 적절한 것은?</h3><div class="q-options"><button class="q-option">① 전략적 중요도, ROI, 실행 용이성</button><button class="q-option">② 업무 내재화 수준, 데이터 적용 수준, 기술 적용 수준</button><button class="q-option">③ 분석 조직, 분석 인력, 분석 문화</button><button class="q-option">④ 데이터 표준화, 저장소 관리, 표준화 활동</button></div><div class="explain">분석 과제의 우선순위는 전략적 중요도, ROI(Return on Investment: 투자 대비 효과), 실행 용이성을 중심으로 평가한다.<br>업무 내재화·데이터 적용·기술 적용 수준은 적용 범위 및 방식을 정할 때 쓰는 기준이다.<br>과제 자체의 우선순위라면 전략적 중요도·ROI·실행 용이성을 먼저 본다.<br>과제 우선순위 = 전략·ROI·실행.</div></article>
+<article class="q-card" id="q-7-concept-q2" data-answer="1" data-concept="c-p3-2"><div class="q-meta"><span class="q-num">Q02</span></div><h3 class="q-text">분석 마스터 플랜 절차에서 분석 과제의 우선순위를 평가한 다음 수행할 내용으로 가장 적절한 것은?</h3><div class="q-options"><button class="q-option">① 데이터 거버넌스 원칙 확정</button><button class="q-option">② 적용 우선순위 결정</button><button class="q-option">③ 분석 성숙도 재진단</button><button class="q-option">④ KDD 방법론 수행</button></div><div class="explain">과제 우선순위를 고려한 뒤 적용 범위와 방식을 정하고, 이어 분석 구현 로드맵을 수립한다.<br>과제 우선순위와 적용 우선순위를 같은 개념으로 착각하기 쉽다.<br>과제 선별 → 적용 범위·방식 → 구현 로드맵.<br>과제 → 적용 → 로드맵.</div></article>
+<article class="q-card" id="q-7-concept-q3" data-answer="3" data-concept="c-p2-2"><div class="q-meta"><span class="q-num">Q03</span></div><h3 class="q-text">분석 과제의 적용 범위 및 방식을 결정할 때 고려하는 요소가 아닌 것은?</h3><div class="q-options"><button class="q-option">① 업무 내재화 적용 수준</button><button class="q-option">② 분석 데이터 적용 수준</button><button class="q-option">③ 기술 적용 수준</button><button class="q-option">④ 전략적 중요도</button></div><div class="explain">업무 내재화, 분석 데이터, 기술 적용 수준은 적용 범위와 방식을 정할 때 본다. 전략적 중요도는 과제 우선순위 평가 요소다.<br>전략적 중요도도 마스터 플랜에서 중요하므로 어느 단계에 넣어도 맞을 것처럼 보인다.<br>무엇부터? 전략·ROI·실행 / 어디까지? 업무·데이터·기술.<br>전R실 vs 업데기.</div></article>
+<article class="q-card" id="q-7-concept-q4" data-answer="2" data-concept="c-p3-2"><div class="q-meta"><span class="q-num">Q04</span></div><h3 class="q-text">분석 과제 우선순위 평가 절차의 올바른 순서는?</h3><div class="q-options"><button class="q-option">① 기준 수립 → 과제 도출 → 정련 → 평가</button><button class="q-option">② 과제 도출 → 평가 → 기준 수립 → 정련</button><button class="q-option">③ 과제 도출 → 기준 수립 → 평가 → 정련</button><button class="q-option">④ 평가 → 과제 도출 → 정련 → 기준 수립</button></div><div class="explain">분석 과제 도출 → 과제 우선순위 기준 수립 → 우선순위 평가 → 우선순위 정련 순이다.<br>평가 전에 기준이 먼저 세워져야 한다는 점을 놓치기 쉽다.<br>후보를 만들고 기준을 세운 뒤 평가하고 정련한다.<br>도출 → 기준 → 평가 → 정련.</div></article>
+<article class="q-card" id="q-7-concept-q5" data-answer="0" data-concept="c-p3-3"><div class="q-meta"><span class="q-num">Q05</span></div><h3 class="q-text">분석 우선순위 평가에서 &#x27;시급성&#x27;과 가장 직접적으로 연결되는 것은?</h3><div class="q-options"><button class="q-option">① 전략적 중요도와 목표 가치</button><button class="q-option">② 데이터 획득·저장·가공 비용</button><button class="q-option">③ 분석 적용 비용과 기술 복잡도</button><button class="q-option">④ Volume·Variety·Velocity의 투자 비용</button></div><div class="explain">시급성은 전략적 중요도와 목표 가치(Value, 비즈니스 효과·Return)에 가깝다.<br>비용이 크면 급해 보일 수 있지만 비용·복잡도는 난이도 축에 더 가깝다.<br>시급성은 얼마나 중요하고 빨리 효과를 내야 하는지를 본다.<br>시급성 = Value/Return.</div></article>
+<article class="q-card" id="q-7-concept-q6" data-answer="1" data-concept="c-p3-3"><div class="q-meta"><span class="q-num">Q06</span></div><h3 class="q-text">분석 우선순위 평가에서 &#x27;난이도&#x27;와 가장 관련이 깊은 것은?</h3><div class="q-options"><button class="q-option">① 전략적 중요도</button><button class="q-option">② 데이터 획득·저장·가공 비용과 분석 적용 비용</button><button class="q-option">③ 미래 가치만의 크기</button><button class="q-option">④ 경영진 관심도만의 높고 낮음</button></div><div class="explain">난이도는 데이터 획득·저장·가공 비용, 분석 적용 비용, 기술 복잡성과 관련된다.<br>전략적 중요도는 시급성 측면과 더 가깝다.<br>돈·데이터·기술·복잡도가 보이면 난이도.<br>난이도 = Investment.</div></article>
+<article class="q-card" id="q-7-concept-q7" data-answer="2" data-concept="c-p4-1"><div class="q-meta"><span class="q-num">Q07</span></div><h3 class="q-text">시급성은 현재이고 난이도는 쉬운 분석 과제가 속하는 사분면은?</h3><div class="q-options"><button class="q-option">① Q1</button><button class="q-option">② Q2</button><button class="q-option">③ Q3</button><button class="q-option">④ Q4</button></div><div class="explain">Q3는 현재(Current) + Easy 영역이다.<br>사분면 번호를 일반적인 좌표계처럼 외우면 헷갈린다.<br>Q3 = 현재·쉬움. 일반적으로 가장 먼저 수행되는 대표 구역이다.<br>Q3 = 지금 + 쉬움.</div></article>
+<article class="q-card" id="q-7-concept-q8" data-answer="0" data-concept="c-p4-2"><div class="q-meta"><span class="q-num">Q08</span></div><h3 class="q-text">분석 과제 우선순위 매트릭스에서 Q1에 해당하는 조합은?</h3><div class="q-options"><button class="q-option">① 현재·어려움</button><button class="q-option">② 미래·어려움</button><button class="q-option">③ 현재·쉬움</button><button class="q-option">④ 미래·쉬움</button></div><div class="explain">Q1은 현재(Current) + Difficult 조합이다.<br>Q1을 &#x27;가장 우선&#x27;이라고 생각해 현재·쉬움으로 연결하는 경우가 많다.<br>Q1=현재·어려움, Q2=미래·어려움, Q3=현재·쉬움, Q4=미래·쉬움.<br>1현재어려움, 2미래어려움, 3현재쉬움, 4미래쉬움.</div></article>
+<article class="q-card" id="q-7-concept-q9" data-answer="2" data-concept="c-p4-2"><div class="q-meta"><span class="q-num">Q09</span></div><h3 class="q-text">분석 과제 우선순위 선정에서 일반적으로 먼저 수행하는 과제는?</h3><div class="q-options"><button class="q-option">① Q1: 현재·어려움</button><button class="q-option">② Q2: 미래·어려움</button><button class="q-option">③ Q3: 현재·쉬움</button><button class="q-option">④ Q4: 미래·쉬움</button></div><div class="explain">일반적으로 시급하면서도 난이도가 낮은 Q3(Current + Easy)를 우선 수행한다.<br>Q1이라는 번호 때문에 1순위처럼 느껴지는 것이 대표 함정이다.<br>번호가 아니라 조합을 본다.<br>먼저 Q3.</div></article>
+<article class="q-card" id="q-7-concept-q10" data-answer="1" data-concept="c-p5-2"><div class="q-meta"><span class="q-num">Q10</span></div><h3 class="q-text">분석 로드맵의 전형적인 발전 흐름으로 가장 적절한 것은?</h3><div class="q-options"><button class="q-option">① 확산 및 고도화 → 도입 → 유효성 검증</button><button class="q-option">② 도입 → 유효성 검증 → 확산 및 고도화</button><button class="q-option">③ 유효성 검증 → 확산 → 도입</button><button class="q-option">④ 도입 → 확산 → 유효성 검증</button></div><div class="explain">분석 체계를 먼저 도입하고 파일럿으로 유효성을 검증한 후 확산·고도화한다.<br>검증 없이 바로 확산하는 선지가 빠르게 성과를 내는 것처럼 보여 매력적이다.<br>만들고 → 시험하고 → 넓힌다.<br>도입 → 검증 → 확산.</div></article>
+</section>
+<section id="tab7" class="pane" hidden><div class="practice"></div>
+<article class="q-card" id="q-8-advanced-q1" data-answer="1" data-concept="c-p3-3"><div class="q-meta"><span class="q-num">Q01</span></div><h3 class="q-text">A사는 전략적으로 매우 중요한 고객 이탈 분석 과제를 발견했다. 다만 데이터가 여러 시스템에 흩어져 있고 신규 분석 환경 구축 비용도 크다. 이 과제의 우선순위 축을 가장 적절하게 해석한 것은?</h3><div class="q-options"><button class="q-option">① 시급성 높음, 난이도 낮음</button><button class="q-option">② 시급성 높음, 난이도 높음</button><button class="q-option">③ 시급성 낮음, 난이도 높음</button><button class="q-option">④ 시급성 낮음, 난이도 낮음</button></div><div class="explain">전략적 중요도가 높아 시급성이 높고, 데이터 통합과 신규 환경 구축 비용이 커 난이도도 높다.<br>중요한 과제는 무조건 쉬워야 먼저 한다고 생각하면 난이도 판단을 놓친다.<br>시급성과 난이도는 별도 축으로 판단한다.<br>중요함 ≠ 쉬움.</div></article>
+<article class="q-card" id="q-8-advanced-q2" data-answer="2" data-concept="c-p3-2"><div class="q-meta"><span class="q-num">Q02</span></div><h3 class="q-text">다음 중 분석 과제 우선순위 평가와 적용 범위 결정의 구분으로 옳은 것은?</h3><div class="q-options"><button class="q-option">① 전략적 중요도는 적용 범위, 기술 적용 수준은 과제 우선순위에 사용한다.</button><button class="q-option">② ROI는 적용 범위, 업무 내재화 수준은 과제 우선순위에 사용한다.</button><button class="q-option">③ 실행 용이성은 과제 우선순위, 분석 데이터 적용 수준은 적용 범위 결정에 사용한다.</button><button class="q-option">④ 기술 적용 수준과 전략적 중요도는 모두 데이터 거버넌스에만 사용한다.</button></div><div class="explain">실행 용이성은 과제 우선순위 평가 요소이고, 분석 데이터 적용 수준은 적용 범위 및 방식 결정 요소다.<br>둘 다 마스터 플랜 안에서 연속해서 나와 기준을 섞기 쉽다.<br>과제 자체=전략·ROI·실행 / 적용 범위=업무·데이터·기술.<br>전R실 / 업데기.</div></article>
+<article class="q-card" id="q-8-advanced-q3" data-answer="1" data-concept="c-p4-2"><div class="q-meta"><span class="q-num">Q03</span></div><h3 class="q-text">어떤 분석 과제가 Q4에 위치한다. 가장 적절한 설명은?</h3><div class="q-options"><button class="q-option">① 현재 시급하고 구현이 어렵다.</button><button class="q-option">② 미래 과제이며 구현 난이도가 낮다.</button><button class="q-option">③ 현재 시급하고 구현이 쉽다.</button><button class="q-option">④ 미래 과제이며 구현 난이도가 높다.</button></div><div class="explain">Q4는 미래(Future) + Easy 영역이다.<br>Q4를 난이도가 가장 높은 영역이라고 번호 순서로 추정하면 틀린다.<br>Q1 현재·어려움 / Q2 미래·어려움 / Q3 현재·쉬움 / Q4 미래·쉬움.<br>Q4 = 나중 + 쉬움.</div></article>
+<article class="q-card" id="q-8-advanced-q4" data-answer="3" data-concept="c-p3-3"><div class="q-meta"><span class="q-num">Q04</span></div><h3 class="q-text">다음 중 &#x27;시급성&#x27;의 판단 근거로 가장 부적절한 것은?</h3><div class="q-options"><button class="q-option">① 전략적 중요성</button><button class="q-option">② 비즈니스 효과와 목표 가치</button><button class="q-option">③ 이슈를 해결하지 않을 때 발생할 위험</button><button class="q-option">④ 데이터 저장·가공에 필요한 기술 복잡도</button></div><div class="explain">데이터 저장·가공에 필요한 기술 복잡도는 난이도 판단에 더 직접적으로 연결된다.<br>기술이 어려우면 빨리 해결해야 할 것 같지만 시험은 두 축을 분리한다.<br>시급성은 Value/Return, 난이도는 Investment/비용·기술.<br>Return은 시급성, Investment는 난이도.</div></article>
+<article class="q-card" id="q-8-advanced-q5" data-answer="0" data-concept="c-p4-2"><div class="q-meta"><span class="q-num">Q05</span></div><h3 class="q-text">다음 중 Q3가 일반적으로 우선되는 이유를 가장 잘 설명한 것은?</h3><div class="q-options"><button class="q-option">① 현재 가치가 크고 상대적으로 실행하기 쉬워 빠른 성과를 기대할 수 있기 때문이다.</button><button class="q-option">② 모든 Q3 과제가 전략적으로 가장 중요하기 때문이다.</button><button class="q-option">③ Q3는 미래 과제라 준비 시간이 많기 때문이다.</button><button class="q-option">④ Q3는 데이터나 기술이 전혀 필요하지 않기 때문이다.</button></div><div class="explain">Q3는 현재 시급성이 높고 난이도가 낮아 빠르게 성과를 내기 좋은 영역이다.<br>Q3가 무조건 전략적으로 최고 중요하다는 뜻은 아니다.<br>우선되는 이유는 현재 + Easy 조합이다.<br>지금 필요 + 쉽게 가능 = Q3.</div></article>
+<article class="q-card" id="q-8-advanced-q6" data-answer="3" data-concept="c-p5-2"><div class="q-meta"><span class="q-num">Q06</span></div><h3 class="q-text">마스터 플랜의 구현 로드맵 수립에 대한 설명으로 옳지 않은 것은?</h3><div class="q-options"><button class="q-option">① 분석 체계 도입 단계에서 목표 설정과 인프라 구축을 수행할 수 있다.</button><button class="q-option">② 유효성 검증 단계에서 파일럿 분석과 성과 측정을 수행할 수 있다.</button><button class="q-option">③ 확산 및 고도화 단계에서 고급 분석 도입과 지속적 최적화를 수행할 수 있다.</button><button class="q-option">④ 분석 효과를 검증하기 전에 전사 확산을 먼저 완료하는 것이 원칙이다.</button></div><div class="explain">도입 후 파일럿·성과 측정 등으로 유효성을 확인하고 그 결과를 바탕으로 확산·고도화한다.<br>속도를 강조하다 보면 확산을 앞당기는 것이 좋아 보인다.<br>도입 → 검증 → 확산·고도화.<br>검증 전 확산 금지.</div></article>
+<article class="q-card" id="q-8-advanced-q7" data-answer="2" data-concept="c-p2-1"><div class="q-meta"><span class="q-num">Q07</span></div><h3 class="q-text">분석 마스터 플랜과 과제 중심 분석의 차이를 가장 적절하게 설명한 것은?</h3><div class="q-options"><button class="q-option">① 마스터 플랜은 단기 Quick-Win만을 목표로 한다.</button><button class="q-option">② 과제 중심 분석은 항상 장기적 Accuracy &amp; Deploy를 우선한다.</button><button class="q-option">③ 마스터 플랜은 중장기 관점에서 분석 문화와 단계적 이행 로드맵을 고려한다.</button><button class="q-option">④ 둘은 목표 시점과 접근 방식에서 차이가 없다.</button></div><div class="explain">마스터 플랜은 Accuracy &amp; Deploy, Long Term View, Problem Definition처럼 중장기 방향과 단계적 이행을 중시한다.<br>Quick-Win과 Speed &amp; Test는 과제 단위 분석 쪽이다.<br>단기 과제=빠르게 시험, 마스터 플랜=길게 내재화.<br>과제는 Quick, 플랜은 Long.</div></article>
+<article class="q-card" id="q-8-advanced-q8" data-answer="0" data-concept="c-p3-3"><div class="q-meta"><span class="q-num">Q08</span></div><h3 class="q-text">다음 중 분석 우선순위 평가를 &#x27;ROI 관점&#x27;으로 해석한 설명으로 가장 적절한 것은?</h3><div class="q-options"><button class="q-option">① 시급성은 주로 Return, 난이도는 주로 Investment 측면으로 볼 수 있다.</button><button class="q-option">② 시급성과 난이도 모두 Return만 본다.</button><button class="q-option">③ 시급성은 Investment, 난이도는 Return을 본다.</button><button class="q-option">④ ROI는 분석 우선순위와 무관하다.</button></div><div class="explain">시급성을 비즈니스 효과·가치(Return), 난이도를 데이터·기술·적용 비용(Investment)과 연결해 이해할 수 있다.<br>ROI를 단순 수익률 숫자 하나로만 보면 두 축과의 연결을 놓친다.<br>Return은 얻는 가치, Investment는 들어가는 비용.<br>시급성=R, 난이도=I.</div></article>
+<article class="q-card" id="q-8-advanced-q9" data-answer="3" data-concept="c-p3-3"><div class="q-meta"><span class="q-num">Q09</span></div><h3 class="q-text">우선순위가 &#x27;시급성&#x27; 중심으로 조정될 때 다음 설명 중 가장 적절한 것은?</h3><div class="q-options"><button class="q-option">① 항상 미래 과제를 현재 과제보다 먼저 수행한다.</button><button class="q-option">② 난이도만 보고 쉬운 과제 순으로 결정한다.</button><button class="q-option">③ Q1~Q4 번호가 작은 순서로 자동 결정한다.</button><button class="q-option">④ 현재 가치와 전략적 중요도가 큰 과제를 우선 고려하고 난이도·자원 제약을 함께 조정한다.</button></div><div class="explain">시급성 중심이라면 현재 가치와 전략적 중요도가 큰 과제를 먼저 보되, 실행 단계에서는 난이도와 자원 제약도 함께 고려한다.<br>사분면 번호 자체가 순서를 뜻한다고 생각하는 오류가 흔하다.<br>우선순위 기준축을 먼저 보고 번호는 단순 구역 이름으로 본다.<br>Q번호 ≠ 순위번호.</div></article>
+<article class="q-card" id="q-8-advanced-q10" data-answer="3" data-concept="c-p2-1"><div class="q-meta"><span class="q-num">Q10</span></div><h3 class="q-text">다음 중 마스터 플랜 수립 과정에서 가장 거리가 먼 활동은?</h3><div class="q-options"><button class="q-option">① 분석 과제 후보의 우선순위 평가</button><button class="q-option">② 적용 범위와 방식 결정</button><button class="q-option">③ 단계적 분석 구현 로드맵 수립</button><button class="q-option">④ 개별 분석 모델의 최종 회귀계수 유의성 검정만 수행</button></div><div class="explain">마스터 플랜은 전사·중장기 관점에서 과제 우선순위, 적용 범위, 로드맵을 수립한다. 개별 모델의 통계적 유의성 검정은 분석 수행 단계의 세부 작업이다.<br>분석과 관련된 모든 활동을 마스터 플랜에 포함한다고 생각하면 범위가 과도해진다.<br>마스터 플랜은 무엇을 언제 어디까지 할지 정하는 계획이다.<br>플랜은 지도, 검정은 실행.</div></article>
+</section>
+  <section class="pane collection-pane" id="tab8" hidden></section>
+  <section class="pane collection-pane" id="tab9" hidden></section>
+  <div class="adjacent"><a href="./note-02-01-03.html">← 분석 방법론과 과제 도출</a><a href="./note-02-02-02.html">분석 준비도와 성숙도 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></a></div><footer><a href="./index.html">전체 목차</a><a href="#top">맨 위로 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up"/></svg></a></footer>
+ </main>
+</div>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="d-head"><h2 id="modalTitle"></h2><button class="icon" id="close" autofocus aria-label="닫기"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+ <div id="d-body"></div>
+</dialog>
+<div class="sr" role="status" id="live"></div>
+<script type="application/json" id="config">{"key":"exam-kit.v1.cert-adsp.note.s02-02-01.r1","namespace":"exam-kit.v1.cert-adsp","course":"ADsP 학습실","title":"마스터플랜과 우선순위","names":["장 요약","학습 지도","마스터 플랜","우선순위 기준","시급성 × 난이도","로드맵","개념 확인","심화 문제","오답 노트","북마크"],"lessons":[1,2,3,4,5],"sets":[6,7],"subjectNo":2}</script>
+<script>
+(() => {
+'use strict';
+const $=(id)=>document.getElementById(id), all=(s,e=document)=>Array.from(e.querySelectorAll(s));
+const icon=k=>'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-'+k+'"/></svg>';
+const cfg=JSON.parse($('config').textContent);
+const key=cfg.key, ns=cfg.namespace, root=document.documentElement, sys=matchMedia('(prefers-color-scheme:dark)');
+function storage(k,value) {
+ try {
+  if(value===undefined)return localStorage.getItem(k);
+  if(value===null)localStorage.removeItem(k);else localStorage.setItem(k,value);
+ } catch { $('unsaved').hidden=false; }
+}
+function readState(id){
+ try{const s=JSON.parse(storage(id)||'{}');return s&&typeof s==='object'&&!Array.isArray(s)?s:{}}catch{return {}}
+}
+let state=readState(key);
+function save(){
+ state.updated=Date.now();
+ storage(key,JSON.stringify(state));
+}
+function announce(t){$('live').textContent=t}
+function color(){
+ const dark=root.dataset.theme?root.dataset.theme==='dark':sys.matches;
+ root.style.colorScheme=dark?'dark':'light';
+ root.classList.toggle('night',dark);
+ const b=$('theme'); b.innerHTML=icon(dark?'sun':'moon');
+ b.title=(dark?'라이트':'다크')+' 모드로 전환'; b.setAttribute('aria-label',b.title);
+}
+color();sys.addEventListener('change',color);
+$('theme').onclick=()=>{
+ const dark=!root.classList.contains('night');
+ if(dark===sys.matches)delete root.dataset.theme;else root.dataset.theme=dark?'dark':'light';
+ storage(ns+'.theme',root.dataset.theme||null);color();
+};
+function size(){
+ $('size').setAttribute('aria-pressed',root.classList.contains('large'));
+ $('size').title=root.classList.contains('large')?'본문 글자 기본 크기':'본문 글자 크게';
+}
+size();
+$('size').onclick=()=>{
+ storage(ns+'.large',root.classList.toggle('large')?'1':'0');size();window.dispatchEvent(new Event('resize'));
+};
+const number=n=>String(n).padStart(2,'0'), button=(text,cls,cmd)=>'<button class="'+cls+'" data-action="'+cmd+'">'+text+'</button>';
+function esc(t){const s=document.createElement('span');s.textContent=t;return s.innerHTML}
+const modal=$('modal'),body=$('d-body');
+function dialog(title,html,drawer=false){
+ $('modalTitle').textContent=title;modal.classList.toggle('drawer',drawer);body.innerHTML=html;
+ if(!modal.open)modal.showModal();modal.scrollTop=0;
+}
+$('close').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{
+ if(e.target!==modal)return;const r=modal.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+});
+
+// Numbered panes follow the order declared in the source file.
+const names=cfg.names.map(esc), panes=names.map((_,n)=>$('tab'+n));
+const lessons=cfg.lessons,sets=cfg.sets,wrongTab=names.length-2,savedTab=names.length-1;
+for(const k of ['answers','saved','done','retry','pos']){
+ if(!state[k]||typeof state[k]!=='object'||Array.isArray(state[k]))state[k]={};
+}
+const questions=[],items=new Map(),bySet={},concepts=all('article.card');
+const panelOf=el=>Number(el.closest('.pane').id.slice(3));
+let current=0,anchor='',timer,reviewing=false;
+function mark(el,title){
+ const b=document.createElement('button');
+ b.type='button';b.className='mark';b.dataset.mark=el.id;b.innerHTML=icon('mark');
+ b.setAttribute('aria-label',title+' 북마크');
+ b.setAttribute('aria-pressed',!!state.saved[el.id]);b.title=state.saved[el.id]?'북마크 해제':'북마크 추가';
+ return b;
+}
+concepts.forEach((card,i)=>{
+ const h=card.querySelector('h3'),title=h.querySelector('.ct').textContent;
+ items.set(card.id,{el:card,title,desc:'개념 '+number(i+1)+' · '+cfg.names[panelOf(card)]});
+ h.append(mark(card,title));
+});
+lessons.forEach(n=>{
+ const el=panes[n];el.insertAdjacentHTML('beforeend','<div class="end">'+button('학습 완료','outline','finish')+
+ (n<lessons.length?'<a class="primary" href="#tab'+(n+1)+'">다음 절'+icon('right')+'</a>':sets.length?'<a class="primary" href="#tab'+sets[0]+'">문제 풀기'+icon('right')+'</a>':'<a class="primary" href="#tab0">장 요약'+icon('right')+'</a>')+'</div>');
+});
+const tables=all('.table-wrap');
+tables.forEach((wrap,i)=>{
+ const t=wrap.querySelector('table'), cols=t.rows[0].cells.length;
+ const name=Array.from(t.rows[0].cells).map(el=>el.textContent.trim()).join(', ');
+ wrap.setAttribute('aria-label','표 '+(i+1)+' · '+name);
+ t.style.minWidth=cols===2?'0':(cols*9.6)+'em';
+ const hint=document.createElement('p');hint.className='hint';hint.hidden=true;
+ hint.innerHTML=icon('swap')+'표를 좌우로 밀어 보세요';wrap.before(hint);
+});
+function measure(){
+ for(const wrap of tables){
+  if(!wrap.offsetWidth)continue;
+  const wide=wrap.scrollWidth>wrap.clientWidth+1;
+  wrap.classList.toggle('wide',wide);wrap.previousElementSibling.hidden=!wide;
+  if(wide){wrap.tabIndex=0;wrap.setAttribute('role','region')}
+  else{wrap.removeAttribute('tabindex');wrap.removeAttribute('role')}
+ }
+ root.style.setProperty('--offset',document.querySelector('header').offsetHeight+'px');
+}
+window.addEventListener('resize',measure);
+const answered=q=>Number.isInteger(state.answers[q.id])&&!!q.opts[state.answers[q.id]];
+const correct=q=>state.answers[q.id]===q.answer;
+const wrong=()=>questions.filter(q=>answered(q)&&!correct(q));
+const pending=()=>wrong().filter(q=>state.retry[q.id]!==q.answer);
+const marks=()=>Object.keys(state.saved).filter(id=>items.has(id)&&state.saved[id]);
+const score=n=>{
+ const group=bySet[n],count=group.filter(answered).length,ok=group.filter(correct).length;
+ return {count,ok,miss:count-ok,total:group.length,remaining:group.length-count}
+};
+const progress=(label,n,total)=>'<div class="progress-label"><strong>'+label+'</strong><span><b>'+n+'</b> / '+total+'</span></div><progress value="'+n+'" max="'+total+'" aria-label="'+label+'"></progress>';
+function paint(q,el=q.el,choice=state.answers[q.id]){
+ const opts=all('.q-option',el),done=Number.isInteger(choice)&&!!opts[choice],ok=choice===q.answer;
+ opts.forEach((b,i)=>{
+  b.disabled=done;b.classList.toggle('correct',done&&i===q.answer);b.classList.toggle('wrong',done&&!ok&&choice===i);
+  if(done&&(i===choice||i===q.answer)){
+   b.setAttribute('aria-label',b.textContent+(i===choice?' · 선택함':'')+(i===q.answer?' · 정답':' · 오답'));
+  }else b.removeAttribute('aria-label');
+ });
+ el.querySelector('.explain').classList.toggle('visible',done);
+ const links=el.querySelector('.detail-links');if(links)links.hidden=!done;
+}
+function announceChoice(q,el,choice,event){
+ if(event.detail===0)el.querySelector('.explain').focus();
+ announce(q.desc+' · '+(choice===q.answer?'정답':'오답, 정답은 '+'①②③④⑤⑥⑦⑧⑨⑩'[q.answer]));
+}
+sets.forEach(n=>{
+ const pane=panes[n];
+ const group=bySet[n]=all('.q-card',pane).map((el,i)=>{
+
+  const meta=el.querySelector('.q-meta'),num='Q'+number(i+1),title=el.querySelector('.q-text').textContent.trim();
+  const q={el,n,id:el.id,num,title,desc:cfg.names[n]+' · '+num,opts:all('.q-option',el),answer:Number(el.dataset.answer)};
+  items.set(q.id,q);questions.push(q);meta.append(mark(el,q.desc));
+  if(!answered(q))delete state.answers[q.id];
+  el.querySelector('.explain').tabIndex=-1;
+  const ref=el.dataset.concept;
+  if(ref&&items.has(ref)){
+   const links=document.createElement('div');links.className='detail-links';
+   const a=document.createElement('a');a.href='#'+ref;a.textContent=items.get(ref).title+' 복습하기 →';links.append(a);
+   el.querySelector('.explain').after(links);
+  }
+  q.opts.forEach((b,j)=>{
+   if(j===q.answer)b.setAttribute('data-answer-key','');
+   b.addEventListener('click',e=>{
+    if(answered(q))return;
+    state.answers[q.id]=j;paint(q);updateScore(n);updateNav();state.practice=n;state.last=n;remember();save();
+    announceChoice(q,el,j,e);
+   });
+  });
+  paint(q);return q
+ });
+ const heading=pane.querySelector('.practice');
+ heading.innerHTML='<div class="eyebrow">'+esc(cfg.title)+' <span>/</span> 문제 풀이</div><h2>'+names[n]+'</h2><p>보기를 선택하면 바로 채점하고 해설을 보여 드립니다.</p><div class="totals"></div>';
+ heading.insertAdjacentHTML('afterend','<div class="actions">'+button(icon('grid')+'문제 번호','outline','numbers')+button('미풀이 이동','outline','nextOpen')+button(icon('retry')+'다시 풀기','quiet','reset')+'</div>');
+ pane.insertAdjacentHTML('beforeend','<div class="end">'+button('채점 요약','outline','score')+'<a class="primary" href="#tab'+(n+1)+'">'+(n===sets.at(-1)?'오답 복습하기':names[n+1]+' 풀기')+icon('right')+'</a></div>');
+ updateScore(n);
+});
+function updateScore(n){
+ const {count,ok,miss,total,remaining}=score(n),pane=panes[n];
+ pane.querySelector('.totals').innerHTML=progress('풀이 진도',count,total)+'<div class="progress-label"><span>정답 '+ok+'　오답 '+miss+'　남음 '+remaining+'</span><span>정답률 '+(count?Math.round(ok/count*100)+'%':'—')+'</span></div>';
+ pane.querySelector('[data-action=nextOpen]').hidden=!remaining;
+ pane.querySelector('[data-action=reset]').disabled=!count;
+}
+function sideMenu(){
+ const done=lessons.filter(n=>state.done[n]).length;
+ const navItem=(n,pre,post='')=>'<a href="#tab'+n+'" class="menu-item"'+(current===n?' aria-current="page"':'')+'>'+pre+names[n]+post+'</a>';
+ return '<div class="progress-box">'+progress('학습 진도',done,lessons.length)+'</div>'+navItem(0,icon('grid'))+
+ '<div class="side-heading">개념 학습<button data-action="search" aria-label="개념 찾기">'+icon('search')+'</button></div>'+
+ lessons.map(n=>navItem(n,'<span class="ordinal">'+number(n)+'</span>',state.done[n]?'<span class="finished" aria-label="완료">✓</span>':'')).join('')+
+  (sets.length?'<div class="side-heading">문제 풀이<span>'+questions.filter(answered).length+' / '+questions.length+'</span></div>':'')+
+ sets.map(n=>navItem(n,icon('pencil'),'<small>'+score(n).count+' / '+bySet[n].length+'</small>')).join('');
+}
+function updateNav(){
+ $('side').innerHTML=sideMenu();
+ const active=current===savedTab?3:current===wrongTab?2:sets.includes(current)?1:0;
+ all('.modes a').forEach(a=>{const i=Number(a.id.slice(3));
+  if(i===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  if(i>=2){const count=i===2?pending().length:marks().length;a.lastElementChild.textContent=count;a.lastElementChild.hidden=!count}
+ });
+ if($('nav1'))$('nav1').href='#tab'+(sets.includes(state.practice)?state.practice:sets[0]);
+ const done=lessons.filter(n=>state.done[n]).length;
+ $('mobileProgress').innerHTML='<div class="progress-box">'+progress('학습 진도',done,lessons.length)+'</div>';
+ $('compact').innerHTML=current>0&&current<wrongTab?button(icon('list')+(lessons.includes(current)?'제'+current+'절 · '+names[current]:names[current])+'<span>목차 보기</span>','quick','menu'):'';
+ if(lessons.includes(current)){
+  const b=panes[current].querySelector('[data-action=finish]');
+  b.setAttribute('aria-pressed',!!state.done[current]);b.innerHTML=icon('check')+(state.done[current]?'학습 완료됨':'학습 완료');
+ }
+ let last=state.last;
+ if(!panes[last]||last>=wrongTab||last<1)last=0;
+ const next=lessons.find(n=>!state.done[n])||sets[0]||1;
+ const target=last&&lessons.includes(last)&&state.done[last]?next:last||next;
+ $('start').href='#tab'+target;
+ $('start').innerHTML=(last||done?names[target]+' 이어보기':'학습 시작하기')+icon('right');
+}
+
+function entry(it,removable=false){
+ return '<div class="entry"><a href="#'+it.el.id+'"><small>'+esc(it.desc)+'</small><strong>'+esc(it.title)+'</strong></a>'+
+ (removable?mark(it.el,it.desc).outerHTML:icon('chev'))+'</div>';
+}
+function empty(label,n,text,go){
+ return '<div class="empty">'+icon(sets.includes(n)?'retry':'mark')+'<h3>'+label+'</h3><p>'+text+'</p><a class="primary" href="#tab'+n+'">'+go+icon('right')+'</a></div>'
+}
+function collection(n){
+ const box=panes[n],top='<div class="collection"><div class="eyebrow">'+esc(cfg.title)+'</div><h2>'+names[n]+'</h2>';
+ if(n===savedTab){
+  const ids=marks();
+  box.innerHTML=top+'<p>저장한 개념과 문제 '+ids.length+'개</p></div>'+(ids.length?ids.reverse().map(id=>entry(items.get(id),true)).join(''):empty('아직 저장한 항목이 없습니다',1,'개념이나 문제 오른쪽의 북마크를 눌러 저장하세요.','개념 보러 가기'));
+  return;
+ }
+ const errors=wrong(),open=pending(),completed=errors.filter(q=>!open.includes(q));
+ box.innerHTML=top+'<p>처음 틀린 문제 '+errors.length+'개 · 복습 완료 '+completed.length+'개 · 남은 문제 '+open.length+'개</p></div>';
+ if(!errors.length){box.insertAdjacentHTML('beforeend',empty('복습할 오답이 없습니다',sets[0]||1,'문제를 풀고 나면 틀린 문항이 이곳에 모입니다.','문제 풀기'));return}
+ if(reviewing){
+  box.insertAdjacentHTML('beforeend','<div class="actions">'+button('목록으로','outline','backReview')+'<span class="small">첫 풀이 점수는 유지됩니다.</span></div>');
+  for(const q of open){
+   const copy=q.el.cloneNode(true);copy.removeAttribute('id');
+   copy.querySelector('.q-meta').insertAdjacentHTML('afterbegin','<span class="tag">'+names[q.n]+'</span>');paint(q,copy,null);
+   all('.q-option',copy).forEach((b,i)=>b.onclick=e=>{
+    if(b.disabled)return;
+    state.retry[q.id]=i;paint(q,copy,i);save();updateNav();
+    announceChoice(q,copy,i,e);
+    box.querySelector('.collection p').textContent='처음 틀린 문제 '+errors.length+'개 · 복습 완료 '+(errors.length-pending().length)+'개 · 남은 문제 '+pending().length+'개';
+    $('reviewEnd').textContent=pending().length?'남은 오답 다시 풀기':'복습 결과 보기';
+   });
+   box.append(copy);
+  }
+  box.insertAdjacentHTML('beforeend','<div class="end"><button id="reviewEnd" class="primary" data-action="retry">남은 오답 다시 풀기</button></div>');return
+ }
+ if(open.length)box.insertAdjacentHTML('beforeend','<div class="actions">'+button(icon('retry')+'오답 '+open.length+'개 다시 풀기','primary','retry')+'</div>'+open.map(q=>entry(q)).join(''));
+ if(completed.length)box.insertAdjacentHTML('beforeend','<h3 class="revised">복습 완료</h3>'+completed.map(q=>entry(q)).join(''));
+}
+function search(){
+ dialog('개념 찾기','<input type="search" id="find" aria-label="개념과 본문 검색" placeholder="검색어를 입력하세요"><div id="matches"></div>');
+ const input=$('find');input.focus();
+ const run=()=>{const clean=t=>t.toLowerCase().replace(/\s+/g,'');
+ const found=concepts.filter(c=>clean(c.textContent).includes(clean(input.value)));
+ $('matches').innerHTML='<p class="small" role="status">개념 '+found.length+'개</p>'+found.map(c=>entry(items.get(c.id))).join('')};
+ input.oninput=run;run();
+}
+$('menu').onclick=()=>dialog(cfg.title+' 목차',sideMenu(),true);
+$('search').onclick=search;
+function numbers(){
+ const n=current;
+ dialog(cfg.names[n]+' · 문제 번호','<p class="small">번호를 누르면 해당 문항으로 이동합니다.</p><div class="pager">'+bySet[n].map((q,i)=>{
+ const tag=answered(q)?(correct(q)?'정답':'오답'):'미풀이';
+ return '<a href="#'+q.id+'" class="'+(!answered(q)?'':correct(q)?'ok':'bad')+'">'+number(i+1)+'<small>'+tag+'</small></a>';
+ }).join('')+'</div>');
+}
+function act(cmd){
+ const n=current;
+ if(cmd==='menu')$('menu').click();
+ if(cmd==='search')search();
+ if(cmd==='finish'){
+  state.done[n]=!state.done[n];save();updateNav();announce(state.done[n]?'학습 완료로 표시했습니다.':'학습 완료 표시를 해제했습니다.');
+ }
+ if(cmd==='numbers')numbers();
+ if(cmd==='nextOpen'){const q=bySet[n].find(q=>!answered(q));if(q)go(q.id)}
+ if(cmd==='reset'){
+  dialog('다시 풀기','<p>'+names[n]+'의 풀이 기록과 오답 복습 기록을 초기화할까요? 북마크와 다른 문제 세트는 유지됩니다.</p><div class="actions">'+button('취소','outline','cancel')+button('초기화','primary','clear')+'</div>');
+ }
+ if(cmd==='cancel')modal.close();
+ if(cmd==='clear'){
+  bySet[n].forEach(q=>{delete state.answers[q.id];delete state.retry[q.id];paint(q)});
+  modal.close();updateScore(n);state.pos[n]=0;save();go('tab'+n,true);announce('이 세트의 풀이 기록을 초기화했습니다.');
+ }
+ if(cmd==='score'){
+  const {ok,miss,total,remaining}=score(n);
+  dialog(cfg.names[n]+' 채점 요약',progress('정답 수',ok,total)+'<p class="revised">전체 기준 '+Math.round(ok/total*100)+'점 · 오답 '+miss+'개 · 미풀이 '+remaining+'개</p><div class="actions">'+button('닫기','outline','cancel')+'<a class="primary" href="#tab'+wrongTab+'">오답 노트</a></div>');
+ }
+ if(cmd==='retry'||cmd==='backReview'){
+  reviewing=cmd==='retry'&&pending().length>0;collection(wrongTab);window.scrollTo(0,0);$('content').focus({preventScroll:true});
+ }
+}
+function remember(){
+ if(current>0&&current<wrongTab){state.pos[current]=Math.max(0,Math.round(window.scrollY));save()}
+}
+function resolve(id){
+ return items.has(id)?panelOf(items.get(id).el):panes.some(p=>p.id===id)?Number(id.slice(3)):null;
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function show(id,restore=false,initial=false){
+ const n=resolve(id)??0;
+ clearTimeout(timer);current=n;anchor=id;reviewing=false;
+ if(n>0&&n<wrongTab)state.last=n;
+ if(sets.includes(n))state.practice=n;
+ state.view=n;
+ if(n>=wrongTab)collection(n);
+ panes.forEach((el,i)=>el.hidden=n!==i);
+ updateNav();measure();
+ document.title=cfg.title+' · '+cfg.names[n]+' | '+cfg.course;
+ const target=items.get(id)?.el;
+ const destination=target||$('content');
+ if(!initial){destination.tabIndex=-1;destination.focus({preventScroll:true})}
+ if(restore&&Number.isFinite(state.pos[n]))window.scrollTo(0,state.pos[n]);
+ else if(target)target.scrollIntoView({block:'start'});
+ else window.scrollTo(0,0);
+ save();
+}
+function go(id,top=false){
+ if(resolve(id)===null)return;
+ if(modal.open)modal.close();
+ if(!top)remember();
+ const resume=!top&&current===0&&id===$('start').hash.slice(1)&&resolve(id)===state.last;
+ if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ show(id,resume);remember();
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]');
+ if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+  const id=link.hash.slice(1);
+  e.preventDefault();
+  if(id==='top'||id==='content'){window.scrollTo(0,0);$('content').focus({preventScroll:true});return}
+  go(id);return;
+ }
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.action)act(b.dataset.action);
+ if(b.dataset.mark){
+  const id=b.dataset.mark;
+  if(state.saved[id])delete state.saved[id];else state.saved[id]=true;
+  all('[data-mark="'+id+'"]').forEach(other=>{other.setAttribute('aria-pressed',!!state.saved[id]);other.title=state.saved[id]?'북마크 해제':'북마크 추가'});
+  announce(state.saved[id]?'북마크에 저장했습니다.':'북마크에서 삭제했습니다.');
+  if(current===savedTab){collection(savedTab);$('content').focus({preventScroll:true})}
+  updateNav();save();
+ }
+});
+function historyView(){
+ const id=location.hash.slice(1)||'tab0';
+ if(id!==anchor){remember();show(id,!items.has(id))}
+}
+window.addEventListener('popstate',historyView);
+window.addEventListener('hashchange',historyView);
+window.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(remember,160)},{passive:true});
+window.addEventListener('pagehide',remember);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remember()});
+const initialId=location.hash.slice(1);
+const first=initialId||'tab'+(Number.isInteger(state.view)&&panes[state.view]?state.view:0);
+const reload=performance.getEntriesByType('navigation')[0]?.type==='reload';
+show(first,!initialId||reload,true);
+
+storage(ns+'.course',String(cfg.subjectNo));
+})();
+</script>
+</body>
+</html>
