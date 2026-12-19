@@ -175,11 +175,13 @@ sup,sub{font-size:.73em;line-height:0}
 .q-option{min-height:48px;background:var(--soft);border:1px solid var(--line);border-radius:10px;text-align:left;padding:11px 15px;line-height:1.65;font-size:.97em}
 .q-option.correct,.ok{color:var(--ok);background:var(--good);border-color:var(--ok)}
 .q-option.wrong,.bad{color:var(--bad);background:var(--wrong);border-color:var(--bad)}
-.q-option[data-label]::after{content:attr(data-label);font-size:.85em;font-weight:750;margin-left:8px}
+.q-option.correct{font-weight:650}
+@media(forced-colors:active),(prefers-contrast:more){
+ .q-option.correct{outline:2px solid currentColor}
+ .q-option.wrong{outline:2px dashed currentColor}
+}
 .explain:not(.visible){display:none}
-.explain,.result{margin-top:13px;line-height:1.76;font-size:.96em}
-.explain{padding:12px 15px;background:var(--soft);border-radius:10px}
-.result{font-weight:700;padding:4px 9px;border-radius:6px;width:fit-content}
+.explain{margin-top:13px;line-height:1.76;font-size:.96em;padding:12px 15px;background:var(--tint);border-inline-start:3px solid var(--accent);border-radius:10px}
 .detail-links{display:flex;gap:15px;flex-wrap:wrap;margin-top:10px}
 .detail-links a{font-size:.9em;color:var(--accent);padding:10px 0;font-weight:650}
 .collection{margin:8px 0 24px}
@@ -311,7 +313,7 @@ html:has(dialog[open]){overflow:hidden}
 @media print{
  :root,html[data-theme],:root:not([data-theme]){color-scheme:light;--paper:white;--ink:black;--sub:#333;--accent:#333;--soft:white;--tint:white;--line:#999;--bg:white;--body:10pt}
  .bounds,.layout{width:100%;display:block;padding:0;margin:0}
- header,aside,footer,.art,.mobile,.hero a,.to-next,.mark,.end,.actions,.hint,.summary-heading button,.detail-links,.result,#tab13,#tab14,dialog,#unsaved,.practice p,.practice progress,.practice .progress-label{display:none!important}
+ header,aside,footer,.art,.mobile,.hero a,.to-next,.mark,.end,.actions,.hint,.summary-heading button,.detail-links,#tab13,#tab14,dialog,#unsaved,.practice p,.practice progress,.practice .progress-label{display:none!important}
  main>.pane:not(#tab13):not(#tab14),.pane .q-card[hidden],.explain:not(.visible){display:block!important}
  .pane+.pane{break-before:page}
  .card,.q-card,.summary,.practice,.hero{padding:10px;box-shadow:none;display:block;background:white!important;color:black!important}
@@ -323,8 +325,7 @@ html:has(dialog[open]){overflow:hidden}
  .q-card,.summary,.formula,tr{break-inside:avoid}
  h2,h3,h4{break-after:avoid}
  .q-option{min-height:0;padding:4px 8px;border:1px solid #bbb;color:black!important;background:white!important}
- .q-option::after{display:none}
- .q-option[data-answer-key]::after{content:" ✓ 정답";display:inline;font-weight:bold}
+ .q-option[data-answer-key]{border-color:#333;font-weight:bold}
  .explain{padding:5px}
 }
 
@@ -2890,15 +2891,16 @@ function paint(q,el=q.el,choice=state.answers[q.id]){
  const opts=all('.q-option',el),done=Number.isInteger(choice)&&!!opts[choice],ok=choice===q.answer;
  opts.forEach((b,i)=>{
   b.disabled=done;b.classList.toggle('correct',done&&i===q.answer);b.classList.toggle('wrong',done&&!ok&&choice===i);
-  delete b.dataset.label;
-  if(done&&i===q.answer)b.dataset.label=ok?'정답 · 내 선택':'정답';
-  if(done&&!ok&&i===choice)b.dataset.label='내 선택';
+  if(done&&(i===choice||i===q.answer)){
+   b.setAttribute('aria-label',b.textContent+(i===choice?' · 선택함':'')+(i===q.answer?' · 정답':' · 오답'));
+  }else b.removeAttribute('aria-label');
  });
- const box=el.querySelector('.result');
- box.hidden=!done;box.className='result '+(ok?'ok':'bad');
- box.textContent=done?(ok?'정답입니다':'오답입니다 · 정답 '+'①②③④'[q.answer]):'';
  el.querySelector('.explain').classList.toggle('visible',done);
  const links=el.querySelector('.detail-links');if(links)links.hidden=!done;
+}
+function announceChoice(q,el,choice,event){
+ if(event.detail===0)el.querySelector('.explain').focus();
+ announce(q.desc+' · '+(choice===q.answer?'정답':'오답, 정답은 '+'①②③④'[q.answer]));
 }
 sets.forEach(n=>{
  const pane=panes[n];
@@ -2908,8 +2910,7 @@ sets.forEach(n=>{
   const q={el,n,id:el.id,num,title,desc:names[n]+' · '+num,opts:all('.q-option',el),answer:Number(el.dataset.answer)};
   items.set(q.id,q);questions.push(q);meta.append(mark(el,q.desc));
   if(!answered(q))delete state.answers[q.id];
-  const box=document.createElement('p');box.className='result';box.tabIndex=-1;
-  el.querySelector('.explain').before(box);
+  el.querySelector('.explain').tabIndex=-1;
   const refs=(meta.querySelector('.q-ref')?.textContent||'').match(/\d+/g)||[];
   if(refs.length){
    const links=document.createElement('div');links.className='detail-links';
@@ -2921,7 +2922,7 @@ sets.forEach(n=>{
    b.addEventListener('click',e=>{
     if(answered(q))return;
     state.answers[q.id]=j;paint(q);updateScore(n);updateNav();state.practice=n;state.last=n;remember();save();
-    if(e.detail===0)box.focus();else announce(q.desc+' '+box.textContent);
+    announceChoice(q,el,j,e);
    });
   });
   paint(q);return q
@@ -2996,9 +2997,7 @@ function collection(n){
    all('.q-option',copy).forEach((b,i)=>b.onclick=e=>{
     if(b.disabled)return;
     state.retry[q.id]=i;paint(q,copy,i);save();updateNav();
-    const result=copy.querySelector('.result');
-    if(i===q.answer)result.textContent='정답입니다 · 복습 완료';
-    if(e.detail===0)result.focus();else announce(result.textContent);
+    announceChoice(q,copy,i,e);
     box.querySelector('.collection p').textContent='처음 틀린 문제 '+errors.length+'개 · 복습 완료 '+(errors.length-pending().length)+'개 · 남은 문제 '+pending().length+'개';
     $('reviewEnd').textContent=pending().length?'남은 오답 다시 풀기':'복습 결과 보기';
    });
