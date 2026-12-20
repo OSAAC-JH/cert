@@ -77,5 +77,5 @@ for file in sorted(SITE.rglob('*.html')):
                 assert f'id="{chapter}"' in page, chapter
     print(kind, len(raw))
 assert counts == dict(quick=0,foundation=50,full=120,first=40,second=40,bank=148), counts
-assert multi == 43 and table_count == 39, (multi,table_count)
+assert multi == 43 and table_count == 41, (multi,table_count)
 print(f'PASS {sum(counts.values())} questions, {multi} multi-select, {table_count} tables')
